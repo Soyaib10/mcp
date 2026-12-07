@@ -34,10 +34,8 @@ temp/
 # Generated deliverables
 *.zip
 
-# Cursor local (keep rules tracked)
-.cursor/*
-!.cursor/rules/
-!.cursor/rules/**
+# Cursor local
+.cursor/
 
 # Study code snapshots (not tracked)
 basic/code/
