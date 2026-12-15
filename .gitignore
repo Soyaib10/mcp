@@ -37,10 +37,13 @@ temp/
 # Cursor local
 .cursor/
 
-# Study code snapshots (not tracked)
+# Study code snapshots (local only; not tracked)
 basic/code/
 
-# Nested study-pack envs (API keys)
+# Official course zips (local only; large binaries)
+basic/original-zips/
+
+# Nested study-pack envs / caches (API keys)
 **/.env
 **/.venv/
 **/__pycache__/

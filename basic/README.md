@@ -28,9 +28,10 @@ This pack turns the official `cli_project` starter + complete zips into a **step
 | `04-module-assessment-wrapup/` | Review, quiz prep, next steps |
 | `diagrams/` | Extra diagrams + `PHOTO_INDEX.md` |
 | `*/images/` | Official Claude Academy lesson screenshots |
-| `code/` | Incremental snapshots (starter → complete) |
+| `code/` | Incremental snapshots (starter → complete; local, gitignored) |
 | `checklists/` | Progress + verification checklists |
-| `original-zips/` | Official starter + complete course zips |
+| `project/` | Hands-on working project (tracked) |
+| `original-zips/` | Optional local copy of official starter/complete zips (gitignored) |
 
 ## Course map (official structure)
 

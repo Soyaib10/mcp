@@ -29,7 +29,7 @@ cd basic/project
 # unzip basic/original-zips/cli_project-starter.zip -d /somewhere/mcp-learn
 
 # Configure
-# edit .env → set ANTHROPIC_API_KEY
+cp .env.example .env   # then set ANTHROPIC_API_KEY
 uv venv && source .venv/bin/activate
 uv pip install -e .
 ```

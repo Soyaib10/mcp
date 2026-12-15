@@ -54,12 +54,14 @@ By the end you can:
 - Build prompts and consume them from a client
 - Choose tools vs resources vs prompts correctly
 
-## Artifacts from your Downloads folder
+## Artifacts from your Downloads folder (optional)
 
-Included under `original-zips/`:
+Keep official zips locally under `basic/original-zips/` if you want them (folder is gitignored):
 
 - `cli_project-starter.zip` (from `cli_project-nyyqxfy9.zip`)
 - `cli_project-COMPLETE.zip` (from `cli_project_COMPLETE-b23twvys.zip`)
+
+Day-to-day learning uses `basic/project/` plus local snapshots under `basic/code/`.
 
 
 ## Official screenshots

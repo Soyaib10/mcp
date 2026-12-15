@@ -14,7 +14,7 @@ Claude Academy–aligned Model Context Protocol course materials.
 
 ```bash
 cd basic/project
-# set ANTHROPIC_API_KEY in .env
+cp .env.example .env   # then set ANTHROPIC_API_KEY
 uv venv && source .venv/bin/activate
 uv pip install -e .
 uv run main.py
