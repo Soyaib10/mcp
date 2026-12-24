@@ -14,8 +14,9 @@ load_dotenv()
 
 mcp = MCPServer("rooms")
 api_key = os.environ.get("BOOKING_API_KEY")
+api_url = os.environ.get("BOOKING_API_URL", "https://booking.example.com")
 api = httpx2.AsyncClient(
-    base_url="https://booking.example.com",
+    base_url=api_url,
     headers={"Authorization": f"Bearer {api_key}"} if api_key else {},
 )
 
