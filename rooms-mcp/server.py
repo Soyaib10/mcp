@@ -31,7 +31,12 @@ def sanitize_text(value: str, limit: int = 80) -> str:
 async def find_available_rooms(
     day: Annotated[date, Field(description="Date to search, as YYYY-MM-DD.")],
     hour: Annotated[
-        int, Field(ge=0, le=23, description="Hour of the day in 24-hour time.")
+        int,
+        Field(
+            ge=0,
+            le=23,
+            description="Hour of the day in 24-hour time (2 p.m. is 14).",
+        ),
     ],
     people: Annotated[
         int, Field(ge=1, description="Number of people who need seats.")
@@ -39,8 +44,10 @@ async def find_available_rooms(
 ) -> dict[str, Any]:
     """Find rooms that are free for one hour and seat enough people.
 
-    Use when someone wants to find or book a meeting room; then call
-    book_room with one of the returned room ids.
+    Returns each room's id, name, and seat count. Does not show
+    equipment or who booked a room.
+
+    Use before book_room to get a valid room id.
     """
     rooms_response = await api.get("/rooms")
     rooms_response.raise_for_status()
@@ -71,12 +78,18 @@ async def book_room(
     ],
     day: Annotated[date, Field(description="Date to book, as YYYY-MM-DD.")],
     hour: Annotated[
-        int, Field(ge=0, le=23, description="Hour of the day in 24-hour time.")
+        int,
+        Field(
+            ge=0,
+            le=23,
+            description="Hour of the day in 24-hour time (2 p.m. is 14).",
+        ),
     ],
 ) -> dict[str, Any]:
     """Book a room for one hour. Use an id from find_available_rooms.
 
-    Only book a room the person has agreed to.
+    Only book a room the person has agreed to. Returns booked, room_id,
+    day, and hour. It cannot book more than one hour or reserve equipment.
     """
     try:
         response = await api.post(
