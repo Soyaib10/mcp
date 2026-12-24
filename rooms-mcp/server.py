@@ -49,12 +49,46 @@ async def find_available_rooms(
 
     Use before book_room to get a valid room id.
     """
-    rooms_response = await api.get("/rooms")
-    rooms_response.raise_for_status()
+    try:
+        rooms_response = await api.get("/rooms")
+    except httpx2.RequestError:
+        raise ToolError(
+            "The room service is not responding. "
+            "Cannot check availability. Try again later."
+        )
+
+    if rooms_response.status_code >= 500:
+        raise ToolError(
+            "The room service is not responding. "
+            "Cannot check availability. Try again later."
+        )
+    if rooms_response.status_code >= 400:
+        raise ToolError(
+            f"Could not check availability "
+            f"(status {rooms_response.status_code}). Try again later."
+        )
     rooms = rooms_response.json()
 
-    bookings_response = await api.get("/bookings", params={"day": day.isoformat()})
-    bookings_response.raise_for_status()
+    try:
+        bookings_response = await api.get(
+            "/bookings", params={"day": day.isoformat()}
+        )
+    except httpx2.RequestError:
+        raise ToolError(
+            "The room service is not responding. "
+            "Cannot check availability. Try again later."
+        )
+
+    if bookings_response.status_code >= 500:
+        raise ToolError(
+            "The room service is not responding. "
+            "Cannot check availability. Try again later."
+        )
+    if bookings_response.status_code >= 400:
+        raise ToolError(
+            f"Could not check availability "
+            f"(status {bookings_response.status_code}). Try again later."
+        )
     bookings = bookings_response.json()
 
     booked_room_ids = {
