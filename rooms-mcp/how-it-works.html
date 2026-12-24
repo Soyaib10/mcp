@@ -1,0 +1,1725 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>rooms-mcp পথচলা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN PLAN — "sky-blue journey map"
+   Layout: slim rail + wide visual canvas. Every stage has one
+           big "GOAL-এ যোগ" strip so contribution is unmissable.
+   Color: airy sky blue paper, deep navy ink, ocean accent;
+          green/amber/coral only for meaning.
+   Type: Space Grotesk (display) · Inter (body) · IBM Plex Mono (data).
+   ============================================================ */
+
+:root {
+  --bg: #e1f1fb;
+  --bg-deep: #cfe8f8;
+  --surface: #f8fcff;
+  --surface-2: #d8ecfa;
+  --fg: #0c2a3e;
+  --fg-muted: #3d6076;
+  --line: #a9d2ec;
+  --line-soft: #cbe4f5;
+  --accent: #075e94;
+  --accent-bright: #0b78bc;
+  --accent-soft: #c3e5fb;
+  --good: #166e48;
+  --good-soft: #cdeedd;
+  --warn: #8a5708;
+  --warn-soft: #f7e6c0;
+  --bad: #a83226;
+  --bad-soft: #f9d9d3;
+  --code-bg: #0a2231;
+  --code-fg: #d8f1ff;
+  --code-dim: #7fb0cb;
+  --shadow: 0 1px 0 rgba(12, 42, 62, .05);
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #081a26;
+    --bg-deep: #0b2232;
+    --surface: #0f2938;
+    --surface-2: #16384b;
+    --fg: #daeeff;
+    --fg-muted: #93b6cb;
+    --line: #25506a;
+    --line-soft: #1b3f55;
+    --accent: #6cc7ff;
+    --accent-bright: #8ed5ff;
+    --accent-soft: #0e3a52;
+    --good: #63d29a;
+    --good-soft: #0e3a28;
+    --warn: #f0b45a;
+    --warn-soft: #36280e;
+    --bad: #ff9284;
+    --bad-soft: #3b1814;
+    --code-bg: #061620;
+    --code-fg: #cdeeff;
+    --code-dim: #6f9fb9;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #081a26;
+  --bg-deep: #0b2232;
+  --surface: #0f2938;
+  --surface-2: #16384b;
+  --fg: #daeeff;
+  --fg-muted: #93b6cb;
+  --line: #25506a;
+  --line-soft: #1b3f55;
+  --accent: #6cc7ff;
+  --accent-bright: #8ed5ff;
+  --accent-soft: #0e3a52;
+  --good: #63d29a;
+  --good-soft: #0e3a28;
+  --warn: #f0b45a;
+  --warn-soft: #36280e;
+  --bad: #ff9284;
+  --bad-soft: #3b1814;
+  --code-bg: #061620;
+  --code-fg: #cdeeff;
+  --code-dim: #6f9fb9;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15.5px/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: var(--surface); }
+
+code {
+  font: 500 .88em var(--font-mono);
+  background: var(--surface-2);
+  padding: 2px 5px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 34px;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 26px max(16px, env(safe-area-inset-right, 0px)) 90px max(16px, env(safe-area-inset-left, 0px));
+}
+
+/* ---------- rail ---------- */
+
+.side {
+  position: sticky;
+  top: 22px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand {
+  font: 700 19px/1.2 var(--font-display);
+  letter-spacing: -.01em;
+}
+.brand small {
+  display: block;
+  margin-top: 3px;
+  font: 500 10.5px var(--font-mono);
+  letter-spacing: .06em;
+  color: var(--fg-muted);
+}
+
+.steps-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.steps-nav a {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 0;
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.steps-nav .dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font: 700 10.5px var(--font-mono);
+  color: var(--fg-muted);
+}
+.steps-nav li:not(:last-child) .dot::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 1.5px;
+  height: 16px;
+  transform: translateX(-50%);
+  background: var(--line);
+}
+.steps-nav a:hover .dot,
+.steps-nav a:focus-visible .dot {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.steps-nav a:hover,
+.steps-nav a:focus-visible { color: var(--fg); outline: none; }
+.steps-nav li.live .dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+.steps-nav li.active a { color: var(--fg); font-weight: 600; }
+.steps-nav li.active .dot { border-color: var(--accent); color: var(--accent); }
+.steps-nav li.live.active .dot { background: var(--accent); color: var(--surface); }
+
+.side-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--good-soft);
+  color: var(--good);
+  font: 600 11px var(--font-mono);
+}
+
+.theme-btn {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg-muted);
+  font: 500 11.5px var(--font-mono);
+  cursor: pointer;
+}
+.theme-btn:hover { color: var(--fg); border-color: var(--accent); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { min-width: 0; }
+
+/* ---------- hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: 26px;
+  align-items: center;
+  padding: 26px 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--surface) 0%, var(--surface) 55%, var(--bg-deep) 100%);
+  box-shadow: var(--shadow);
+}
+
+.kicker {
+  margin: 0;
+  font: 600 10.5px var(--font-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 {
+  margin: 8px 0 6px;
+  font: 700 clamp(30px, 4.6vw, 42px)/1.1 var(--font-display);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.lede { margin: 0; color: var(--fg-muted); font-size: 15.5px; max-width: 42ch; }
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.fact {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 11px var(--font-mono);
+}
+
+/* mini goal chat */
+.goal-chat {
+  display: grid;
+  gap: 7px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.goal-chat .who {
+  font: 600 9.5px var(--font-mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 2px;
+}
+.bubble {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  max-width: 92%;
+  justify-self: start;
+}
+.bubble.user {
+  background: var(--accent);
+  color: var(--surface);
+  justify-self: end;
+  border-bottom-right-radius: 4px;
+}
+.bubble.claude {
+  background: var(--surface-2);
+  border-bottom-left-radius: 4px;
+}
+.bubble.tool {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 11px var(--font-mono);
+}
+.bubble.tool::before { content: "⚙"; font-size: 11px; }
+
+/* ---------- panels / svg ---------- */
+
+.panel {
+  margin: 22px 0 0;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+h2 {
+  margin: 0;
+  font: 700 18px/1.3 var(--font-display);
+  letter-spacing: -.01em;
+}
+.small { color: var(--fg-muted); font-size: 13px; }
+.scroller { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scroller > svg { display: block; width: 100%; min-width: 700px; height: auto; }
+
+.svg-box { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
+.svg-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; }
+.svg-box-ghost { fill: var(--bg); stroke: var(--line); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.svg-tag { fill: var(--accent); font: 600 10.5px var(--font-mono); letter-spacing: .04em; }
+.svg-title { fill: var(--fg); font: 600 14px var(--font-body); }
+.svg-sub { fill: var(--fg-muted); font: 500 11px var(--font-mono); }
+.svg-bad { fill: var(--bad); font: 600 12px var(--font-mono); }
+.svg-good { fill: var(--good); font: 700 12px var(--font-mono); }
+.svg-arrow { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+.svg-arrow-muted { stroke: var(--fg-muted); stroke-width: 1.5; fill: none; }
+.svg-plus { fill: var(--accent); font: 700 15px var(--font-mono); }
+
+/* journey player */
+.journey-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.jbtn {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg-muted);
+  font: 600 11px var(--font-mono);
+  cursor: pointer;
+}
+.jbtn:hover { color: var(--fg); border-color: var(--accent); }
+.jbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jbtn.active { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.journey-note {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--fg-muted);
+  min-height: 2.4em;
+}
+.journey-note b { color: var(--accent); }
+.jblock { transition: opacity .2s ease; }
+.jblock.dim { opacity: .22; }
+.jblock.focus rect { stroke-width: 2.8; }
+@media (prefers-reduced-motion: reduce) { .jblock { transition: none; } }
+
+figure { margin: 0; }
+figcaption {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line-soft);
+  color: var(--fg-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ---------- sections / stages ---------- */
+
+section { margin-top: 38px; scroll-margin-top: 16px; }
+
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.stage-num {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--surface);
+  font: 700 13px var(--font-mono);
+}
+.stage-head h2 {
+  font-size: clamp(19px, 2.6vw, 23px);
+}
+.stage-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--fg-muted);
+  font: 600 10.5px var(--font-mono);
+  white-space: nowrap;
+}
+
+/* the key element: contribution strip */
+.contrib {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0 16px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.contrib .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font: 700 10px var(--font-mono);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.contrib strong { color: var(--accent); }
+
+/* ---------- flow pipes ---------- */
+
+.pipe {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: 760px;
+}
+.pipe-wrap { overflow-x: auto; padding-bottom: 4px; }
+
+.pnode {
+  flex: 1 1 0;
+  min-width: 108px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.pnode .pn {
+  display: block;
+  font: 600 9.5px var(--font-mono);
+  letter-spacing: .05em;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.pnode.accent { background: var(--accent-soft); border-color: var(--accent); }
+.pnode code { background: transparent; padding: 0; font-size: 11.5px; overflow-wrap: anywhere; white-space: normal; }
+
+.parrow {
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font: 700 15px var(--font-mono);
+}
+
+/* ---------- mapping rows ---------- */
+
+.map-rows { display: grid; gap: 10px; }
+
+.map-row {
+  display: grid;
+  grid-template-columns: minmax(140px, .9fr) 26px minmax(170px, 1fr) 26px minmax(0, 1.4fr);
+  gap: 0;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.map-row .q {
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--surface);
+  justify-self: start;
+  line-height: 1.4;
+}
+.map-row .tool {
+  font: 600 12px var(--font-mono);
+  color: var(--accent);
+  padding: 6px 9px;
+  border: 1.5px solid var(--accent);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  justify-self: start;
+  white-space: nowrap;
+}
+.map-row .res { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font: 500 11.5px var(--font-mono);
+  color: var(--fg);
+  white-space: nowrap;
+}
+.chip.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.chip.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.chip.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.chip.acc { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.chip.ghost { background: transparent; color: var(--fg-muted); border-style: dashed; }
+
+/* ---------- branch list ---------- */
+
+.branches { display: grid; gap: 7px; }
+.branch {
+  display: grid;
+  grid-template-columns: minmax(140px, max-content) 22px minmax(0, 1.2fr) minmax(0, .9fr);
+  gap: 8px;
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.branch .chip {
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+  line-height: 1.35;
+}
+.branch .arr { color: var(--accent); font-weight: 700; text-align: center; }
+.branch .why { color: var(--fg-muted); font-size: 12px; }
+.branch.good { border-left: 3px solid var(--good); }
+.branch.bad { border-left: 3px solid var(--bad); }
+.branch.warn { border-left: 3px solid var(--warn); }
+
+/* ---------- test cards ---------- */
+
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.test {
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.test-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.test-top .tn {
+  font: 700 10.5px var(--font-mono);
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.test-top .verdict { margin-left: auto; }
+.test-io {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+}
+.test-io .arr { color: var(--accent); font-weight: 700; }
+.test-io code { font-size: 11.5px; }
+.test-io > * { max-width: 100%; min-width: 0; }
+.test-io code { overflow-wrap: anywhere; white-space: normal; }
+.test .chip {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  height: auto;
+  border-radius: 9px;
+  line-height: 1.4;
+}
+.test .note { color: var(--fg-muted); font-size: 12px; line-height: 1.45; }
+
+.room-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.room {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font: 500 11.5px var(--font-mono);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.face {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  min-width: 0;
+}
+.face h4 {
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 12px var(--font-mono);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.face.bad { background: var(--bad-soft); border-color: transparent; }
+.face.bad h4 { color: var(--bad); }
+.face.ok h4 { color: var(--good); }
+.face code { display: inline-block; margin: 3px 0; }
+
+/* ---------- stage 3 ---------- */
+
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.scope {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.scope .sname { font: 700 13px var(--font-mono); }
+.scope .swhere { display: block; color: var(--fg-muted); font-size: 11.5px; margin-top: 3px; }
+.scope.picked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.scope .pick {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font: 700 10px var(--font-mono);
+}
+
+pre.code {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 13px;
+  overflow-x: auto;
+  font: 400 12.5px/1.65 var(--font-mono);
+  -webkit-overflow-scrolling: touch;
+}
+pre.code code { background: none; padding: 0; color: inherit; font-size: inherit; white-space: pre; }
+pre.code .c { color: var(--code-dim); }
+
+.anatomy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.anat {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.anat b {
+  display: block;
+  font: 600 11.5px var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
+}
+.anat span { color: var(--fg-muted); }
+
+.timeline {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.tl-row .actor {
+  font: 600 10.5px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--fg-muted);
+  text-align: right;
+}
+.tl-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tl-body .say {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  line-height: 1.4;
+}
+.tl-row.you .say { background: var(--accent); color: var(--surface); }
+.tl-row .say.tool {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 11.5px var(--font-mono);
+  border: 1px dashed var(--accent);
+}
+.tl-row .say.win { background: var(--good-soft); color: var(--good); font-weight: 600; }
+
+/* ---------- matrix ---------- */
+
+.matrix-wrap {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table.matrix {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+table.matrix th, table.matrix td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: center;
+}
+table.matrix tr:last-child th,
+table.matrix tr:last-child td { border-bottom: 0; }
+table.matrix thead th {
+  background: var(--surface-2);
+  color: var(--fg-muted);
+  font: 600 10px var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+table.matrix tbody th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.mdot {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+.mdot.half {
+  background: transparent;
+  border: 2px solid var(--accent);
+  opacity: .6;
+}
+.mdot.none { background: transparent; border: 1.5px dashed var(--line); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 9px;
+  color: var(--fg-muted);
+  font: 500 11px var(--font-mono);
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .mdot { width: 12px; height: 12px; }
+
+/* status */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.status-col {
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  min-width: 0;
+}
+.status-col h4 {
+  margin: 0 0 8px;
+  font: 600 11px var(--font-mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.status-col.ok h4 { color: var(--good); }
+.status-col.todo h4 { color: var(--warn); }
+.status-col .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* roadmap */
+.road {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 7px;
+  margin-top: 12px;
+}
+.rstep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.rstep .rn { font: 600 10.5px var(--font-mono); color: var(--fg-muted); }
+.rstep.done { opacity: .72; }
+.rstep.done .rn { color: var(--good); }
+.rstep.next { border-color: var(--accent); background: var(--accent-soft); }
+.rstep.next .rn { color: var(--accent); }
+
+/* glossary */
+.gloss {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 8px;
+}
+.gitem {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.gitem b {
+  display: block;
+  font: 600 12px var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.gitem span { color: var(--fg-muted); }
+
+.foot {
+  margin-top: 44px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--fg-muted);
+  font: 500 11px var(--font-mono);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 16px;
+  }
+  .side { position: static; }
+  .steps-nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .steps-nav a {
+    grid-template-columns: auto auto;
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    gap: 6px;
+  }
+  .steps-nav li:not(:last-child) .dot::after { display: none; }
+  .steps-nav .dot { width: 20px; height: 20px; font-size: 9.5px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; }
+  .map-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .map-row .arrow-h { display: none; }
+  .branch { grid-template-columns: minmax(100px, max-content) 18px minmax(0, 1fr); }
+  .branch .why { grid-column: 1 / -1; }
+  .scope-grid { grid-template-columns: minmax(0, 1fr); }
+  .tl-row { grid-template-columns: 70px minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .panel { padding: 13px 11px 10px; }
+  .contrib { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .test-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .side, .theme-btn { display: none; }
+  .shell { display: block; padding: 0; }
+  .panel, .test, .face { box-shadow: none; break-inside: avoid; }
+  pre.code { white-space: pre-wrap; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="side">
+  <div class="brand">
+    rooms-mcp
+    <small>GOAL → 4 STAGES → LIVE</small>
+  </div>
+  <ol class="steps-nav" aria-label="ধাপ">
+    <li><a href="#stage-0"><span class="dot">0</span><span>পথ বাছা</span></a></li>
+    <li><a href="#stage-1"><span class="dot">1</span><span>দুটো tool</span></a></li>
+    <li><a href="#stage-2"><span class="dot">2</span><span>Inspector test</span></a></li>
+    <li><a href="#stage-3"><span class="dot">3</span><span>Claude Code</span></a></li>
+    <li class="live"><a href="#stage-4"><span class="dot">✓</span><span>লক্ষ্য সত্যি</span></a></li>
+  </ol>
+  <span class="side-badge">LESSON 4 শেষ</span>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="থিম বদলাও">থিম: auto</button>
+</aside>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div>
+    <p class="kicker">Claude Academy · Build an MCP server · Lesson 1–4</p>
+    <h1>rooms-mcp পথচলা</h1>
+    <p class="lede">একটা লক্ষ্য, চারটা ধাপ। প্রতিটা ধাপ কী যোগ করল — চোখে দেখার জন্য।</p>
+    <div class="hero-facts">
+      <span class="fact">২ tools</span>
+      <span class="fact">১ mock API</span>
+      <span class="fact">৪ lesson</span>
+      <span class="fact">১ live booking ✓</span>
+    </div>
+  </div>
+  <div class="goal-chat" aria-label="শেষ ফলাফল: আসল কথোপকথন">
+    <div class="who">লক্ষ্য — শেষ ফলাফল</div>
+    <div class="bubble user">৬ জনের জন্য ২০২৭-০৩-০২, ১০টায় room খুঁজে Sunrise Hall বুক করো</div>
+    <div class="bubble tool">find_available_rooms</div>
+    <div class="bubble claude">৩টা room আছে: Sunrise Hall (6), Board Room (12), Workshop Room (20)। কোনটা বুক করব?</div>
+    <div class="bubble user">book Sunrise Hall</div>
+    <div class="bubble tool">book_room</div>
+    <div class="bubble claude">✓ বুক হয়ে গেছে। Sunrise Hall — ২০২৭-০৩-০২, ১০:০০।</div>
+  </div>
+</header>
+
+<!-- ================= STAIRCASE ================= -->
+<section class="panel" id="map" aria-label="পথের সারসংক্ষেপ">
+  <div class="panel-head">
+    <h2>পথটা সিঁড়ির মতো — প্রতিটা ধাপ উপরে ওঠায়</h2>
+    <span class="small">ব্লকে click করলে সেই ধাপে যাবে</span>
+  </div>
+  <div class="scroller">
+    <svg viewBox="0 0 972 320" role="img" aria-label="চারটা ধাপ সিঁড়ির মতো ওঠে: পথ বাছা, দুটো tool, Inspector-এ test, Claude Code-এ জোড়া; শেষ ধাপে লক্ষ্য সত্যি — Claude Sunrise Hall বুক করল।">
+      <defs>
+        <marker id="up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
+        </marker>
+      </defs>
+
+      <line x1="40" y1="304" x2="932" y2="304" stroke="var(--line)" stroke-width="1.5"></line>
+
+      <a class="jblock" data-step="0" href="#stage-0">
+        <rect class="svg-box" x="40" y="246" width="164" height="58" rx="10"></rect>
+        <text class="svg-tag" x="54" y="266">STAGE 0 · L1</text>
+        <text class="svg-title" x="54" y="286">MCP পথ বাছা</text>
+      </a>
+
+      <a class="jblock" data-step="1" href="#stage-1">
+        <rect class="svg-box" x="222" y="196" width="164" height="108" rx="10"></rect>
+        <text class="svg-tag" x="236" y="216">STAGE 1 · L2</text>
+        <text class="svg-title" x="236" y="236">দুটো tool</text>
+        <text class="svg-sub" x="236" y="255">+ find_available_rooms</text>
+        <text class="svg-sub" x="236" y="270">+ book_room</text>
+      </a>
+
+      <a class="jblock" data-step="2" href="#stage-2">
+        <rect class="svg-box" x="404" y="148" width="164" height="156" rx="10"></rect>
+        <text class="svg-tag" x="418" y="168">STAGE 2 · L3</text>
+        <text class="svg-title" x="418" y="188">Inspector test</text>
+        <text class="svg-sub" x="418" y="207">+ mock API :8001</text>
+        <text class="svg-sub" x="418" y="222">+ success path প্রমাণ</text>
+        <text class="svg-sub" x="418" y="237">+ modern protocol ✓</text>
+      </a>
+
+      <a class="jblock" data-step="3" href="#stage-3">
+        <rect class="svg-box" x="586" y="100" width="164" height="204" rx="10"></rect>
+        <text class="svg-tag" x="600" y="120">STAGE 3 · L4</text>
+        <text class="svg-title" x="600" y="140">Claude Code-এ</text>
+        <text class="svg-title" x="600" y="158">জোড়া</text>
+        <text class="svg-sub" x="600" y="177">+ user scope</text>
+        <text class="svg-sub" x="600" y="192">+ BOOKING_API_URL</text>
+        <text class="svg-sub" x="600" y="207">+ ✔ Connected</text>
+        <text class="svg-sub" x="600" y="222">+ নতুন session</text>
+      </a>
+
+      <a class="jblock" data-step="4" href="#stage-4">
+        <rect class="svg-box-accent" x="768" y="42" width="164" height="262" rx="12"></rect>
+        <text class="svg-tag" x="782" y="66">LIVE ✓</text>
+        <text class="svg-title" x="782" y="88">Claude বুক করল</text>
+        <text class="svg-sub" x="782" y="108">Sunrise Hall</text>
+        <text class="svg-sub" x="782" y="123">2027-03-02 · 10:00</text>
+        <text class="svg-sub" x="782" y="138">খুঁজল → জিজ্ঞেস করল</text>
+        <text class="svg-sub" x="782" y="153">তারপর বুক করল</text>
+      </a>
+
+      <path class="svg-arrow" d="M208,262 L218,218" marker-end="url(#up)"></path>
+      <text class="svg-plus" x="196" y="236">+</text>
+      <path class="svg-arrow" d="M390,212 L400,166" marker-end="url(#up)"></path>
+      <text class="svg-plus" x="378" y="184">+</text>
+      <path class="svg-arrow" d="M572,162 L582,118" marker-end="url(#up)"></path>
+      <text class="svg-plus" x="560" y="134">+</text>
+      <path class="svg-arrow" d="M754,112 L764,64" marker-end="url(#up)"></path>
+      <text class="svg-plus" x="742" y="86">+</text>
+    </svg>
+  </div>
+  <div class="journey-bar" role="group" aria-label="ধাপে ধাপে দেখাও">
+    <button class="jbtn active" data-step="all" type="button">সব ধাপ</button>
+    <button class="jbtn" data-step="0" type="button">0 · পথ</button>
+    <button class="jbtn" data-step="1" type="button">1 · হাত</button>
+    <button class="jbtn" data-step="2" type="button">2 · প্রমাণ</button>
+    <button class="jbtn" data-step="3" type="button">3 · দরজা</button>
+    <button class="jbtn" data-step="4" type="button">✓ লক্ষ্য</button>
+  </div>
+  <div class="journey-note" id="journeyNote" aria-live="polite">প্রতিটা ধাপ আগের ধাপের উপর একটু ক্ষমতা যোগ করে। উপরের বোতাম চাপলে দেখো কোন ধাপ কী যোগ করল।</div>
+</section>
+
+<!-- ================= STAGE 0 ================= -->
+<section id="stage-0">
+  <div class="stage-head">
+    <span class="stage-num">0</span>
+    <h2>কোথা দিয়ে Claude পৌঁছাবে?</h2>
+    <span class="stage-chip">Lesson 1</span>
+  </div>
+  <div class="contrib">
+    <span class="tag">GOAL-এ যোগ</span>
+    <span><strong>পথ।</strong> Claude আর booking system-এর মাঝে দোভাষী ঠিক হলো: MCP server।</span>
+  </div>
+
+  <figure class="panel">
+    <div class="scroller">
+      <svg viewBox="0 0 940 226" role="img" aria-label="তিনটা রাস্তা তুলনা: Direct API আর CLI লক্ষ্যে পৌঁছায় না; MCP server discoverable, testable, দুই client-এ চলে — বাছলাম।">
+        <defs>
+          <marker id="a0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--fg-muted)"></path>
+          </marker>
+          <marker id="a0g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
+          </marker>
+        </defs>
+
+        <rect class="svg-box-ghost" x="14" y="14" width="280" height="56" rx="10"></rect>
+        <text class="svg-title" x="28" y="38">Direct API</text>
+        <text class="svg-sub" x="28" y="56">আলাদা glue · tool discovery নেই</text>
+        <line class="svg-arrow-muted" x1="294" y1="42" x2="560" y2="42" marker-end="url(#a0)"></line>
+        <rect class="svg-box-ghost" x="566" y="14" width="360" height="56" rx="10"></rect>
+        <text class="svg-bad" x="582" y="38">✗ Claude জানে না কী কী করা যায়</text>
+        <text class="svg-sub" x="582" y="56">client বদলালে আবার নতুন কাজ</text>
+
+        <rect class="svg-box-ghost" x="14" y="84" width="280" height="56" rx="10"></rect>
+        <text class="svg-title" x="28" y="108">CLI</text>
+        <text class="svg-sub" x="28" y="126">মানুষের command · structured output নেই</text>
+        <line class="svg-arrow-muted" x1="294" y1="112" x2="560" y2="112" marker-end="url(#a0)"></line>
+        <rect class="svg-box-ghost" x="566" y="84" width="360" height="56" rx="10"></rect>
+        <text class="svg-bad" x="582" y="108">✗ output parse · error বোঝা কঠিন</text>
+        <text class="svg-sub" x="582" y="126">Claude-এর জন্য বানানো নয়</text>
+
+        <rect class="svg-box-accent" x="14" y="154" width="280" height="58" rx="10"></rect>
+        <text class="svg-tag" x="28" y="170">✓ বাছলাম</text>
+        <text class="svg-title" x="28" y="187">MCP server</text>
+        <text class="svg-sub" x="28" y="204">নাম + description + schema</text>
+        <line class="svg-arrow" x1="294" y1="183" x2="560" y2="183" marker-end="url(#a0g)"></line>
+        <rect class="svg-box-accent" x="566" y="154" width="360" height="58" rx="10"></rect>
+        <text class="svg-good" x="582" y="176">✓ tools discover হয়</text>
+        <text class="svg-sub" x="582" y="196">✓ Inspector-এ test · ✓ এক server, দুই client</text>
+      </svg>
+    </div>
+    <figcaption>ডান দিকের বাক্সগুলো = লক্ষ্যে পৌঁছাতে গিয়ে কী পাই বা কী হারাই। শুধু MCP লেনে চেক ✓।</figcaption>
+  </figure>
+</section>
+
+<!-- ================= STAGE 1 ================= -->
+<section id="stage-1">
+  <div class="stage-head">
+    <span class="stage-num">1</span>
+    <h2>মানুষের কথা → দুটো tool</h2>
+    <span class="stage-chip">Lesson 2</span>
+    <span class="stage-chip">server.py</span>
+  </div>
+  <div class="contrib">
+    <span class="tag">GOAL-এ যোগ</span>
+    <span><strong>হাত।</strong> Claude এখন খুঁজতে আর বুক করতে পারে। ভুল input API-তে যায় না। Write fail-এ নিরাপদ বার্তা পায়।</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>১. মানুষের চাওয়া → tool → ফল</h2>
+    </div>
+    <div class="map-rows">
+      <div class="map-row">
+        <span class="q">“৬ জনের room আছে?”</span>
+        <span class="parrow arrow-h">→</span>
+        <span class="tool">find_available_rooms</span>
+        <span class="parrow arrow-h">→</span>
+        <span class="res">
+          <span class="chip">1 Sunrise Hall · 6</span>
+          <span class="chip">3 Board Room · 12</span>
+          <span class="chip">4 Workshop Room · 20</span>
+        </span>
+      </div>
+      <div class="map-row">
+        <span class="q">“Sunrise Hall বুক করো”</span>
+        <span class="parrow arrow-h">→</span>
+        <span class="tool">book_room</span>
+        <span class="parrow arrow-h">→</span>
+        <span class="res">
+          <span class="chip good">✓ booked · room 1 · 2027-03-02 · 10:00</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>২. <code>find_available_rooms</code> ভেতরে কী করে</h2>
+      <span class="small">in: day · hour · people</span>
+    </div>
+    <div class="pipe-wrap">
+      <div class="pipe">
+        <div class="pnode"><span class="pn">STEP 1</span>validate<br><code>day, 0–23, ≥1</code></div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">STEP 2</span><code>GET /rooms</code></div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">STEP 3</span><code>GET /bookings?day</code></div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">STEP 4</span>booked বাদ<br>seats &lt; people বাদ</div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">STEP 5</span><code>sanitize_text</code><br>control char · 80 limit</div>
+        <span class="parrow">→</span>
+        <div class="pnode accent"><span class="pn">OUT</span><code>available_rooms: [ … ]</code></div>
+      </div>
+    </div>
+    <figcaption>ভুল input Step 1-এই আটকে যায় — API-তে যায় না। Output-এর room নাম Claude-কে দেওয়ার আগে পরিষ্কার হয়।</figcaption>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>৩. <code>book_room</code> — এক call, চারটা পরিণতি</h2>
+    </div>
+    <div class="branches">
+      <div class="branch bad">
+        <span class="chip bad">connection fail / 500+</span>
+        <span class="arr">→</span>
+        <span>“may or may not have gone through. <strong>Do not retry</strong>… Ask the person to check.”</span>
+        <span class="why">outcome অজানা; retry = double booking</span>
+      </div>
+      <div class="branch warn">
+        <span class="chip warn">404</span>
+        <span class="arr">→</span>
+        <span>“No room has the ID {id}. <strong>Call find_available_rooms</strong>…”</span>
+        <span class="why">Claude-কে recovery পথ দেখায়</span>
+      </div>
+      <div class="branch warn">
+        <span class="chip warn">409 / অন্য 4xx</span>
+        <span class="arr">→</span>
+        <span>“Booking failed with status {status}.”</span>
+        <span class="why">অন্তত status জানায়</span>
+      </div>
+      <div class="branch good">
+        <span class="chip good">2xx</span>
+        <span class="arr">→</span>
+        <span><code>{"booked": true, "room_id": 1, "day": "2027-03-02", "hour": 10}</code></span>
+        <span class="why">লক্ষ্য পূরণ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>৪. নিরাপত্তা — এই ধাপে কোন স্তর তৈরি হলো</h2>
+    </div>
+    <div class="room-strip">
+      <span class="chip good">✓ input validation — Pydantic</span>
+      <span class="chip good">✓ output sanitize — untrusted নাম</span>
+      <span class="chip good">✓ API key — .env, code-তে নয়</span>
+      <span class="chip ghost">⏳ access control — Lesson 11</span>
+      <span class="chip ghost">⏳ rate limiting — Lesson 11</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STAGE 2 ================= -->
+<section id="stage-2">
+  <div class="stage-head">
+    <span class="stage-num">2</span>
+    <h2>Inspector-এ server একা test</h2>
+    <span class="stage-chip">Lesson 3</span>
+    <span class="stage-chip">mock API</span>
+  </div>
+  <div class="contrib">
+    <span class="tag">GOAL-এ যোগ</span>
+    <span><strong>প্রমাণ।</strong> Server একা সব পথ পার করে — success, ভুল input, 404, API down। Claude-এ connect করার আগেই নিশ্চিত হলাম।</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>১. এক ব্যর্থতার দুই মুখ</h2>
+      <span class="small">fictional API: <code>booking.example.com</code></span>
+    </div>
+    <div class="split">
+      <div class="face bad">
+        <h4>Client যা দেখে</h4>
+        <code>Error executing tool find_available_rooms</code>
+        <div class="small">Claude বুঝতেই পারত না কী হয়েছে।</div>
+      </div>
+      <div class="face ok">
+        <h4>Console log যা দেখে</h4>
+        <code>httpx2.ConnectError: [Errno 8] nodename nor servname provided, or not known</code>
+        <div class="small">DNS ওই নাম চেনে না — তাই request ব্যর্থ।</div>
+      </div>
+    </div>
+    <figcaption><strong>শিক্ষা:</strong> vague error মানে server log দেখো। Lesson 6-এ client-এর বার্তাটাকেই কাজের বানাব।</figcaption>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>২. Mock API — success path দেখার জন্য</h2>
+      <span class="small">stdlib only · memory-তে data · বন্ধ করলে reset</span>
+    </div>
+    <div class="pipe-wrap">
+      <div class="pipe">
+        <div class="pnode"><span class="pn">SERVER</span><code>server.py</code></div>
+        <span class="parrow">→</span>
+        <div class="pnode accent"><span class="pn">HTTP · ENV BOOKING_API_URL</span><code>127.0.0.1:8001</code></div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">GET</span><code>/rooms</code><br><code>/bookings?day</code></div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">POST</span><code>/bookings</code><br>201 · 404 · 409 · 400</div>
+      </div>
+    </div>
+    <div class="room-strip" style="margin-top: 10px;">
+      <span class="chip ghost">data:</span>
+      <span class="room">1 · Sunrise Hall · 6</span>
+      <span class="room">2 · Quiet Room · 3</span>
+      <span class="room">3 · Board Room · 12</span>
+      <span class="room">4 · Workshop Room · 20</span>
+      <span class="chip acc">seeded booking: room 2 · 2027-03-02 · 10</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>৩. আসল output — ৮টা test</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test">
+        <div class="test-top"><span class="tn">01</span>tools/list <span class="verdict chip good">✓</span></div>
+        <div class="test-io"><code>Connect</code> <span class="arr">→</span> <span class="chip">find_available_rooms</span> <span class="chip">book_room</span></div>
+        <div class="note">নাম, description, schema সব আছে। Claude এগুলোই দেখে tool বাছে।</div>
+      </div>
+      <div class="test">
+        <div class="test-top"><span class="tn">02</span>find · fictional API <span class="verdict chip bad">vague</span></div>
+        <div class="test-io"><code>day=2027-03-02 hour=10 people=6</code> <span class="arr">→</span> <span class="chip bad">Error executing tool…</span></div>
+        <div class="note">Console-এ আসল কারণ ConnectError — উপরের দুই মুখ।</div>
+      </div>
+      <div class="test">
+        <div class="test-top"><span class="tn">03</span>find · <code>day=tomorrow</code> <span class="verdict chip good">✓ actionable</span></div>
+        <div class="test-io"><span class="chip bad">day</span> <span class="arr">→</span> <span class="chip">Input should be a valid date or datetime, input is too short</span></div>
+        <div class="note">API-তে যাওয়ার আগেই ধরে। Field-এর নাম + কারণ — Claude নিজে ঠিক করতে পারে।</div>
+      </div>
+      <div class="test">
+        <div class="test-top"><span class="tn">04</span>book · fictional API <span class="verdict chip good">✓ safe</span></div>
+        <div class="test-io"><span class="chip bad">connection fail</span> <span class="arr">→</span> <span class="chip">may or may not have gone through · do not retry</span></div>
+        <div class="note">Outcome অজানা — Claude-কে থামায়, মানুষকে check করতে বলে।</div>
+      </div>
+      <div class="test">
+        <div class="test-top"><span class="tn">05</span>find · mock <span class="verdict chip good">✓ success</span></div>
+        <div class="test-io"><code>people=6</code> <span class="arr">→</span> <span class="chip">1</span> <span class="chip">3</span> <span class="chip">4</span></div>
+        <div class="note">Room 2 নেই (seats 3 &lt; 6)। Mock log-এ দুটো GET। Output text + structuredContent — দুটোতেই একই data।</div>
+      </div>
+      <div class="test">
+        <div class="test-top"><span class="tn">06</span>book room 1 → find আবার <span class="verdict chip good">✓ persist</span></div>
+        <div class="room-strip">
+          <span class="small">আগে:</span>
+          <span class="room">1 Sunrise</span><span class="room">3 Board</span><span class="room">4 Workshop</span>
+        </div>
+        <div class="room-strip">
+          <span class="small">book 1 → পরে:</span>
+          <span class="room" style="opacity:.45; text-decoration: line-through;">1 Sunrise</span><span class="room">3 Board</span><span class="room">4 Workshop</span>
+        </div>
+        <div class="note">POST /bookings 201 → আবার find-এ room 1 গায়েব। Filter booking respect করছে।</div>
+      </div>
+      <div class="test">
+        <div class="test-top"><span class="tn">07</span>book room 197 <span class="verdict chip good">✓ 404</span></div>
+        <div class="test-io"><code>room_id=197</code> <span class="arr">→</span> <span class="chip">No room has the ID 197. Call find_available_rooms…</span></div>
+        <div class="note">Mock 404 দিল, আমাদের custom message id বসিয়ে দিল। 7 টাইপ করার কথা ছিল — 197 হলো; পথ একই।</div>
+      </div>
+      <div class="test">
+        <div class="test-top"><span class="tn">08</span>protocol · modern <span class="verdict chip good">✓</span></div>
+        <div class="test-io"><code>--protocol-era modern</code> <span class="arr">→</span> <code>tools/list</code> <span class="arr">→</span> <span class="chip">২টা tool</span></div>
+        <div class="note">Inspector default legacy; Claude Code modern চায়। দুটোতেই server চলে।</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STAGE 3 ================= -->
+<section id="stage-3">
+  <div class="stage-head">
+    <span class="stage-num">3</span>
+    <h2>Claude Code-এ আসল দরজা</h2>
+    <span class="stage-chip">Lesson 4</span>
+    <span class="stage-chip">✔ Connected</span>
+  </div>
+  <div class="contrib">
+    <span class="tag">GOAL-এ যোগ</span>
+    <span><strong>আসল ব্যবহার।</strong> Claude নিজে tool ডাকল, description মেনে অনুমতি চাইল, তারপর বুক করল।</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>১. Claude Code থেকে booking পর্যন্ত চেইন</h2>
+    </div>
+    <div class="pipe-wrap">
+      <div class="pipe">
+        <div class="pnode accent"><span class="pn">CLIENT</span><code>Claude Code</code></div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">MCP · STDIO</span><code>tools/call</code></div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">LAUNCH</span><code>uvx</code><br>temp env + dotenv</div>
+        <span class="parrow">→</span>
+        <div class="pnode"><span class="pn">SERVER</span><code>server.py</code><br>rooms</div>
+        <span class="parrow">→</span>
+        <div class="pnode accent"><span class="pn">HTTP</span><code>mock :8001</code><br>rooms · bookings</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>২. Scope — কথা কোথায় লেখা থাকবে</h2>
+    </div>
+    <div class="scope-grid">
+      <div class="scope">
+        <span class="sname">local</span>
+        <span class="swhere">শুধু তুমি · শুধু এই project</span>
+      </div>
+      <div class="scope picked">
+        <span class="sname">user</span>
+        <span class="swhere">তুমি · সব project · ~/.claude.json</span>
+        <span class="pick">COURSE PATH · বাছলাম</span>
+      </div>
+      <div class="scope">
+        <span class="sname">project</span>
+        <span class="swhere">repo-র সবাই · .mcp.json</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>৩. যে command কাজ করল — প্রতিটা অংশ কেন</h2>
+    </div>
+<pre class="code"><code>~/.cursor/extensions/anthropic.claude-code-2.1.357-darwin-arm64/resources/native-binary/claude \
+  mcp add rooms --scope user \
+  -e BOOKING_API_URL=http://127.0.0.1:8001 \
+  -- uvx --with python-dotenv --from "mcp[cli]==2.4.1" mcp run \
+  /Users/mdsoyaibrahmanzihad/projects/mcp/rooms-mcp/server.py</code></pre>
+    <div class="anatomy">
+      <div class="anat"><b>rooms</b><span>Claude Code-এ server-এর নাম</span></div>
+      <div class="anat"><b>--scope user</b><span>সব project-এ · ~/.claude.json · absolute path লাগে</span></div>
+      <div class="anat"><b>-e BOOKING_API_URL=…</b><span>mock-এর ঠিকানা; .env repo-তে নেই, তাই env দিয়ে পাঠানো (secret নয়)</span></div>
+      <div class="anat"><b>--</b><span>এর পরে launch command</span></div>
+      <div class="anat"><b>uvx</b><span>আলাদা temporary env — যেকোনো folder থেকে চলে</span></div>
+      <div class="anat"><b>--with python-dotenv</b><span>server.py dotenv import করে; না দিলে ModuleNotFoundError</span></div>
+      <div class="anat"><b>--from "mcp[cli]==2.4.1"</b><span>test করা SDK version pinned</span></div>
+      <div class="anat"><b>mcp run …/server.py</b><span>absolute path — user scope সব জায়গা থেকে চলে</span></div>
+    </div>
+    <div class="small" style="margin-top: 9px;">Course syntax <code>claude mcp add --env … rooms</code> আমাদের CLI-তে ভেঙেছিল; help বলছে নাম আগে: <code>mcp add rooms -e …</code>।</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>৪. Live run — Claude নিজে করল</h2>
+      <span class="small">আগে: <code>claude mcp list</code> → ✔ Connected · নতুন session · <code>/mcp</code> → rooms</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-row you">
+        <span class="actor">তুমি</span>
+        <div class="tl-body"><span class="say">Find a meeting room for 6 people on 2027-03-02 at 10:00.</span></div>
+      </div>
+      <div class="tl-row">
+        <span class="actor">Claude → tool</span>
+        <div class="tl-body"><span class="say tool">find_available_rooms {day, hour:10, people:6}</span></div>
+      </div>
+      <div class="tl-row">
+        <span class="actor">Mock API</span>
+        <div class="tl-body"><span class="chip">GET /rooms</span><span class="chip">GET /bookings?day=2027-03-02</span></div>
+      </div>
+      <div class="tl-row">
+        <span class="actor">Claude</span>
+        <div class="tl-body"><span class="say">৩টা room: Sunrise Hall (6), Board Room (12), Workshop Room (20)। কোনটা বুক করব?</span></div>
+      </div>
+      <div class="tl-row you">
+        <span class="actor">তুমি</span>
+        <div class="tl-body"><span class="say">book Sunrise Hall</span></div>
+      </div>
+      <div class="tl-row">
+        <span class="actor">Claude → tool</span>
+        <div class="tl-body"><span class="say tool">book_room {room_id:1, day, hour:10}</span></div>
+      </div>
+      <div class="tl-row">
+        <span class="actor">Mock API</span>
+        <div class="tl-body"><span class="chip">POST /bookings</span><span class="chip good">201</span></div>
+      </div>
+      <div class="tl-row">
+        <span class="actor">Claude</span>
+        <div class="tl-body"><span class="say win">✓ বুক হয়ে গেছে। Sunrise Hall — 2027-03-02, 10:00।</span></div>
+      </div>
+    </div>
+    <figcaption><strong>কেন Claude জিজ্ঞেস করল?</strong> Description-এ লেখা: “Only book a room the person has agreed to.” Claude description-এর নিয়ম মেনে চলে।</figcaption>
+  </div>
+</section>
+
+<!-- ================= STAGE 4 ================= -->
+<section id="stage-4">
+  <div class="stage-head">
+    <span class="stage-num" style="background: var(--good);">✓</span>
+    <h2>লক্ষ্য সত্যি — কোন ধাপ কী দিয়েছে</h2>
+  </div>
+  <div class="contrib">
+    <span class="tag">GOAL ✓</span>
+    <span>তুমি বললে → Claude খুঁজল → জিজ্ঞেস করল → বুক করল। নিচের ম্যাট্রিক্সে দেখো প্রতিটা শর্তে কোন ধাপ দাগ দিয়েছে।</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Goal contribution map</h2>
+    </div>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>লক্ষ্যের শর্ত</th>
+            <th>0 · পথ</th>
+            <th>1 · tools</th>
+            <th>2 · test</th>
+            <th>3 · connect</th>
+            <th>LIVE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>booking system-এ পৌঁছানো</th>
+            <td><span class="mdot" title="মূল"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+            <td><span class="mdot half" title="সহায়ক"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+          </tr>
+          <tr>
+            <th>room খুঁজে পাওয়া</th>
+            <td><span class="mdot none"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+          </tr>
+          <tr>
+            <th>অনুমতি নিয়ে বুক করা</th>
+            <td><span class="mdot none"></span></td>
+            <td><span class="mdot" title="description-এর consent নিয়ম"></span></td>
+            <td><span class="mdot half" title="safe error"></span></td>
+            <td><span class="mdot" title="live-এ জিজ্ঞেস করল"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+          </tr>
+          <tr>
+            <th>ভুল / ব্যর্থতায় নিরাপদ</th>
+            <td><span class="mdot none"></span></td>
+            <td><span class="mdot" title="validation + sanitize + ToolError"></span></td>
+            <td><span class="mdot" title="failure path test"></span></td>
+            <td><span class="mdot half"></span></td>
+            <td><span class="mdot half"></span></td>
+          </tr>
+          <tr>
+            <th>Claude Code-এ সত্যিই চলে</th>
+            <td><span class="mdot none"></span></td>
+            <td><span class="mdot half"></span></td>
+            <td><span class="mdot" title="modern protocol test"></span></td>
+            <td><span class="mdot" title="scope + Connected"></span></td>
+            <td><span class="mdot" title="মূল"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="mdot"></span> মূল অবদান</span>
+      <span><span class="mdot half"></span> সহায়ক</span>
+      <span><span class="mdot none"></span> কিছু দেয়নি</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>এখনকার অবস্থা</h2>
+    </div>
+    <div class="status-grid">
+      <div class="status-col ok">
+        <h4>কাজ করে ✓</h4>
+        <div class="chips">
+          <span class="chip good">Inspector find + book</span>
+          <span class="chip good">validation error</span>
+          <span class="chip good">404 custom error</span>
+          <span class="chip good">safe write error</span>
+          <span class="chip good">legacy + modern</span>
+          <span class="chip good">live Claude call</span>
+        </div>
+      </div>
+      <div class="status-col todo">
+        <h4>বাকি / দুর্বল</h4>
+        <div class="chips">
+          <span class="chip warn">find-এ try/except নেই → L6</span>
+          <span class="chip warn">description ২ লাইন → L5</span>
+          <span class="chip ghost">access control + rate limit → L11</span>
+          <span class="chip ghost">mock memory reset</span>
+          <span class="chip ghost">আসল API/key বসানো হয়নি</span>
+          <span class="chip ghost">output schema সাধারণ object</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>পরের পথ — Lesson 5–13</h2>
+    </div>
+    <div class="road">
+      <div class="rstep done"><span class="rn">01</span><span>পথ বাছা</span></div>
+      <div class="rstep done"><span class="rn">02</span><span>টাস্ক-ভিত্তিক tools</span></div>
+      <div class="rstep done"><span class="rn">03</span><span>Inspector test</span></div>
+      <div class="rstep done"><span class="rn">04</span><span>Claude Code-এ যোগ</span></div>
+      <div class="rstep next"><span class="rn">05</span><span>Write tool descriptions</span></div>
+      <div class="rstep"><span class="rn">06</span><span>Write error messages</span></div>
+      <div class="rstep"><span class="rn">07</span><span>Tools vs Resources vs Prompts</span></div>
+      <div class="rstep"><span class="rn">08</span><span>Add a resource</span></div>
+      <div class="rstep"><span class="rn">09</span><span>Add a prompt</span></div>
+      <div class="rstep"><span class="rn">10</span><span>Streamable HTTP URL</span></div>
+      <div class="rstep"><span class="rn">11</span><span>Sign-in option</span></div>
+      <div class="rstep"><span class="rn">12</span><span>Pass data tool → tool</span></div>
+      <div class="rstep"><span class="rn">13</span><span>Long-running tools</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>নামের চিটশিট</h2>
+    </div>
+    <div class="gloss">
+      <div class="gitem"><b>Claude (model)</b><span>সিদ্ধান্ত নেয় — কোন tool, কী argument, কখন জিজ্ঞেস করবে</span></div>
+      <div class="gitem"><b>Claude Code</b><span>MCP client — Claude-এর কথা server-এ পৌঁছায়</span></div>
+      <div class="gitem"><b>MCP Inspector</b><span>test client — মানুষ নিজেই caller</span></div>
+      <div class="gitem"><b>rooms MCP server</b><span>server.py — দুটো tool expose করে</span></div>
+      <div class="gitem"><b>Booking API</b><span>পেছনের system — mock :8001 / আসল fictional</span></div>
+      <div class="gitem"><b>MCP protocol</b><span>কথার নিয়ম — tools/list, tools/call</span></div>
+      <div class="gitem"><b>Tool</b><span>নাম + description + input schema + hints</span></div>
+      <div class="gitem"><b>Description</b><span>Claude-এর UI — এটাই পড়ে tool বাছে ও নিয়ম মেনে</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  আসল command, output আর repo state থেকে · 2026-12-24 · github.com/Soyaib10/mcp · commit c5e13c7 · SDK 2.4.1
+</footer>
+
+</main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("themeBtn");
+  var order = ["auto", "light", "dark"];
+  var cur = "auto";
+  try { cur = localStorage.getItem("roomsGuideTheme") || "auto"; } catch (e) {}
+  function apply() {
+    if (cur === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", cur);
+    btn.textContent = "থিম: " + cur;
+  }
+  btn.addEventListener("click", function () {
+    cur = order[(order.indexOf(cur) + 1) % order.length];
+    try { localStorage.setItem("roomsGuideTheme", cur); } catch (e) {}
+    apply();
+  });
+  apply();
+
+  /* journey player: highlight one staircase block + say what it added */
+  var blocks = document.querySelectorAll(".jblock");
+  var jbtns = document.querySelectorAll(".jbtn");
+  var note = document.getElementById("journeyNote");
+  var notes = {
+    all: "প্রতিটা ধাপ আগের ধাপের উপর একটু ক্ষমতা যোগ করে। উপরের বোতাম চাপলে দেখো কোন ধাপ কী যোগ করল।",
+    0: "<b>Stage 0 · পথ:</b> MCP server বাছা — Claude-এর জন্য discoverable, testable দরজা।",
+    1: "<b>Stage 1 · হাত:</b> দুটো tool — খোঁজা আর বুক করা; সাথে validation, sanitize, safe error।",
+    2: "<b>Stage 2 · প্রমাণ:</b> Inspector + mock API দিয়ে success, 404, ভুল input, API down — সব পথ test।",
+    3: "<b>Stage 3 · দরজা:</b> Claude Code-এ user scope-এ যোগ, env সহ — ✔ Connected, নতুন session-এ rooms।",
+    4: "<b>Live ✓:</b> Claude খুঁজল → জিজ্ঞেস করল → Sunrise Hall বুক করল। লক্ষ্য পূর্ণ।"
+  };
+  function showStep(step) {
+    jbtns.forEach(function (b) {
+      b.classList.toggle("active", b.dataset.step === step);
+    });
+    blocks.forEach(function (bl) {
+      var isAll = step === "all";
+      bl.classList.toggle("dim", !isAll && bl.dataset.step !== step);
+      bl.classList.toggle("focus", !isAll && bl.dataset.step === step);
+    });
+    note.innerHTML = notes[step];
+  }
+  jbtns.forEach(function (b) {
+    b.addEventListener("click", function () { showStep(b.dataset.step); });
+  });
+
+  /* sidebar scrollspy */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll(".steps-nav li"));
+  function spy() {
+    var y = window.scrollY + 130;
+    var current = null;
+    sections.forEach(function (s) { if (s.offsetTop <= y) current = s.id; });
+    navItems.forEach(function (li) {
+      var a = li.querySelector("a");
+      li.classList.toggle("active", !!a && a.getAttribute("href") === "#" + current);
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>
