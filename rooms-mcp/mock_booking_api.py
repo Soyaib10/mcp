@@ -26,6 +26,17 @@ BOOKINGS = [
     {"id": 1, "room_id": 2, "day": "2027-03-02", "hour": 10},
 ]
 
+AGENDA = """# Spring Workshop Agenda
+
+All sessions are on 2027-03-02.
+
+| Time  | Session                     |
+|-------|-----------------------------|
+| 10:00 | Opening and welcome         |
+| 11:00 | Building MCP servers        |
+| 13:00 | Testing tools with Inspector |
+"""
+
 _lock = threading.Lock()
 
 
@@ -34,6 +45,14 @@ class BookingHandler(BaseHTTPRequestHandler):
         payload = json.dumps(body).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def _send_text(self, status: int, body: str, content_type: str) -> None:
+        payload = body.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
@@ -53,6 +72,9 @@ class BookingHandler(BaseHTTPRequestHandler):
             with _lock:
                 result = [b for b in BOOKINGS if day is None or b["day"] == day]
             self._send_json(200, result)
+            return
+        if parsed.path == "/agenda":
+            self._send_text(200, AGENDA, "text/markdown")
             return
         self._send_json(404, {"error": "not found"})
 

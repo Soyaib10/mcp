@@ -6,7 +6,7 @@ from typing import Annotated, Any
 import httpx2
 from dotenv import load_dotenv
 from mcp.server import MCPServer
-from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.mcpserver.exceptions import ResourceError, ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
@@ -157,6 +157,36 @@ async def book_room(
         "day": day.isoformat(),
         "hour": hour,
     }
+
+
+@mcp.resource(
+    "agenda://spring-workshop",
+    name="spring-workshop-agenda",
+    description="Latest agenda for the spring workshop, with session times.",
+    mime_type="text/markdown",
+)
+async def spring_workshop_agenda() -> str:
+    """Return the current spring workshop agenda as markdown."""
+    try:
+        response = await api.get("/agenda")
+    except httpx2.RequestError:
+        raise ResourceError(
+            "The room service is not responding. "
+            "Cannot load the agenda. Try again later."
+        )
+
+    if response.status_code >= 500:
+        raise ResourceError(
+            "The room service is not responding. "
+            "Cannot load the agenda. Try again later."
+        )
+    if response.status_code >= 400:
+        raise ResourceError(
+            f"Could not load the agenda "
+            f"(status {response.status_code}). Try again later."
+        )
+
+    return response.text
 
 
 if __name__ == "__main__":
