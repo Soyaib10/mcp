@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MCP শেখার খাতা</title>
-<meta name="description" content="MCP Lesson 1–10 — animation আর diagram-এ শেখা।">
+<meta name="description" content="MCP Lesson 1–11 — animation আর diagram-এ শেখা।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&family=Sora:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1059,10 +1059,18 @@ details.gotcha .gbody b { color: var(--fg); }
 .flip-back .a { font-size: 12.5px; line-height: 1.65; color: var(--fg-muted); overflow-y: auto; }
 .flip-back .a b { color: var(--fg); }
 
-/* ---------- ch 15 roadmap + glossary ---------- */
+/* ---------- ch 12 auth ---------- */
+
+.auth-stage { margin-top: 14px; padding: 15px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 62px; }
+.auth-stage .mcode { font-size: 11.5px; }
+.auth-tests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+@media (max-width: 760px) { .auth-tests { grid-template-columns: minmax(0, 1fr); } }
+.auth-tests .tile { opacity: 1; filter: none; }
+
+/* ---------- ch 16 roadmap + glossary ---------- */
 
 .road { position: relative; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px; margin-top: 22px; padding-top: 6px; }
-.road::before { content: ""; position: absolute; left: 2%; right: 2%; top: 23px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--violet-c) 55%, var(--teal-c) 78%, var(--line-strong) 78%); }
+.road::before { content: ""; position: absolute; left: 2%; right: 2%; top: 23px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--violet-c) 60%, var(--teal-c) 85%, var(--line-strong) 85%); }
 .rm { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
 .rm .n { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; font: 700 11px var(--font-mono); background: var(--surface-strong); border: 1px solid var(--line-strong); color: var(--fg-muted); z-index: 1; }
 .rm.done .n { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
@@ -1121,10 +1129,11 @@ details.gotcha .gbody b { color: var(--fg); }
         <a href="#ch-09">09 Loop</a>
         <a href="#ch-10">10 Test</a>
         <a href="#ch-11">11 Connect</a>
-        <a href="#ch-12">12 Security</a>
-        <a href="#ch-13">13 Cheat</a>
-        <a href="#ch-14">14 Quiz</a>
-        <a href="#ch-15">15 পরে</a>
+        <a href="#ch-12">12 Auth</a>
+        <a href="#ch-13">13 Security</a>
+        <a href="#ch-14">14 Cheat</a>
+        <a href="#ch-15">15 Quiz</a>
+        <a href="#ch-16">16 পরে</a>
       </nav>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="থিম বদলাও">থিম: auto</button>
@@ -1138,15 +1147,15 @@ details.gotcha .gbody b { color: var(--fg); }
 <section class="hero wrap" aria-label="শুরু">
   <div class="hero-grid">
     <div class="hero-copy">
-      <span class="hero-kicker"><i></i>Claude Academy · Model Context Protocol · Lesson 1–10</span>
+      <span class="hero-kicker"><i></i>Claude Academy · Model Context Protocol · Lesson 1–11</span>
       <h1><span class="grad-text">MCP, চোখে দেখে</span><br>শেখা</h1>
-      <p class="hero-lead">room খোঁজা থেকে streamable HTTP — পুরো সিস্টেম, animation আর diagram-এ। কম পড়া, বেশি দেখা।</p>
+      <p class="hero-lead">room খোঁজা থেকে streamable HTTP ও OAuth auth — পুরো সিস্টেম, animation আর diagram-এ। কম পড়া, বেশি দেখা।</p>
       <div class="hero-cta">
         <a class="btn" href="#ch-00">যাত্রা শুরু ↓</a>
-        <a class="btn ghost" href="#ch-14">Quiz-এ ঝাঁপ</a>
+        <a class="btn ghost" href="#ch-15">Quiz-এ ঝাঁপ</a>
       </div>
       <div class="stats" aria-label="এক নজরে">
-        <span class="stat"><b data-count="10">0</b><span>lesson</span></span>
+        <span class="stat"><b data-count="11">0</b><span>lesson</span></span>
         <span class="stat"><b data-count="2">0</b><span>tool</span></span>
         <span class="stat"><b data-count="1">0</b><span>resource</span></span>
         <span class="stat"><b data-count="1">0</b><span>prompt</span></span>
@@ -1223,7 +1232,7 @@ details.gotcha .gbody b { color: var(--fg); }
   <div class="ch-head reveal">
     <span class="ch-num">00</span>
     <div class="ch-titles">
-      <p class="kick">Journey · Lesson 1 → 10</p>
+      <p class="kick">Journey · Lesson 1 → 11</p>
       <h2 class="ch-title">পথটা সিঁড়ির মতো — <span class="grad-text">LIVE পর্যন্ত</span></h2>
     </div>
     <span class="chip">৫ ধাপ</span>
@@ -1325,6 +1334,7 @@ details.gotcha .gbody b { color: var(--fg); }
       <a class="lrib" href="#ch-06"><b>8</b>Resource</a>
       <a class="lrib" href="#ch-07"><b>9</b>Prompt</a>
       <a class="lrib" href="#ch-11"><b>10</b>HTTP</a>
+      <a class="lrib" href="#ch-12"><b>11</b>Auth</a>
     </div>
   </div>
 </section>
@@ -2349,7 +2359,7 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
       </div>
       <div class="tr-cap">
         <span class="chip violet">URL-ভিত্তিক · remote সম্ভব</span>
-        <span class="chip amber">auth / sign-in → Lesson 11</span>
+        <span class="chip green">OAuth auth চালু · Lesson 11 ↓</span>
       </div>
       <div class="codecard">
         <div class="code-head"><span>rooms-mcp/server.py · __main__</span><span>Python</span></div>
@@ -2362,17 +2372,139 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
   </div>
 </section>
 
-<!-- ================= CH 12 : SECURITY + GOAL ================= -->
+<!-- ================= CH 12 : AUTH · LESSON 11 ================= -->
 <section class="ch wrap" id="ch-12">
   <div class="ch-head reveal">
     <span class="ch-num">12</span>
+    <div class="ch-titles">
+      <p class="kick">Auth · Lesson 11</p>
+      <h2 class="ch-title">OAuth, Token আর Identity</h2>
+    </div>
+    <span class="chip">OAuth 2.1 + PKCE</span>
+  </div>
+  <p class="lead reveal">HTTP server সবার জন্য খোলা রাখা যায় না। Token ছাড়া 401 gate, OAuth flow-এ token পাওয়া, আর tool-এর ভেতরে <code>token.subject</code> দিয়ে আসল user চেনা — ধাপে ধাপে দেখো।</p>
+
+  <div class="viz reveal">
+    <h3 style="font-size:15px;">1 · OAuth 2.1 + PKCE flow — ধাপে চাপ দাও বা চালাও</h3>
+    <div class="tsteps" id="authSteps" style="margin-top:12px;">
+      <button class="tstep active" data-auth="1" type="button"><span class="tn">STEP 1</span><b>401 Gate</b><span>token ছাড়া /mcp</span></button>
+      <span class="tarrow">→</span>
+      <button class="tstep" data-auth="2" type="button"><span class="tn">STEP 2</span><b>Discovery</b><span>.well-known</span></button>
+      <span class="tarrow">→</span>
+      <button class="tstep" data-auth="3" type="button"><span class="tn">STEP 3</span><b>Register</b><span>POST /register</span></button>
+      <span class="tarrow">→</span>
+      <button class="tstep" data-auth="4" type="button"><span class="tn">STEP 4</span><b>Authorize</b><span>PKCE challenge</span></button>
+      <span class="tarrow">→</span>
+      <button class="tstep" data-auth="5" type="button"><span class="tn">STEP 5</span><b>Token</b><span>POST /token</span></button>
+      <span class="tarrow">→</span>
+      <button class="tstep" data-auth="6" type="button"><span class="tn">STEP 6</span><b>Bearer Call</b><span>book_room ✓</span></button>
+    </div>
+
+    <div class="auth-stage" id="authStage">
+      <span class="achip client">Client</span>
+      <span class="mcode">POST /mcp (no token)</span>
+      <span class="arr">→</span>
+      <span class="achip server">MCPServer</span>
+      <span class="arr">→</span>
+      <span class="chip red">401 Unauthorized</span>
+      <span class="mcode">WWW-Authenticate: /.well-known/oauth-protected-resource</span>
+    </div>
+
+    <div class="trace-player">
+      <button class="btn sm" id="authRun" type="button">▶ চালাও</button>
+      <div class="pbar"><i id="authBar" style="width:17%"></i></div>
+    </div>
+    <p class="trace-note" id="authNote" aria-live="polite"><b>401 Gate ·</b> Token ছাড়া <code>/mcp</code> ডাকলে SDK-র auth middleware আগেই আটকায়। Response-এ <code>WWW-Authenticate</code> header বলে দেয় metadata কোথায়।</p>
+  </div>
+
+  <div class="viz reveal">
+    <h3 style="font-size:15px;">2 · দুটো মূল নিরাপত্তা নিয়ম</h3>
+    <div class="retry-grid" style="margin-top:12px;">
+      <div class="retry-box">
+        <h4><span class="chip green mini">Identity</span>Token থেকে নাম — Input থেকে নয়</h4>
+        <div class="retry-flow">
+          <span class="mcode">book_room(room_id, day, hour)</span>
+          <span class="chip violet mini">booked_by input নেই</span>
+        </div>
+        <div class="retry-flow" style="margin-top:8px;">
+          <span class="mcode">get_access_token()</span>
+          <span class="arr">→</span>
+          <span class="mini-bk">subject: soyaib@company.com</span>
+        </div>
+        <p class="small" style="margin-top:10px;">Token <code>None</code> হলে <code>ToolError("Sign in required...")</code>। User বা model tool argument বদলে অন্যের নামে room বুক করতে পারে না।</p>
+      </div>
+
+      <div class="retry-box">
+        <h4><span class="chip teal mini">Boundary</span>আলাদা Downstream Key</h4>
+        <div class="retry-flow">
+          <span class="achip client">Client</span>
+          <span class="mcode">OAuth token</span>
+          <span class="arr">→</span>
+          <span class="achip server">MCP server</span>
+        </div>
+        <div class="retry-flow" style="margin-top:8px;">
+          <span class="achip server">BookingApiClient</span>
+          <span class="mcode">BOOKING_API_KEY</span>
+          <span class="arr">→</span>
+          <span class="achip api">Booking API</span>
+        </div>
+        <p class="small" style="margin-top:10px;">User-এর OAuth token কখনো Mock/Booking API-তে যায় না। MCP auth আর downstream API key দুটো আলাদা boundary।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="viz reveal">
+    <h3 style="font-size:15px;">3 · ৩টা Auth Test — প্রমাণ</h3>
+    <div class="auth-tests">
+      <div class="tile"><div class="tile-top"><span class="tn">01</span>Token ছাড়া /mcp<span class="verdict chip green mini">✓ 401</span></div><p>Gate আটকায়; <code>WWW-Authenticate</code> header-এ protected-resource metadata URL ফেরে।</p></div>
+      <div class="tile"><div class="tile-top"><span class="tn">02</span>ভুল / ভুয়া token<span class="verdict chip green mini">✓ 401</span></div><p><code>load_access_token()</code> → <code>None</code>; invalid বা expired token ঢুকতে পারে না।</p></div>
+      <div class="tile"><div class="tile-top"><span class="tn">03</span>OAuth flow + book_room<span class="verdict chip green mini">✓ identity</span></div><p><code>booked: true</code> · mock-এ সেভ হয় <code>"booked_by": "soyaib@company.com"</code> — <code>token.subject</code> থেকে।</p></div>
+    </div>
+    <p class="small" style="margin-top:10px;"><strong>সতর্কতা:</strong> <code>InMemoryOAuthProvider</code> শুধু শেখার জন্য — login page নেই, token memory-তে থাকে (restart-এ মুছে যায়), আর <code>TEST_USER</code> hardcoded। Production-এ আসল OAuth IdP লাগে।</p>
+  </div>
+
+  <details class="fold reveal">
+    <summary>Layered layout · আসল কোড: server.py ও tools.py</summary>
+    <div class="fold-body">
+      <p><strong>Layered layout:</strong> <code>rooms_mcp/mcp/</code> → <code>services/</code> → <code>clients/</code> (dependency ভেতরমুখী), আর <code>auth/provider.py</code> বসে <code>mcp/</code>-এর পাশে। Mock API সরানো হয়েছে <code>dev/mock_booking_api.py</code>-তে।</p>
+      <div class="codecard">
+        <div class="code-head"><span>rooms_mcp/mcp/server.py · AuthSettings + provider</span><span>Python</span></div>
+<pre class="code"><code>provider = InMemoryOAuthProvider(issuer=settings.issuer_url)
+mcp = MCPServer(
+    <span class="s">"rooms"</span>,
+    auth=AuthSettings(
+        issuer_url=AnyHttpUrl(settings.issuer_url),
+        resource_server_url=AnyHttpUrl(settings.server_url),
+        validate_token_resource=<span class="k">True</span>,
+        client_registration_options=ClientRegistrationOptions(enabled=<span class="k">True</span>),
+    ),
+    auth_server_provider=provider,
+)
+api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code></pre>
+      </div>
+      <div class="codecard">
+        <div class="code-head"><span>rooms_mcp/mcp/tools.py · book_room identity</span><span>Python</span></div>
+<pre class="code"><code>token = get_access_token()
+<span class="k">if</span> token <span class="k">is None or</span> token.subject <span class="k">is None</span>:
+    <span class="k">raise</span> ToolError(<span class="s">"Sign in required to book a room."</span>)
+
+<span class="k">await</span> service.book_room(room_id, day, hour, token.subject)</code></pre>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= CH 13 : SECURITY + GOAL ================= -->
+<section class="ch wrap" id="ch-13">
+  <div class="ch-head reveal">
+    <span class="ch-num">13</span>
     <div class="ch-titles">
       <p class="kick">Security + Goal</p>
       <h2 class="ch-title">কী সুরক্ষিত, লক্ষ্য কতদূর</h2>
     </div>
     <span class="chip">defense in depth</span>
   </div>
-  <p class="lead reveal">স্তরে স্তরে defense — কোনটা কাজ করছে, কোনটা Lesson 11-এ আসবে। সাথে goal-matrix: কোন ধাপ লক্ষ্যে কী যোগ করেছে।</p>
+  <p class="lead reveal">স্তরে স্তরে defense — কোনটা কাজ করছে, কোনটা এখনো বাকি। সাথে goal-matrix: কোন ধাপ লক্ষ্যে কী যোগ করেছে।</p>
 
   <div class="viz reveal">
     <div class="layers">
@@ -2383,8 +2515,8 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
       <div class="layer on" style="--lgb: var(--c-teal-bg); --lgc: var(--c-teal)"><div class="l-top"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Read-only hint</div><p><code>ToolAnnotations(read_only_hint=True)</code> — find নিরাপদ পড়া।</p></div>
       <div class="layer on" style="--lgb: var(--c-amber-bg); --lgc: var(--c-amber)"><div class="l-top"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v10M12 18v.5"/></svg></span>Safe write failure</div><p>“may or may not have gone through · Do not retry…” — double booking আটকায়।</p></div>
       <div class="layer on" style="--lgb: var(--c-amber-bg); --lgc: var(--c-amber)"><div class="l-top"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span>Least detail errors</div><p><code>ToolError</code>-এ শুধু status + পরের ধাপ — ভেতরের internals model-এ যায় না।</p></div>
-      <div class="layer off"><div class="l-top"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Sign-in / access control</div><p>বাকি — Lesson 11। কে ডাকতে পারবে, সেটা এখনো খোলা।</p></div>
-      <div class="layer off"><div class="l-top"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v18M5 8l14 8M19 8L5 16"/></svg></span>Rate limiting</div><p>বাকি — Lesson 11। কেউ যত ইচ্ছা call করতে পারে।</p></div>
+      <div class="layer on" style="--lgb: var(--c-green-bg); --lgc: var(--c-green)"><div class="l-top"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>Sign-in / access control</div><p>OAuth 2.1 + PKCE, 401 gate, resource binding, <code>token.subject</code> identity, ও আলাদা <code>BOOKING_API_KEY</code>। (Test provider · L11)</p></div>
+      <div class="layer off"><div class="l-top"><span class="l-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v18M5 8l14 8M19 8L5 16"/></svg></span>Rate limiting</div><p>বাকি — production hardening। কেউ যত ইচ্ছা call করতে পারে।</p></div>
     </div>
   </div>
 
@@ -2455,17 +2587,19 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
             <span class="chip green">actionable errors · L6</span>
             <span class="chip green">resource + prompt · L8–9</span>
             <span class="chip green">streamable HTTP · L10</span>
+            <span class="chip green">OAuth + 401 gate · L11</span>
+            <span class="chip green">token.subject identity · L11</span>
+            <span class="chip green">separate downstream key · L11</span>
           </div>
         </div>
         <div class="status-col todo">
           <h4>⏳ বাকি / দুর্বল</h4>
           <div class="chip-list">
-            <span class="chip amber">sign-in / access control → L11</span>
-            <span class="chip amber">rate limiting → L11</span>
             <span class="chip amber">pass data tool → tool → L12</span>
             <span class="chip amber">long-running tools → L13</span>
+            <span class="chip amber">rate limiting</span>
             <span class="chip">mock memory reset</span>
-            <span class="chip">আসল API + key বসানো</span>
+            <span class="chip">real OAuth IdP + API key বসানো</span>
           </div>
         </div>
       </div>
@@ -2473,10 +2607,10 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
   </div>
 </section>
 
-<!-- ================= CH 13 : CHEAT SHEET + GOTCHAS ================= -->
-<section class="ch wrap" id="ch-13">
+<!-- ================= CH 14 : CHEAT SHEET + GOTCHAS ================= -->
+<section class="ch wrap" id="ch-14">
   <div class="ch-head reveal">
-    <span class="ch-num">13</span>
+    <span class="ch-num">14</span>
     <div class="ch-titles">
       <p class="kick">রিভিশন · Cheat sheet</p>
       <h2 class="ch-title">এক নজরে command, আর যেসব ভুল থেকে শিখলাম</h2>
@@ -2492,9 +2626,12 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
     <div class="cheat"><span class="k">ToolError · ResourceError</span><span class="v">Claude-এর জন্য লেখা ছোট, কাজের error বার্তা।</span></div>
     <div class="cheat"><span class="k">mcp.run()</span><span class="v">Default stdio transport।</span></div>
     <div class="cheat"><span class="k">mcp.run(transport="streamable-http")</span><span class="v">→ <code>http://localhost:8000/mcp</code></span></div>
-    <div class="cheat"><span class="k">BOOKING_API_URL</span><span class="v">Mock ↔ আসল API বদলের সুইচ।</span></div>
+    <div class="cheat"><span class="k">AuthSettings + auth_server_provider</span><span class="v"><code>MCPServer</code>-এ OAuth 2.1 gate, discovery ও token যাচাই চালু।</span></div>
+    <div class="cheat"><span class="k">get_access_token()</span><span class="v">Tool-এর ভেতরে verified <code>token.subject</code> পড়া — input থেকে নয়।</span></div>
+    <div class="cheat"><span class="k">validate_token_resource=True</span><span class="v">Token-টা ঠিক এই MCP server-এর জন্যই কি না যাচাই।</span></div>
+    <div class="cheat"><span class="k">BOOKING_API_URL · BOOKING_API_KEY</span><span class="v">Mock ↔ আসল API, আর server-এর নিজস্ব downstream key।</span></div>
     <div class="cheat"><span class="k">MOCK_PORT</span><span class="v">Mock API-র port — default <code>8001</code>।</span></div>
-    <div class="cheat"><span class="k">uv run mock_booking_api.py</span><span class="v">Mock চালু করার command।</span></div>
+    <div class="cheat"><span class="k">uv run python dev/mock_booking_api.py</span><span class="v">Mock চালু করার command।</span></div>
     <div class="cheat"><span class="k">uvx --with python-dotenv --from "mcp[cli]==2.4.1" mcp run server.py</span><span class="v">Stdio launch command।</span></div>
     <div class="cheat"><span class="k">claude mcp list · /mcp</span><span class="v">Connection দেখা, server-এর tools দেখা।</span></div>
   </div>
@@ -2510,21 +2647,23 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
     <details class="gotcha"><summary><span class="gnum">8</span>অজানা outcome-এ retry = double booking</summary><div class="gbody">Network fail / 5xx-এ write সফলও হতে পারে; “Do not retry” লেখা আছে বলেই Claude থামে।</div></details>
     <details class="gotcha"><summary><span class="gnum">9</span>Vague error? Server console দেখো</summary><div class="gbody">আসল কারণ (যেমন <code>httpx2.ConnectError</code>) console log-এ থাকে।</div></details>
     <details class="gotcha"><summary><span class="gnum">10</span>এক server, দুই client</summary><div class="gbody">Inspector-এ test করা server-ই Claude Code-এ চলে, কারণ protocol এক।</div></details>
+    <details class="gotcha"><summary><span class="gnum">11</span>Tool input-এ <code>booked_by</code> দিলে spoofing হয়</summary><div class="gbody">Identity সবসময় verified <code>get_access_token().subject</code> থেকে আসবে — user বা model-এর পাঠানো argument থেকে নয়।</div></details>
+    <details class="gotcha"><summary><span class="gnum">12</span>User-এর OAuth token downstream API-তে নয়</summary><div class="gbody">MCP server নিজের <code>BOOKING_API_KEY</code> দিয়ে booking API ডাকে। User token passthrough করলে boundary ভাঙে।</div></details>
   </div>
 </section>
 
-<!-- ================= CH 14 : QUIZ ================= -->
-<section class="ch wrap" id="ch-14">
+<!-- ================= CH 15 : QUIZ ================= -->
+<section class="ch wrap" id="ch-15">
   <div class="ch-head reveal">
-    <span class="ch-num">14</span>
+    <span class="ch-num">15</span>
     <div class="ch-titles">
       <p class="kick">Quiz · flip</p>
-      <h2 class="ch-title">৮টা flip কার্ড — উত্তর উল্টে দেখো</h2>
+      <h2 class="ch-title">১০টা flip কার্ড — উত্তর উল্টে দেখো</h2>
     </div>
     <span class="chip">click</span>
   </div>
   <p class="lead reveal">প্রশ্নে ক্লিক করলে কার্ড উল্টে উত্তর দেখাবে। আবার ক্লিক করলে প্রশ্নে ফিরবে।</p>
-  <p class="qcount" id="quizCount">খোলা হয়েছে 0 / 8</p>
+  <p class="qcount" id="quizCount">খোলা হয়েছে 0 / 10</p>
 
   <div class="quiz-grid">
     <button class="flip" type="button" aria-pressed="false">
@@ -2575,16 +2714,28 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
         <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a">Workflow-র নিয়ম prompt-এ encode করা: প্রথম available hour-এ book করো। User একবার trigger করলেই একই ধাপ — deterministic।</span></div>
       </div>
     </button>
+    <button class="flip" type="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="qtag">Q9</span><span class="q"><code>book_room</code>-এর input-এ <code>booked_by</code> নেই কেন? নামটা কোথা থেকে আসে?</span><span class="hint">উল্টাতে ক্লিক</span></div>
+        <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a"><b>Token-এর <code>subject</code> থেকে</b> (<code>get_access_token()</code>)। Input-এ রাখলে user বা model অন্য কারো নাম দিয়ে room বুক করতে পারত।</span></div>
+      </div>
+    </button>
+    <button class="flip" type="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="qtag">Q10</span><span class="q">User-এর OAuth token কি Mock/Booking API-তে পাঠানো হয়?</span><span class="hint">উল্টাতে ক্লিক</span></div>
+        <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a"><b>না।</b> MCP server নিজের <code>BOOKING_API_KEY</code> দিয়ে booking API ডাকে। User token শুধু MCP auth-এর জন্য — token passthrough নয়।</span></div>
+      </div>
+    </button>
   </div>
 </section>
 
-<!-- ================= CH 15 : ROADMAP + GLOSSARY ================= -->
-<section class="ch wrap" id="ch-15">
+<!-- ================= CH 16 : ROADMAP + GLOSSARY ================= -->
+<section class="ch wrap" id="ch-16">
   <div class="ch-head reveal">
-    <span class="ch-num">15</span>
+    <span class="ch-num">16</span>
     <div class="ch-titles">
       <p class="kick">Roadmap</p>
-      <h2 class="ch-title">Lesson 11 → 13, আর নামের চিটশিট</h2>
+      <h2 class="ch-title">Lesson 12 → 13, আর নামের চিটশিট</h2>
     </div>
     <span class="chip">পরের পথ</span>
   </div>
@@ -2601,8 +2752,8 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
       <div class="rm done"><span class="n">08</span><span class="l">resource</span></div>
       <div class="rm done"><span class="n">09</span><span class="l">prompt</span></div>
       <div class="rm done"><span class="n">10</span><span class="l">HTTP</span></div>
-      <div class="rm next"><span class="n">11</span><span class="l">sign-in / auth</span></div>
-      <div class="rm todo"><span class="n">12</span><span class="l">pass data tool → tool</span></div>
+      <div class="rm done"><span class="n">11</span><span class="l">sign-in / auth</span></div>
+      <div class="rm next"><span class="n">12</span><span class="l">pass data tool → tool</span></div>
       <div class="rm todo"><span class="n">13</span><span class="l">long-running</span></div>
     </div>
   </div>
@@ -2634,11 +2785,15 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
     <div class="gitem"><b>Mock API</b><span>Stdlib HTTP server — আসল booking system-এর প্রতিরূপ।</span></div>
     <div class="gitem"><b>Protocol era</b><span>Inspector-এর legacy vs modern মোড।</span></div>
     <div class="gitem"><b>Consent rule</b><span>Description-এ লেখা নিয়ম: মানুষ রাজি না হলে book নয়।</span></div>
+    <div class="gitem"><b>OAuth 2.1 + PKCE</b><span><code>code_challenge</code> ও <code>code_verifier</code> দিয়ে নিরাপদ authorization code → token বিনিময়।</span></div>
+    <div class="gitem"><b>AccessToken.subject</b><span>Verified user identity; <code>get_access_token()</code> দিয়ে tool-এ পড়া হয়।</span></div>
+    <div class="gitem"><b>Resource binding</b><span><code>validate_token_resource=True</code>; token অন্য server-এ reuse আটকায়।</span></div>
+    <div class="gitem"><b>Token separation</b><span>MCP-তে user OAuth token, downstream API-তে server-এর নিজের <code>BOOKING_API_KEY</code>।</span></div>
   </div>
 </section>
 
 <footer class="foot wrap">
-  <p>সূত্র: rooms-mcp/server.py · mock_booking_api.py · basic/lab · notes · git commits 4e20393 পর্যন্ত · SDK mcp[cli] 2.4.1 · 2026-12-27</p>
+  <p>সূত্র: rooms-mcp/rooms_mcp/ · dev/mock_booking_api.py · basic/lab · notes · Lesson 1–11 · SDK mcp[cli] 2.4.1 · 2026-12-29</p>
   <p>এক ফাইলেই পুরো journey — diagram, animation, quiz। পুরনো how-it-works-এর সব stage এখানে merge করা।</p>
 </footer>
 </main>
@@ -3202,7 +3357,81 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
     });
   });
 
-  /* ---------- ch 12 : goal matrix reveal ---------- */
+  /* ---------- ch 12 : auth flow stepper ---------- */
+  var authStepBtns = Array.prototype.slice.call(document.querySelectorAll('#authSteps .tstep'));
+  var authStage = document.getElementById('authStage');
+  var authNote = document.getElementById('authNote');
+  var authBar = document.getElementById('authBar');
+  var authRun = document.getElementById('authRun');
+  var AUTH_STEPS = {
+    1: {
+      stage: '<span class="achip client">Client</span><span class="mcode">POST /mcp (no token)</span><span class="arr">→</span><span class="achip server">MCPServer</span><span class="arr">→</span><span class="chip red">401 Unauthorized</span><span class="mcode">WWW-Authenticate: /.well-known/oauth-protected-resource</span>',
+      note: '<b>401 Gate ·</b> Token ছাড়া <code>/mcp</code> ডাকলে SDK-র auth middleware আগেই আটকায়। Response-এ <code>WWW-Authenticate</code> header বলে দেয় metadata কোথায়।'
+    },
+    2: {
+      stage: '<span class="achip client">Client</span><span class="mcode">GET /.well-known/oauth-protected-resource</span><span class="arr">→</span><span class="achip server">MCPServer</span><span class="arr">→</span><span class="chip violet">issuer · /authorize · /token · /register</span>',
+      note: '<b>Discovery ·</b> Client server-এর metadata পড়ে জেনে নেয় issuer (<code>http://127.0.0.1:8000/</code>) আর OAuth endpoint-গুলো কোথায়।'
+    },
+    3: {
+      stage: '<span class="achip client">Client</span><span class="mcode">POST /register</span><span class="arr">→</span><span class="achip server">register_client()</span><span class="arr">→</span><span class="chip teal">client_id ✓</span>',
+      note: '<b>Register ·</b> <code>ClientRegistrationOptions(enabled=True)</code> থাকায় client নিজে register করে <code>client_id</code> পায়।'
+    },
+    4: {
+      stage: '<span class="achip client">Client</span><span class="mcode">GET /authorize?code_challenge=…&amp;resource=…/mcp</span><span class="arr">→</span><span class="achip server">authorize()</span><span class="arr">→</span><span class="chip green">code · subject=soyaib@company.com</span>',
+      note: '<b>Authorize + PKCE ·</b> <code>InMemoryOAuthProvider.authorize()</code> <code>AuthorizationCode</code> বানায় — সাথে <code>code_challenge</code>, <code>resource</code>, ও <code>subject=TEST_USER</code>।'
+    },
+    5: {
+      stage: '<span class="achip client">Client</span><span class="mcode">POST /token {code, code_verifier}</span><span class="arr">→</span><span class="achip server">exchange_authorization_code()</span><span class="arr">→</span><span class="chip green">AccessToken + RefreshToken</span>',
+      note: '<b>Token Exchange ·</b> SDK <code>code_verifier</code> মিলিয়ে দেখে, তারপর provider resource-bound <code>AccessToken</code> (TTL 1h) ও <code>RefreshToken</code> (TTL 1d) দেয়।'
+    },
+    6: {
+      stage: '<span class="achip client">Client</span><span class="mcode">Authorization: Bearer &lt;token&gt;</span><span class="arr">→</span><span class="achip server">book_room → token.subject</span><span class="arr">→</span><span class="achip api">POST /bookings (BOOKING_API_KEY)</span><span class="chip green">201 ✓</span>',
+      note: '<b>Authorized Call ·</b> <code>validate_token_resource=True</code> token যাচাই করে। <code>book_room</code> <code>get_access_token().subject</code> নিয়ে <code>BOOKING_API_KEY</code> দিয়ে Mock API ডাকে।'
+    }
+  };
+  var authTimer = null, authPlaying = false;
+  function stopAuthFlow() {
+    authPlaying = false;
+    if (authTimer) { clearTimeout(authTimer); authTimer = null; }
+    if (authRun) authRun.textContent = '▶ চালাও';
+  }
+  function setAuthStep(n) {
+    var d = AUTH_STEPS[n];
+    if (!d) return;
+    authStepBtns.forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-auth') === n); });
+    if (authStage) authStage.innerHTML = d.stage;
+    if (authNote) authNote.innerHTML = d.note;
+    if (authBar) authBar.style.width = Math.round(n / 6 * 100) + '%';
+  }
+  authStepBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      stopAuthFlow();
+      setAuthStep(+b.getAttribute('data-auth'));
+    });
+  });
+  if (authRun) {
+    authRun.addEventListener('click', function () {
+      if (authPlaying) {
+        stopAuthFlow();
+        return;
+      }
+      stopAuthFlow();
+      authPlaying = true;
+      authRun.textContent = '⏹ থামাও';
+      setAuthStep(1);
+      var n = 1;
+      (function tick() {
+        n += 1;
+        if (n > 6) {
+          authTimer = setTimeout(stopAuthFlow, 1350);
+          return;
+        }
+        authTimer = setTimeout(function () { setAuthStep(n); tick(); }, 1350);
+      })();
+    });
+  }
+
+  /* ---------- ch 13 : goal matrix reveal ---------- */
   var goalMatrix = document.getElementById('goalMatrix');
   if (goalMatrix) {
     if ('IntersectionObserver' in window && !reduce) {
@@ -3215,7 +3444,7 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
     }
   }
 
-  /* ---------- ch 14 : quiz flip cards ---------- */
+  /* ---------- ch 15 : quiz flip cards ---------- */
   var flips = Array.prototype.slice.call(document.querySelectorAll('.flip'));
   var quizCount = document.getElementById('quizCount');
   function updateQuizCount() {
