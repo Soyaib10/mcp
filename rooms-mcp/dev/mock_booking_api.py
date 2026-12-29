@@ -1,6 +1,6 @@
 """Tiny local mock of the booking API for testing rooms-mcp.
 
-Run:  uv run mock_booking_api.py
+Run:  uv run dev/mock_booking_api.py
 Then set BOOKING_API_URL=http://127.0.0.1:8001 in .env.
 Data lives in memory and resets when the server stops.
 """
@@ -93,7 +93,11 @@ class BookingHandler(BaseHTTPRequestHandler):
         room_id = body.get("room_id")
         day = body.get("day")
         hour = body.get("hour")
+        booked_by = body.get("booked_by")
 
+        if not isinstance(booked_by, str) or not booked_by:
+            self._send_json(400, {"error": "booked_by must be a non-empty string"})
+            return
         if not isinstance(room_id, int) or room_id < 1:
             self._send_json(400, {"error": "room_id must be a positive integer"})
             return
@@ -122,6 +126,7 @@ class BookingHandler(BaseHTTPRequestHandler):
                 "room_id": room_id,
                 "day": day,
                 "hour": hour,
+                "booked_by": booked_by,
             }
             BOOKINGS.append(booking)
         self._send_json(201, booking)
