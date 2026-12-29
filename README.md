@@ -31,8 +31,10 @@ Meeting-room booking MCP server — the main hands-on project, covering
 Lessons 1–13 of the Claude Academy course.
 
 - [`rooms-mcp/`](rooms-mcp/) — server code
-- [`rooms-mcp/learning-guide.html`](rooms-mcp/learning-guide.html) — interactive
-  Bangla guide (18 chapters, animated flows, quizzes)
+- [`rooms-mcp/learning-guide.html`](rooms-mcp/learning-guide.html) — **the
+  proper way to learn this track.** Open it in a browser. Interactive Bangla
+  guide with 18 chapters, animated flows, quizzes, glossary. Read this, not
+  only code.
 - SDK: MCP Python SDK v2 (`MCPServer`)
 
 ### Layout (layers)
@@ -68,16 +70,25 @@ uv run python server.py                 # terminal 2 — MCP server
 Server: `http://127.0.0.1:8000/mcp`. Config comes from `.env`
 (`BOOKING_API_URL`, `BOOKING_API_KEY`).
 
-### What it covers
+### What it covers (all 13 lessons)
 
-- **Tools, resources, prompts** — availability search, booking, agenda resource,
-  team-meeting prompt
-- **Auth (Lesson 11)** — OAuth 2.1 + PKCE, discovery, DCR, token identity
-  - Metadata: `/.well-known/oauth-protected-resource/mcp`,
-    `/.well-known/oauth-authorization-server`
-  - Endpoints: `/register`, `/authorize`, `/token`
-  - User token is never forwarded downstream; server uses `BOOKING_API_KEY`
-- **State across calls (Lesson 12)** — `hold_room` → `hold_id` →
-  `confirm_booking`; owner-scoped, 300s TTL, one-time use
-- **Progress (Lesson 13)** — `ctx.report_progress(progress, total)` after each
-  downstream step (`1/2`, `2/2`); client must send `_meta.progressToken`
+1. **MCP basics** — client ↔ server, JSON-RPC, tools vs resources vs prompts
+2. **First booking tool** — `find_available_rooms` end-to-end
+3. **Choosing the right primitive** — tool, resource, or prompt
+4. **Tool design** — input schema, annotations, hidden `ctx`
+5. **Good errors** — actionable `ToolError` messages that guide Claude
+6. **Resources** — `agenda://spring-workshop` fresh data by URI
+7. **Prompts** — `book_team_meeting` reusable workflow
+8. **Availability rules** — filtering, people count, booked slots
+9. **Client / LLM loop** — own MCP client calling tools
+10. **Testing + transport** — Inspector, mock booking API, Claude Code
+    connector, stdio → HTTP
+11. **Auth** — OAuth 2.1 + PKCE, discovery, DCR, token identity
+    - Metadata: `/.well-known/oauth-protected-resource/mcp`,
+      `/.well-known/oauth-authorization-server`
+    - Endpoints: `/register`, `/authorize`, `/token`
+    - User token is never forwarded downstream; server uses `BOOKING_API_KEY`
+12. **State across calls** — `hold_room` → `hold_id` → `confirm_booking`;
+    owner-scoped, 300s TTL, one-time use
+13. **Long-running progress** — `ctx.report_progress(progress, total)` after
+    each downstream step (`1/2`, `2/2`); client must send `_meta.progressToken`
