@@ -3,231 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MCP শেখার খাতা</title>
-<meta name="description" content="MCP Lesson 1–12 — animation আর diagram-এ শেখা।">
+<title>MCP পাঠশালা</title>
+<meta name="description" content="রুম বুকিংয়ের গল্প, অ্যানিমেশন আর অনুশীলনে শেখো Model Context Protocol।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&family=Sora:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   MCP খাতা — "aurora motion atlas"
-   Visual-first: aurora gradient canvas, glass cards, SMIL/JS motion,
-   interactive animated diagrams. One color story per primitive:
-   Tool = coral→pink · Resource = teal→blue · Prompt = violet→fuchsia
-   ============================================================ */
-
-:root {
-  color-scheme: light;
-
-  --bg: #F7F5F1;
-  --bg-grad: linear-gradient(180deg, #F9F7F4 0%, #F5F3EF 50%, #F7F5F2 100%);
-  --surface: rgba(255, 253, 249, .86);
-  --surface-strong: #FFFEFB;
-  --surface-2: #F5EEDF;
-  --fg: #3A3125;
-  --fg-muted: #5E5346;
-  --line: rgba(122, 92, 58, .14);
-  --line-strong: rgba(122, 92, 58, .26);
-
-  --accent: #9A5330;
-  --accent-2: #874524;
-  --accent-soft: rgba(178, 107, 71, .13);
-  --accent-line: rgba(178, 107, 71, .4);
-  --accent-fill: #C28361;
-  --ch-num-bg: #9A5330;
-  --ch-num-fg: #FFF8F2;
-  --btn-bg: #F0DFD2;
-  --btn-bg-2: #E8D2C0;
-  --btn-fg: #7C3D1F;
-  --btn-line: #DDBFA8;
-  --violet-c: #9A5330;
-  --teal-c: #286E67;
-  --amber-c: #946200;
-
-  --c-coral: #A94F28;  --c-coral-bg: rgba(217, 117, 76, .12);
-  --c-pink: #A8435F;   --c-pink-bg: rgba(201, 104, 138, .11);
-  --c-violet: #6A55B8; --c-violet-bg: rgba(138, 120, 212, .11);
-  --c-teal: #286E67;   --c-teal-bg: rgba(79, 179, 167, .13);
-  --c-blue: #3565A8;   --c-blue-bg: rgba(92, 143, 201, .12);
-  --c-amber: #815814;  --c-amber-bg: rgba(217, 166, 86, .16);
-  --c-red: #B23E44;    --c-red-bg: rgba(200, 90, 90, .11);
-  --c-green: #2B6F4C;  --c-green-bg: rgba(92, 168, 120, .13);
-
-  --g-brand: linear-gradient(115deg, #C28361 0%, #B87652 50%, #AE6C47 100%);
-  --g-head: linear-gradient(115deg, #8E4123, #A34F25 55%, #8F3E2C);
-  --g-tool: linear-gradient(135deg, #B85A36, #A94E70);
-  --g-resource: linear-gradient(135deg, #277A71, #3F6FA8);
-  --g-prompt: linear-gradient(135deg, #6653B8, #8E4DA8);
-  --g-model: linear-gradient(135deg, #5059B0, #3A73A3);
-  --g-api: linear-gradient(135deg, #A06B1C, #A85E2E);
-  --g-ok: linear-gradient(135deg, #277A71, #357D53);
-  --g-warn: linear-gradient(135deg, #A06B1C, #A85E2E);
-  --g-bad: linear-gradient(135deg, #B23E3E, #A83E64);
-
-  --aur-1: rgba(245, 196, 140, .20);
-  --aur-2: rgba(238, 178, 158, .10);
-  --aur-3: rgba(214, 188, 150, .14);
-  --aur-4: rgba(178, 204, 186, .09);
-
-  --shadow: 0 1px 2px rgba(92, 64, 30, .05), 0 18px 40px -28px rgba(92, 64, 30, .38);
-  --glow: 0 6px 16px -8px rgba(150, 70, 35, .38);
-  --glass-blur: blur(14px) saturate(1.08);
-  --nav-bg: rgba(247, 245, 241, .86);
-  --ring-track: rgba(70, 52, 22, .10);
-
-  --code-bg: #23201B;
-  --code-fg: #F4EFE4;
-  --code-dim: #A2977F;
-  --code-str: #A8D5A2;
-  --code-dec: #F0B185;
-  --code-key: #A8C7E8;
-  --code-num: #F2C983;
-
-  --font-body: "Inter", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Sora", "Anek Bangla", "Hind Siliguri", sans-serif;
-  --font-mono: "JetBrains Mono", "Hind Siliguri", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #16181E;
-    --bg-grad: linear-gradient(180deg, #15171D 0%, #191C24 50%, #14161C 100%);
-    --surface: rgba(30, 34, 42, .74);
-    --surface-strong: #1C2028;
-    --surface-2: #262B36;
-    --fg: #E8E4DA;
-    --fg-muted: #BDC5D1;
-    --line: rgba(255, 255, 255, .07);
-    --line-strong: rgba(255, 255, 255, .18);
-
-    --accent: #DE9B78;
-    --accent-2: #CF8A66;
-    --accent-soft: rgba(222, 155, 120, .14);
-    --accent-line: rgba(222, 155, 120, .38);
-    --accent-fill: #C98562;
-    --ch-num-bg: #D4926E;
-    --ch-num-fg: #1A1410;
-    --btn-bg: rgba(222, 155, 120, .16);
-    --btn-bg-2: rgba(222, 155, 120, .26);
-    --btn-fg: #EFB694;
-    --btn-line: rgba(222, 155, 120, .38);
-    --violet-c: #DE9B78;
-    --teal-c: #7FC8BB;
-    --amber-c: #E7BE78;
-
-    --c-coral: #E59A72;  --c-coral-bg: rgba(232, 147, 107, .14);
-    --c-pink: #E08AA8;   --c-pink-bg: rgba(201, 104, 138, .16);
-    --c-violet: #B49AE6; --c-violet-bg: rgba(138, 120, 212, .18);
-    --c-teal: #79CBBF;   --c-teal-bg: rgba(79, 179, 167, .15);
-    --c-blue: #8DB4E8;   --c-blue-bg: rgba(92, 143, 201, .17);
-    --c-amber: #E5BD7A;  --c-amber-bg: rgba(217, 166, 86, .15);
-    --c-red: #E58A94;    --c-red-bg: rgba(200, 90, 90, .16);
-    --c-green: #8CCCA4;  --c-green-bg: rgba(92, 168, 120, .15);
-
-    --g-brand: linear-gradient(115deg, #C98562 0%, #B87652 50%, #B06C47 100%);
-    --g-head: linear-gradient(115deg, #F0C4A4 0%, #E2A27E 50%, #D48D68 100%);
-    --g-tool: linear-gradient(135deg, #B85A36, #A94E70);
-    --g-resource: linear-gradient(135deg, #277A71, #3F6FA8);
-    --g-prompt: linear-gradient(135deg, #6653B8, #8E4DA8);
-    --g-model: linear-gradient(135deg, #5059B0, #3A73A3);
-    --g-api: linear-gradient(135deg, #A06B1C, #A85E2E);
-    --g-ok: linear-gradient(135deg, #277A71, #357D53);
-    --g-warn: linear-gradient(135deg, #A06B1C, #A85E2E);
-    --g-bad: linear-gradient(135deg, #B23E3E, #A83E64);
-
-    --aur-1: rgba(232, 147, 107, .12);
-    --aur-2: rgba(196, 110, 150, .08);
-    --aur-3: rgba(120, 130, 220, .10);
-    --aur-4: rgba(80, 180, 170, .08);
-
-    --shadow: 0 1px 0 rgba(255, 255, 255, .05), 0 20px 48px -28px rgba(0, 0, 0, .9);
-    --glow: 0 6px 16px -8px rgba(0, 0, 0, .7);
-    --nav-bg: rgba(22, 24, 30, .82);
-    --ring-track: rgba(255, 255, 255, .1);
-
-    --code-bg: #0C0E13;
-    --code-fg: #EDEBE4;
-    --code-dim: #8E94A4;
-    --code-str: #9CD3A8;
-    --code-dec: #F0B185;
-    --code-key: #A8C7E8;
-    --code-num: #F2C983;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #16181E;
-  --bg-grad: linear-gradient(180deg, #15171D 0%, #191C24 50%, #14161C 100%);
-  --surface: rgba(30, 34, 42, .74);
-  --surface-strong: #1C2028;
-  --surface-2: #262B36;
-  --fg: #E8E4DA;
-  --fg-muted: #BDC5D1;
-  --line: rgba(255, 255, 255, .07);
-  --line-strong: rgba(255, 255, 255, .18);
-
-  --accent: #DE9B78;
-  --accent-2: #CF8A66;
-  --accent-soft: rgba(222, 155, 120, .14);
-  --accent-line: rgba(222, 155, 120, .38);
-  --accent-fill: #C98562;
-  --ch-num-bg: #D4926E;
-  --ch-num-fg: #1A1410;
-  --btn-bg: rgba(222, 155, 120, .16);
-  --btn-bg-2: rgba(222, 155, 120, .26);
-  --btn-fg: #EFB694;
-  --btn-line: rgba(222, 155, 120, .38);
-  --violet-c: #DE9B78;
-  --teal-c: #7FC8BB;
-  --amber-c: #E7BE78;
-
-  --c-coral: #E59A72;  --c-coral-bg: rgba(232, 147, 107, .14);
-  --c-pink: #E08AA8;   --c-pink-bg: rgba(201, 104, 138, .16);
-  --c-violet: #B49AE6; --c-violet-bg: rgba(138, 120, 212, .18);
-  --c-teal: #79CBBF;   --c-teal-bg: rgba(79, 179, 167, .15);
-  --c-blue: #8DB4E8;   --c-blue-bg: rgba(92, 143, 201, .17);
-  --c-amber: #E5BD7A;  --c-amber-bg: rgba(217, 166, 86, .15);
-  --c-red: #E58A94;  --c-red-bg: rgba(200, 90, 90, .16);
-  --c-green: #8CCCA4;  --c-green-bg: rgba(92, 168, 120, .15);
-
-  --g-brand: linear-gradient(115deg, #C98562 0%, #B87652 50%, #B06C47 100%);
-  --g-head: linear-gradient(115deg, #F0C4A4 0%, #E2A27E 50%, #D48D68 100%);
-  --g-tool: linear-gradient(135deg, #B85A36, #A94E70);
-  --g-resource: linear-gradient(135deg, #277A71, #3F6FA8);
-  --g-prompt: linear-gradient(135deg, #6653B8, #8E4DA8);
-  --g-model: linear-gradient(135deg, #5059B0, #3A73A3);
-  --g-api: linear-gradient(135deg, #A06B1C, #A85E2E);
-  --g-ok: linear-gradient(135deg, #277A71, #357D53);
-  --g-warn: linear-gradient(135deg, #A06B1C, #A85E2E);
-  --g-bad: linear-gradient(135deg, #B23E3E, #A83E64);
-
-  --aur-1: rgba(232, 147, 107, .12);
-  --aur-2: rgba(196, 110, 150, .08);
-  --aur-3: rgba(120, 130, 220, .10);
-  --aur-4: rgba(80, 180, 170, .08);
-
-  --shadow: 0 1px 0 rgba(255, 255, 255, .05), 0 20px 48px -28px rgba(0, 0, 0, .9);
-  --glow: 0 6px 16px -8px rgba(0, 0, 0, .7);
-  --nav-bg: rgba(22, 24, 30, .82);
-  --ring-track: rgba(255, 255, 255, .1);
-
-  --code-bg: #0C0E13;
-  --code-fg: #EDEBE4;
-  --code-dim: #8E94A4;
-  --code-str: #9CD3A8;
-  --code-dec: #F0B185;
-  --code-key: #A8C7E8;
-  --code-num: #F2C983;
-}
-
-:root[data-theme="light"] { color-scheme: light; }
-
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
@@ -238,7 +22,7 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: var(--accent-2); color: #fff; }
+::selection { background: var(--accent-2); color: var(--ch-num-fg); }
 
 h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); line-height: 1.25; text-wrap: balance; letter-spacing: -.01em; }
 p { margin: 0; }
@@ -249,88 +33,333 @@ code { font: 500 .86em var(--font-mono); background: var(--surface-2); padding: 
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.wrap { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
-@media (max-width: 640px) { .wrap { width: calc(100% - 28px); } }
-
 .muted { color: var(--fg-muted); }
 .small { font-size: 12.5px; line-height: 1.6; color: var(--fg-muted); }
-
-/* ---------- animated aurora canvas ---------- */
-
-.bg { position: fixed; inset: 0; z-index: -3; background: var(--bg-grad); overflow: hidden; }
-.bg::before {
-  content: "";
-  position: absolute;
-  inset: -28%;
-  background:
-    radial-gradient(48% 44% at 16% 18%, var(--aur-1), transparent 68%),
-    radial-gradient(42% 40% at 86% 14%, var(--aur-2), transparent 68%),
-    radial-gradient(50% 48% at 82% 86%, var(--aur-3), transparent 68%),
-    radial-gradient(44% 42% at 18% 84%, var(--aur-4), transparent 68%);
-  animation: auroraMove 26s ease-in-out infinite alternate;
-  will-change: transform;
+/* Course shell */
+:root {
+  --rail: 276px;
+  --ring-track: var(--line);
+  --header: 72px;
+  --bg: #fff;
+  --surface: #fafafe;
+  --surface-strong: #fff;
+  --surface-2: #f2f2fa;
+  --fg: #191930;
+  --fg-muted: #565a71;
+  --line: #e6e6f0;
+  --line-strong: #cccddd;
+  --accent: #6441db;
+  --accent-2: #522cc3;
+  --accent-soft: #ede9ff;
+  --accent-line: #c7bbfa;
+  --accent-fill: var(--accent);
+  --ch-num-fg: #fff;
+  --btn-fg: var(--accent);
+  --btn-bg: var(--accent-soft);
+  --btn-line: var(--accent-line);
+  --btn-bg-2: var(--surface-2);
+  --violet-c: var(--accent);
+  --teal-c: var(--c-teal);
+  --amber-c: var(--c-amber);
+  --c-coral: #ae4a2a; --c-coral-bg: #fa7d431c;
+  --c-pink: #ac3873; --c-pink-bg: #e6279015;
+  --c-violet: #6242c6; --c-violet-bg: #7852d119;
+  --c-teal: #087970; --c-teal-bg: #17a99e1b;
+  --c-blue: #275ac0; --c-blue-bg: #5884f519;
+  --c-amber: #815814; --c-amber-bg: #ffc7472b;
+  --c-red: #b23e44; --c-red-bg: #ee353517;
+  --c-green: #147358; --c-green-bg: #12aa7019;
+  --g-brand: #7047ed;
+  --g-tool: #b44936;
+  --g-resource: #127d76;
+  --g-prompt: #7451c7;
+  --g-model: #4b60bc;
+  --g-api: #99621b;
+  --g-ok: #187759;
+  --g-warn: #a25a21;
+  --g-bad: #b23e49;
+  --shadow: 0 3px 9px #27245605, 0 10px 26px -12px #2724560e;
+  --code-bg: #1f2038;
+  --code-fg: #f6f6ff;
+  --code-dim: #a6a8c8;
+  --code-str: #86e2ce;
+  --code-dec: #ffb993;
+  --code-key: #b0bcff;
+  --code-num: #ffda8d;
+  --font-body: "Inter", "Hind Siliguri", "Bangla Sangam MN", sans-serif;
+  --font-display: "Sora", "Hind Siliguri", "Bangla Sangam MN", sans-serif;
+  --font-mono: "JetBrains Mono", "Hind Siliguri", ui-monospace, monospace;
 }
-.bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, var(--fg-muted) 1.1px, transparent 1.6px);
-  background-size: 28px 28px;
-  background-position: 14px 14px;
-  opacity: .085;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171726;
+  --surface: #1e1e32;
+  --surface-strong: #23233a;
+  --surface-2: #302f49;
+  --fg: #f4f3ff;
+  --fg-muted: #bdbed7;
+  --line: #34344d;
+  --line-strong: #565574;
+  --accent: #b7a6ff;
+  --accent-2: #d6caff;
+  --accent-soft: #373058;
+  --accent-line: #685995;
+  --ch-num-fg: #191630;
+  --c-coral: #ffb69a;
+  --c-pink: #f8a8ce;
+  --c-violet: #c1acff;
+  --c-teal: #8ae2d3;
+  --c-blue: #a5c6ff;
+  --c-amber: #f1ce87;
+  --c-red: #ffa1ac;
+  --c-green: #8ee1bc;
+  --code-bg: #121221;
 }
-
-@keyframes auroraMove {
-  0% { transform: translate3d(-1.5%, 1%, 0) rotate(0deg) scale(1.03); }
-  100% { transform: translate3d(1.5%, -1.2%, 0) rotate(3deg) scale(1.08); }
+[hidden] { display: none !important; }
+.ic { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.plain, .primary {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 9px;
+  cursor: pointer; border: 0; border-radius: 10px; min-height: 40px; padding: 0 10px;
+  font: 600 16px/1.4 var(--font-body); background: none; transition: background .2s, color .2s;
 }
-
-/* ---------- topbar ---------- */
-
+.plain { color: var(--fg-muted); }
+.plain:enabled:hover { color: var(--accent); background: var(--accent-soft); }
+.plain:disabled { opacity: .35; cursor: default; }
+.primary, #storyPlay { color: white; background: #6946eb; }
+.primary { min-height: 45px; padding: 0 19px; box-shadow: 0 2px 4px #34147118; }
+.primary:disabled { opacity: .6; cursor: default; }
+.primary:enabled:hover, #storyPlay:enabled:hover { background: #5632d4; }
+.primary .ic { width: 19px; }
 .topbar {
-  position: sticky; top: 0; z-index: 60;
-  background: var(--nav-bg);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: stretch; height: var(--header);
+  background: var(--bg); border-bottom: 1px solid var(--line);
 }
-.topbar-in { display: flex; align-items: center; gap: 14px; padding: 9px 0; }
-.brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--fg); font: 700 16px var(--font-display); white-space: nowrap; }
-.brand-mark {
-  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px;
-  background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-line);
-  font: 800 15px var(--font-display);
+.brand {
+  width: var(--rail); flex: none; display: flex; align-items: center; gap: 11px;
+  border-right: 1px solid var(--line); color: var(--fg); text-decoration: none;
+  font: 700 22px/1 var(--font-display); padding-left: 26px; letter-spacing: -.6px;
 }
-.nav-scroll { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.nav-scroll::-webkit-scrollbar { display: none; }
-.chap-nav { display: flex; gap: 5px; padding: 2px; }
-.chap-nav a {
-  display: inline-block; white-space: nowrap; text-decoration: none;
-  padding: 5px 11px; border-radius: 999px; font: 600 11.5px var(--font-mono);
-  color: var(--fg-muted); border: 1px solid transparent; transition: color .2s, background .2s;
+.brand b { font-size: 24px; color: var(--accent); }
+.toolbar, .crumbs { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.toolbar { flex: 1; padding: 0 clamp(18px, 2.4vw, 44px); }
+.crumbs { gap: 10px; color: var(--fg-muted); font-size: 15px; white-space: nowrap; }
+.crumbs strong { color: var(--fg); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.crumbs .ic { width: 16px; opacity: .7; }
+#dictionary { margin-left: auto; }
+.divider { height: 23px; width: 1px; background: var(--line); }
+#sidebar {
+  position: fixed; top: var(--header); bottom: 0; width: var(--rail); z-index: 9;
+  display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--line);
 }
-.chap-nav a:hover { color: var(--fg); background: var(--surface-strong); }
-.chap-nav a.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
-.theme-btn {
-  flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--line-strong); background: var(--surface-strong); color: var(--fg-muted);
-  font: 600 11px var(--font-mono); transition: all .2s;
+.progress-top { margin: 0 25px; padding: 25px 0; border-bottom: 1px solid var(--line); }
+.progress-top div { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600; }
+#readCount { color: var(--accent); font-size: 15px; }
+progress { width: 100%; height: 7px; display: block; margin-top: 10px; appearance: none; border: 0; border-radius: 9px; overflow: hidden; background: var(--line); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 9px; transition: width .25s; }
+progress::-moz-progress-bar { background: var(--accent); }
+#chapNav { padding: 0 15px 28px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+#chapNav:hover { scrollbar-color: var(--line-strong) transparent; }
+#chapNav h2 { font: 600 14px/1.5 var(--font-body); color: var(--fg-muted); margin: 24px 12px 9px; }
+#chapNav a {
+  display: flex; align-items: center; gap: 13px; min-height: 45px; padding: 8px 13px; margin: 2px 0;
+  color: var(--fg); font-size: 15.5px; font-weight: 500; line-height: 1.5;
+  text-decoration: none; border-radius: 10px; transition: background .18s;
 }
-.theme-btn:hover { color: var(--fg); border-color: var(--accent-line); }
-.bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
-.bar i { display: block; height: 100%; width: 0%; background: var(--accent); box-shadow: none; }
+#chapNav a > .ic { width: 19px; color: var(--fg-muted); }
+#chapNav a:hover { background: var(--surface-2); }
+#chapNav a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+#chapNav a[aria-current] > .ic { color: inherit; }
+.read-mark { width: 15px; height: 15px; border-radius: 50%; margin-left: auto; flex: none; display: grid; place-items: center; border: 1.5px solid var(--line-strong); }
+.read-mark .ic { width: 12px; height: 12px; stroke-width: 3; visibility: hidden; grid-area: 1/1; }
+[aria-current] .read-mark { border-color: var(--accent); }
+[aria-current] .read-mark:not(.complete)::before { content: ""; width: 7px; height: 7px; background: var(--accent); border-radius: inherit; grid-area: 1/1; }
+.read-mark.complete { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.complete .ic { visibility: visible; }
+#shade { position: fixed; z-index: 8; inset: var(--header) 0 0; background: #11152860; }
+main { padding: clamp(28px, 3vw, 48px) clamp(26px, 5vw, 100px) 54px; }
+#sidebar:not([hidden]) ~ main { margin-left: var(--rail); }
+.wrap { width: min(100%, 1020px); margin-inline: auto; }
+.ch { container-type: inline-size; scroll-margin-top: calc(var(--header) + clamp(28px, 3vw, 48px)); }
+.ch h1 { font-size: clamp(34px, 3.5vw, 48px); line-height: 1.3; letter-spacing: -.025em; }
+.ch h1 span { color: var(--accent); }
+.ch :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
+.lead { color: var(--fg-muted); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.65; margin-top: 7px; text-wrap: pretty; }
+.ch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ch-titles { flex: 1; min-width: min(315px, 100%); }
+.ch-title { font-size: clamp(27px, 3vw, 40px); margin-top: 5px; }
+.ch-num { display: none; }
+.ch-head .kick { color: var(--accent); font: 600 14px/1.45 var(--font-body); text-transform: none; }
+.viz { position: relative; margin-top: 24px; padding: clamp(16px, 2.2vw, 26px); border-radius: 18px; border: 1px solid var(--line); background: var(--surface-strong); box-shadow: var(--shadow); overflow: hidden; }
+.reveal.in { animation: fadeUp .35s ease-out backwards; }
+.foot { font-size: 12px; color: var(--fg-muted); padding-top: 25px; overflow-wrap: anywhere; }
+.lesson-end { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lesson-end a { text-decoration: none; }
+#nextChapter { margin-left: auto; }
+#finish[aria-pressed=true] { color: var(--c-green); background: var(--c-green-bg); }
+.lesson-end .ic { width: 18px; }
+#prevChapter .ic, #backFrame .ic { transform: rotate(180deg); }
+.checkpoint { margin-top: 28px; }
+.checkpoint h3 { font: 600 20px/1.5 var(--font-body); }
+.checkpoint button { margin: 12px 8px 0 0; border: 1px solid var(--line-strong); color: var(--fg); padding: 8px 16px; font-weight: 500; }
+.checkpoint button[aria-pressed=true] { border-color: currentColor; color: var(--result); background: var(--surface); }
+.checkpoint p { font-size: 16px; color: var(--result); margin-top: 10px; }
+#lexicon { width: min(500px, 92vw); height: min(70dvh, 620px); padding: 24px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 20px; }
+#lexicon[open] { display: flex; flex-direction: column; gap: 16px; }
+#lexicon::backdrop { background: #18133866; }
+.lex-head { display: flex; justify-content: space-between; align-items: center; }
+#term { background: var(--surface); border: 1px solid var(--line-strong); padding: 8px 14px; border-radius: 10px; color: var(--fg); font: inherit; }
+#words { overflow: auto; overscroll-behavior: contain; }
+#words .gitem { border-radius: 0; background: transparent; border-width: 0 0 1px; padding-inline: 1px; transform: none; }
+body:has(dialog[open], .enlarged, #shade:not([hidden])) { overflow: hidden; }
 
-/* ---------- shared type & chips ---------- */
-
-.grad-text {
-  display: inline-block;
-  background: var(--g-head); background-size: 220% 220%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: gradShift 9s ease-in-out infinite alternate;
+/* Story player */
+#story { margin: 24px auto 0; }
+#scene {
+  position: relative; isolation: isolate; aspect-ratio: 1080/420; container-type: inline-size;
+  background: linear-gradient(#c3bcfc,#eee6ff); border-radius: 20px 20px 0 0; overflow: hidden;
 }
-@keyframes gradShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+.office { display: block; width: 100%; position: absolute; bottom: 0; z-index: -1; }
+.scene-no, #expand {
+  position: absolute; top: 18px; background: #fffffff0; color: #282547; font-weight: 600;
+  box-shadow: 0 2px 5px #4a358c10; display: flex; align-items: center; justify-content: center;
+}
+.scene-no { left: 18px; font-size: 15px; line-height: 1; gap: 7px; padding: 9px 14px; border-radius: 24px; }
+.scene-no .ic { color: #6441db; width: 17px; height: 17px; }
+#expand { right: 18px; padding: 0; min-height: 36px; width: 36px; border-radius: 50%; }
+#expand:hover { background: white; color: #6441db; }
+#expand .ic { width: 18px; }
+#dialogue {
+  position: absolute; top: 15%; left: 31%; width: 32%; padding: 2cqw 1cqw; text-align: center;
+  border: max(2px, .27cqw) solid #282044; border-radius: 2.4cqw; box-shadow: 0 .45cqw #59448b38;
+  font: 600 2.32cqw/1.45 var(--font-body); color: #191733; background: white;
+}
+#dialogue::after {
+  content: ""; position: absolute; bottom: -1.65cqw; left: 10%; width: 3.4cqw; height: 2.5cqw;
+  transform: skewX(-38deg) rotate(-15deg); background: white;
+  border: solid #282044; border-width: 0 0 max(2px,.27cqw) max(2px,.27cqw); border-bottom-left-radius: 35%;
+}
+#scene:is([data-frame="1"], [data-frame="4"], [data-frame="5"]) #dialogue::after { left: auto; right: 9%; transform: scaleX(-1) skewX(-38deg) rotate(-15deg); }
+#scene[data-frame="5"] #dialogue .ic { border-radius: 50%; color: white; background: #188261; padding: .45cqw; stroke-width: 3; }
+#dialogue strong { color: #6240ce; font: 600 1.9cqw/1.5 var(--font-mono); display: block; overflow-wrap: anywhere; }
+#dialogue .ic { color: #237856; width: 3cqw; height: 3cqw; vertical-align: middle; }
+.floatbot { animation: hoverBot 4s ease-in-out infinite; }
+.wave { transform-origin: 750px 282px; animation: wave 5s ease-in-out infinite; }
+.blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+.steam { animation: steam 3s ease-in-out infinite; }
+.mail-trail { animation: post 1s linear infinite; }
+.plane { animation: flight 2.6s ease-in-out infinite; }
+@keyframes hoverBot { 50% { transform: translateY(-12px); } }
+@keyframes wave { 10%,30% { transform: rotate(24deg); } 20%,40% { transform: rotate(-7deg); } }
+@keyframes blink { 0%,45%,49%,100% { transform: scaleY(1); } 47% { transform: scaleY(.08); } }
+@keyframes post { to { stroke-dashoffset: -32; } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes flight { 50% { translate: 7px -6px; } }
+#scene:not([data-frame="0"]) .flight { display: none; }
+#scene:is([data-frame="2"],[data-frame="3"]) #dialogue { top: 12%; left: 30%; width: 34%; padding: 1.3cqw; font-size: 2cqw; }
+#scene:is([data-frame="2"],[data-frame="3"]) #dialogue::after { display: none; }
+.story-path { display: flex; justify-content: center; align-items: center; gap: .9cqw; margin-top: 1.2cqw; font-size: 1.4cqw; }
+.story-path span { display: grid; justify-items: center; gap: .5cqw; }
+#dialogue .story-path .ic { width: 4.6cqw; height: 4.6cqw; padding: .8cqw; color: #5c35cd; background: #ede8ff; border-radius: 1cqw; }
+.story-path i { flex: 1; border-bottom: 2px solid #dcceff; position: relative; margin-top: -3.5cqw; color: #6139ce; font: 600 1.25cqw/1.7 var(--font-mono); }
+.story-path i::after { content: ""; position: absolute; bottom: -5px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #794bf2; animation: sendPacket 4s ease-in-out infinite; }
+.story-path i:last-of-type::after { animation-delay: 2s; animation-fill-mode: backwards; }
+@keyframes sendPacket {
+  0%, 50%, 100% { left: 0; opacity: 0; }
+  5%, 44% { opacity: 1; }
+  48%, 49% { left: calc(100% - 6px); opacity: 0; }
+}
+.pick-room {
+  display: flex; justify-content: space-between; width: 100%; align-items: center; border: 1px solid #d6ccfc;
+  padding: .55cqw 1cqw; border-radius: .7cqw; background: #f6f4ff; color: #4c329d; font: 600 1.5cqw/1.45 var(--font-body); margin-top: .6cqw; cursor: pointer;
+}
+.pick-room[aria-pressed=true], .pick-room:hover { background: #6846db; color: white; }
+.transport { display: flex; align-items: center; gap: 10px; padding: 15px 21px; background: var(--surface-strong); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 20px 20px; box-shadow: var(--shadow); }
+#storyPlay { min-height: 42px; width: 42px; border-radius: 50%; }
+#speed { min-width: 49px; font: 600 14px var(--font-body); }
+#timeline { flex: 1; display: flex; gap: 6px; margin-inline: 5px; }
+#timeline button { flex: 1; padding: 0; height: 40px; cursor: pointer; background: transparent; border: 0; }
+#timeline button::before { display: block; content: ""; height: 6px; background: var(--line); border-radius: 5px; }
+#timeline button:disabled { cursor: default; }
+#timeline button.seen::before, #timeline button:enabled:hover::before { background: var(--accent-line); }
+#timeline button[aria-current]::before { background: var(--accent); }
+#insight { display: flex; align-items: start; gap: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; margin-top: 22px; padding: 20px 23px; }
+#insight svg { flex: none; }
+#insight h2 { font: 700 21px/1.5 var(--font-body); }
+#insight p { color: var(--fg-muted); font-size: 17px; margin-top: 3px; line-height: 1.65; }
+#insight b { color: var(--fg); font-weight: 600; }
+#story.enlarged { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow: auto; margin: 0; padding: 24px max(18px, (100vw - min(1420px, 175vh))/2); }
+@media (max-width: 1150px) {
+  :root { --rail: 246px; }
+  main { padding-inline: 3vw; }
+  #chapNav { padding-inline: 10px; }
+  #chapNav a { font-size: 14.5px; gap: 10px; }
+}
+@media (max-width: 960px) {
+  :root { --header: 64px; --rail: min(284px, 86vw); }
+  #sidebar:not([hidden]) ~ main { margin-left: 0; }
+  .crumbs { display: none; }
+  .brand { position: absolute; left: 60px; top: 50%; transform: translateY(-50%); width: auto; padding: 0; font-size: 19px; border: 0; gap: 6px; }
+  .brand svg { width: 32px; }
+  .brand b { font-size: 21px; }
+  .toolbar { padding-inline: 12px; gap: 7px; }
+  #chapNav a { font-size: 16px; }
+  main { padding-inline: 4vw; }
+}
+@container (max-width: 795px) {
+  .transport { gap: 5px; padding: 12px; }
+  .transport .plain { padding: 0 6px; }
+  #nextFrame { font-size: 15px; padding-inline: 14px; }
+  .scene-no, #expand { top: 12px; }
+  .scene-no { left: 12px; font-size: 13px; padding: 7px 10px; }
+  #expand { right: 12px; }
+}
+@media (max-width: 600px) {
+  main { padding: 23px 15px 40px; }
+  .brand { left: 50px; }
+  .toolbar { gap: 2px; padding: 0 6px; }
+  #dictionary { font-size: 0; gap: 0; }
+  .ch h1 { font-size: clamp(27px, 7.8vw, 34px); }
+  .lead { font-size: 16px; margin-top: 5px; }
+  #story { margin-top: 16px; }
+  #story.enlarged { padding-inline: 6px; }
+  .lesson-end { gap: 6px; }
+  .lesson-end .plain, .lesson-end .primary { font-size: 14px; gap: 4px; padding-inline: 7px; }
+}
+@container (max-width: 610px) {
+  #scene { aspect-ratio: auto; height: calc(52cqw + 125px); background: #c3bcfc; border-radius: 16px 16px 0 0; }
+  .office { width: 125%; left: -12%; mask-image: linear-gradient(transparent, black 12%); }
+  .scene-no, #expand { top: 10px; }
+  #expand { min-height: 32px; width: 32px; }
+  #dialogue, #scene:is([data-frame="2"],[data-frame="3"]) #dialogue {
+    left: 13%; top: 52px; width: 74%; font-size: 17px; padding: 11px 6px; border-radius: 17px;
+  }
+  #dialogue::after { bottom: -9px; width: 16px; height: 15px; }
+  #dialogue strong { font-size: 14px; }
+  #dialogue .ic { width: 21px; height: 21px; }
+  .flight { translate: 0 -48px; }
+  .transport { flex-wrap: wrap; border-radius: 0 0 16px 16px; gap: 4px; padding: 2px 10px 10px; }
+  #timeline { order: -1; flex-basis: 100%; margin: 0; }
+  #timeline button { height: 30px; }
+  #timeline button::before { height: 5px; }
+  #storyPlay { width: 36px; min-height: 36px; }
+  #speed { min-width: 32px; }
+  #nextFrame { min-height: 39px; padding: 0 10px; gap: 4px; }
+  .transport .divider { display: none; }
+  #backFrame { margin-left: auto; }
+  #scene[data-frame="2"], #scene[data-frame="5"] { height: calc(52cqw + 151px); }
+  #scene[data-frame="3"] { height: calc(52cqw + 207px); }
+  .pick-room { font-size: 14px; padding: 5px 8px; border-radius: 8px; margin-top: 4px; }
+  #scene[data-frame="2"] #dialogue { width: 86%; left: 7%; }
+  .story-path { font-size: 12px; }
+  .story-path i { font-size: 10px; }
+  #dialogue .story-path .ic { width: 28px; height: 28px; }
+  #insight { gap: 8px; padding: 14px 12px; margin-top: 16px; }
+  #insight svg { width: 26px; height: 29px; }
+  #insight h2 { font-size: 18px; }
+  #insight p { font-size: 16px; }
+}
 
-.kick { font: 700 10.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--violet-c); }
 
 .chip {
   display: inline-flex; align-items: center; gap: 5px;
@@ -376,37 +405,6 @@ code { font: 500 .86em var(--font-mono); background: var(--surface-2); padding: 
 .ctl.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); box-shadow: none; }
 .ctl.active:hover { color: var(--accent); }
 
-/* ---------- chapters & sections ---------- */
-
-.ch { margin-top: clamp(58px, 7vw, 94px); scroll-margin-top: 80px; position: relative; }
-.ch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.ch-num {
-  display: inline-grid; place-items: center; flex: 0 0 auto;
-  width: 52px; height: 52px; border-radius: 16px; color: var(--ch-num-fg);
-  font: 800 17px var(--font-mono); background: var(--ch-num-bg); border: 1px solid transparent;
-  box-shadow: 0 8px 18px -10px rgba(90, 42, 20, .55);
-}
-.ch-titles { min-width: 0; flex: 1 1 260px; }
-.ch-title { font-size: clamp(24px, 3.4vw, 38px); font-weight: 700; margin-top: 2px; }
-.lead { margin-top: 14px; max-width: 82ch; color: var(--fg-muted); font-size: clamp(16px, 1.6vw, 18px); text-wrap: pretty; }
-
-.reveal.in { animation: fadeUp .48s var(--d, 0ms) backwards; }
-
-/* ---------- visual stage ---------- */
-
-.viz {
-  position: relative; margin-top: 22px; padding: clamp(16px, 2.6vw, 26px);
-  border-radius: 26px; border: 1px solid var(--line);
-  background: linear-gradient(160deg, var(--surface-strong), var(--surface));
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  box-shadow: var(--shadow); overflow: hidden;
-}
-.viz::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45;
-  background:
-    radial-gradient(55% 70% at 100% 0%, var(--aur-1), transparent 70%),
-    radial-gradient(45% 60% at 0% 100%, var(--aur-4), transparent 70%);
-}
 .viz > * { position: relative; z-index: 1; }
 .viz-pad { padding-top: 0; }
 
@@ -438,43 +436,6 @@ svg.dgm { display: block; width: 100%; height: auto; }
 .pk { filter: drop-shadow(0 0 5px rgba(255, 255, 255, .35)); }
 @keyframes pulseRing { 0% { transform: scale(.7); opacity: .85; } 100% { transform: scale(1.65); opacity: 0; } }
 
-/* ---------- hero ---------- */
-
-.hero { padding-top: clamp(34px, 5vw, 56px); position: relative; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 26px; align-items: center; }
-.hero-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font: 600 11px var(--font-mono); color: var(--fg-muted); }
-.hero-kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-fill); animation: blinkDot 2s ease-in-out infinite; }
-@keyframes blinkDot { 50% { opacity: .35; transform: scale(.75); } }
-.hero h1 { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.08; font-weight: 800; margin-top: 18px; letter-spacing: -.02em; }
-.hero-lead { margin-top: 16px; max-width: 44ch; font-size: 17px; color: var(--fg-muted); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.stat {
-  display: flex; align-items: baseline; gap: 7px; padding: 8px 14px; border-radius: 14px;
-  background: var(--surface); border: 1px solid var(--line); backdrop-filter: blur(10px);
-}
-.stat b { font: 800 20px var(--font-display); background: var(--g-head); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradShift 9s ease-in-out infinite alternate; font-variant-numeric: tabular-nums; }
-.stat span { font: 600 10.5px var(--font-mono); color: var(--fg-muted); text-transform: uppercase; letter-spacing: .05em; }
-
-.hero-stage { position: relative; }
-.hero-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 24px 50px rgba(120, 80, 40, .18)); }
-.float-chip {
-  position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 12px;
-  background: var(--surface-strong); border: 1px solid var(--line-strong); box-shadow: var(--shadow);
-  font: 600 10.5px var(--font-mono); color: var(--fg); animation: floatY 5s ease-in-out infinite;
-  backdrop-filter: blur(10px);
-}
-.float-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--g-ok); box-shadow: 0 0 8px var(--c-green); }
-.float-chip.fc1 { top: 6%; left: -2%; animation-delay: -1.2s; }
-.float-chip.fc2 { bottom: 1%; left: 2%; right: auto; animation-delay: -2.6s; }
-@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-@media (max-width: 900px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-stage { max-width: 560px; }
-  .float-chip.fc1 { left: 0; }
-}
-
-/* ---------- ch 00 staircase ---------- */
 
 .stair-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
 #stairs { min-width: 720px; }
@@ -515,6 +476,47 @@ svg.dgm { display: block; width: 100%; height: auto; }
 
 /* ---------- ch 01 who talks ---------- */
 
+.cast {
+  display: grid; align-items: center; justify-items: center;
+  grid-template-columns: 1fr .5fr 1.2fr .6fr 1fr .6fr 1fr;
+  grid-template-areas: ". . model . note note note" ". . api . note note note" "user ask host mcp server http service";
+  background: radial-gradient(var(--line) 1.2px, transparent 1.3px) 0 0 / 18px 18px, var(--surface);
+  border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-top: 22px;
+}
+.cast button {
+  display: grid; justify-items: center; gap: 7px; align-self: stretch; place-content: center;
+  width: 100%; padding: 14px 4px; font: 600 clamp(13px, 1.6cqw, 16px)/1.4 var(--font-body);
+  border: 1.5px solid var(--line-strong); border-radius: 16px; background: var(--surface-strong); cursor: pointer;
+}
+.cast button:is(:hover, [aria-pressed=true]) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); color: var(--accent); }
+.cast button svg { width: 58px; height: 58px; background: var(--wash); border-radius: 50%; }
+.cast button .ic { padding: 12px; stroke-width: 1.6; color: var(--tint); }
+.cast button small { background: var(--accent-soft); color: var(--accent); padding: 3px 7px; border-radius: 6px; font-size: 12px; }
+.cast-note { grid-area: note; align-self: start; justify-self: start; padding: 8px; background: var(--surface); border-radius: 12px; }
+.cast-note h3 { font-size: 19px; margin-bottom: 6px; }
+.cast-note p { font-size: 16px; color: var(--fg-muted); }
+.cord { width: 100%; position: relative; border-top: 2px dashed var(--accent-line); }
+.cord::after { content: ""; position: absolute; background: var(--accent); border-radius: 50%; width: 8px; height: 8px; top: -5px; left: -4px; animation: across 2s ease-in-out alternate infinite; }
+.cord span { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); color: var(--accent); font: 600 12px var(--font-mono); }
+@keyframes across { to { left: calc(100% - 4px); } }
+@keyframes along { to { top: calc(100% - 4px); } }
+.cord.vertical { width: 0; height: 56px; border: 0; border-left: 2px dashed var(--accent-line); }
+.cord.vertical::after { animation-name: along; left: -5px; }
+@container (max-width: 720px) {
+  .cast {
+    padding: 14px; grid-template-columns: 1fr .5fr 1fr;
+    grid-template-areas: "user . ." "ask . ." "host api model" "mcp . ." "server http service" "note note note";
+  }
+  .cast button { gap: 4px; padding: 8px 3px; }
+  .cast button svg { width: 40px; height: 40px; }
+  .cast button .ic { padding: 8px; }
+  .cast-note { margin-top: 16px; padding: 0; }
+  .cord.vertical { width: 100%; height: 0; border: 0; border-top: 2px dashed var(--accent-line); }
+  .cord.vertical::after { animation-name: across; }
+  .cord.down { width: 0; height: 34px; border: 0; border-left: 2px dashed var(--accent-line); }
+  .cord.down::after { animation-name: along; left: -5px; }
+  .cord.down span { left: 10px; bottom: 10px; transform: none; }
+}
 .hopbar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 .hop-note { margin-top: 10px; padding: 10px 14px; border-radius: 13px; border: 1px dashed var(--line-strong); background: var(--surface); font-size: 13.5px; color: var(--fg-muted); min-height: 2.8em; }
 .hop-note b { color: var(--violet-c); }
@@ -665,6 +667,7 @@ svg.dgm { display: block; width: 100%; height: auto; }
 @keyframes slideUp { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes popIn { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes floatY { 50% { transform: translateY(-6px); } }
 
 /* ---------- ch 04 anatomy ---------- */
 
@@ -871,14 +874,16 @@ pre.code .n { color: var(--code-num); }
   opacity: 0; transform: translateY(10px) scale(.92); transition: all .45s cubic-bezier(.2, .8, .2, 1);
 }
 .room b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 7px; background: var(--surface-2); font: 700 10px var(--font-mono); color: var(--violet-c); }
-.room .why { display: none; font: 600 9.5px var(--font-mono); color: var(--c-red); background: var(--c-red-bg); padding: 2px 7px; border-radius: 999px; }
+.room .why { display: none; font: 600 14px/1.5 var(--font-body); color: var(--c-red); background: var(--c-red-bg); padding: 3px 7px; border-radius: 8px; }
 .trace-board.show-rooms .room { opacity: 1; transform: none; }
 .trace-board.show-rooms .room:nth-child(2) { transition-delay: .08s; }
 .trace-board.show-rooms .room:nth-child(3) { transition-delay: .16s; }
 .trace-board.show-rooms .room:nth-child(4) { transition-delay: .24s; }
-.trace-board.filtered .room[data-room="2"] { border-color: var(--c-red); background: var(--c-red-bg); }
-.trace-board.filtered .room[data-room="2"] .nm { text-decoration: line-through; }
-.trace-board.filtered .room[data-room="2"] .why { display: inline-block; }
+.trace-inputs { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 18px; font-size: 16px; font-weight: 600; }
+.trace-inputs select { font: inherit; margin-left: 6px; padding: 6px 10px; background: var(--surface); color: var(--fg); border: 1px solid var(--line-strong); border-radius: 9px; cursor: pointer; }
+.trace-board.filtered .room:not(.keep) { border-color: var(--c-red); background: var(--c-red-bg); }
+.trace-board.filtered .room:not(.keep) .nm { text-decoration: line-through; }
+.trace-board.filtered .room:not(.keep) .why { display: inline-block; }
 .trace-board.filtered .room.keep { border-color: var(--c-green); background: var(--surface-strong); box-shadow: none; }
 .seed { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font: 600 11px var(--font-mono); color: var(--c-amber); background: var(--c-amber-bg); opacity: 0; transform: translateY(8px); transition: all .4s; }
 .trace-board.show-seed .seed { opacity: 1; transform: none; }
@@ -978,7 +983,7 @@ pre.code .n { color: var(--code-num); }
 .tr-node.srv { background: var(--c-teal-bg); color: var(--c-teal); border-color: transparent; }
 .tr-node.url { background: var(--c-violet-bg); color: var(--c-violet); border-color: transparent; }
 .tr-node.client { background: var(--c-blue-bg); color: var(--c-blue); border-color: transparent; }
-.tr-node.plain { background: var(--surface-strong); color: var(--fg); border: 1px solid var(--line-strong); }
+.tr-node.neutral { background: var(--surface-strong); color: var(--fg); border: 1px solid var(--line-strong); }
 .pipe-track { position: relative; flex: 1 1 90px; min-width: 70px; height: 3px; border-radius: 3px; background: var(--line-strong); align-self: center; }
 .pipe-track .packet { position: absolute; top: 50%; margin-top: -5px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-fill); animation: packetX 1.6s ease-in-out infinite; }
 .pipe-track .packet.back { animation-name: packetXBack; animation-delay: .8s; background: var(--c-teal); }
@@ -1198,34 +1203,16 @@ details.gotcha .gbody b { color: var(--fg); }
 .practice ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 13.5px; color: var(--fg-muted); line-height: 1.65; }
 .practice li::marker { color: var(--violet-c); font-family: var(--font-mono); font-weight: 700; }
 
-.foot { margin-top: clamp(60px, 8vw, 100px); padding: 18px 0 44px; border-top: 1px solid var(--line); font: 500 11px/1.75 var(--font-mono); color: var(--fg-muted); }
-
-/* ---------- shared reading and interaction scale ---------- */
-.chapter-picker { position: relative; flex: none; display: flex; align-items: center; }
-.chapter-picker select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-.chapter-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.theme-btn, .chap-nav a, .ctl, .btn.sm { font: 600 14px/1.45 var(--font-body); min-height: 40px; }
-.chap-nav a { padding: 9px 13px; }
-.chap-nav a.active, .ctl.active, .dotbtn.active, .btn:not(.ghost) { background: var(--accent); color: var(--ch-num-fg); border-color: var(--accent); }
+.ctl, .btn.sm { font: 600 14px/1.45 var(--font-body); min-height: 40px; }
+.ctl.active, .dotbtn.active, .btn:not(.ghost) { background: var(--accent); color: var(--ch-num-fg); border-color: var(--accent); }
 .btn:not(.ghost):hover, .ctl.active:hover { background: var(--accent-2); color: var(--ch-num-fg); }
-.bar { height: 3px; }
-.hero h1 { line-height: 1.16; }
-.hero-kicker, .stat span, .float-chip, .kick { font-size: 12px; line-height: 1.55; }
-.hero-stage { margin-inline: auto; width: 100%; }
-.hero-stage .edge, #netSvg .edge, .loop-svg .edge { stroke-width: 2.5; stroke: var(--fg-muted); }
-.hero-stage .sv-s, .hero-stage .sv-ws, #netSvg .sv-s, #netSvg .sv-ws { font-size: 12px; }
+#netSvg .edge, .loop-svg .edge { stroke-width: 2.5; stroke: var(--fg-muted); }
+#netSvg .sv-s, #netSvg .sv-ws { font-size: 12px; }
 #stairs .sv-ws, .loop-svg .sv-ws, .loop-svg .sv-s { font-size: 11px; }
 #stairs .stair.sel rect { stroke: var(--fg); stroke-width: 3px; }
 #netSvg[data-focus] .hop:not(.hop-never) path { stroke-width: 3.5; }
 .ch-title { line-height: 1.35; overflow-wrap: anywhere; }
 .ch-head { gap: 10px 14px; }
-.ch-head .kick { display: flex; align-items: center; gap: 9px; letter-spacing: .06em; }
-.ch-head .kick::after { content: ""; height: 1px; background: var(--line-strong); flex: 1; }
-.ch-num { font-size: 19px; }
-:is(#ch-01, #ch-02, #ch-09, #ch-11) .ch-num { background: var(--g-model); color: white; }
-:is(#ch-04, #ch-05, #ch-10) .ch-num { background: var(--g-tool); color: white; }
-:is(#ch-07, #ch-12, #ch-16) .ch-num { background: var(--g-prompt); color: white; }
-:is(#ch-06, #ch-08, #ch-13, #ch-14) .ch-num { background: var(--g-resource); color: white; }
 .viz > h3[style], .viz > div > h3[style] { font-size: 18px !important; line-height: 1.5; }
 .small, .contrib-link, .cmp ul, .cmp p, .prim-card p, .demo .bubble, .stage-note, .hop-note,
 .desc-tile span, .toggle-card p, .anat-cap, .face p, .err-card p, .trace-note, .codepane .cnote,
@@ -1255,7 +1242,7 @@ details.gotcha .gbody b { color: var(--fg); }
 .room .seats, .room .why { grid-column: 1 / -1; font-size: 13px; }
 .room .seats::after { content: ""; display: block; height: 6px; margin-top: 6px; border-radius: 6px; background: linear-gradient(to right, var(--c-teal) var(--capacity), var(--line) var(--capacity)); transform-origin: left; }
 .show-rooms .seats::after { animation: growBar .6s ease-out; }
-.room[data-room="2"] .seats::after { --c-teal: var(--c-red); }
+.filtered .room:not(.keep) .seats::after { --c-teal: var(--c-red); }
 @keyframes growBar { from { transform: scaleX(0); } }
 .layer.off { opacity: 1; }
 .layer, .tile, .mock-card, .gitem, .cheat { padding: 16px; }
@@ -1290,22 +1277,8 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
   .tstep { min-width: 0; overflow-wrap: anywhere; padding: 9px; }
 }
 @media (max-width: 700px) {
-  .topbar-in { flex-wrap: wrap; gap: 4px 8px; padding: 6px 0; }
-  .nav-scroll { flex-basis: 100%; order: 1; }
-  .theme-btn, .chap-nav a { min-height: 34px; padding: 6px 9px; font-size: 13px; }
-  .brand { margin-right: auto; font-size: 14px; }
-  .ch { scroll-margin-top: 104px; }
-  .ch-titles { flex-basis: 180px; }
-  .ch-head > .chip { margin-left: 58px; }
-  .hero-grid { gap: 16px; }
-  .hero h1 { font-size: clamp(36px, 9vw, 54px); }
-  .hero-cta, .stats { gap: 6px; margin-top: 16px; }
-  .stat { padding: 5px 9px; }
-  .stat b { font-size: 17px; }
-  .stat span, .float-chip { font-size: 10px; }
   .viz, .demo-stage { border-radius: 18px; padding: 14px; }
   .svg-scroll::before, .stair-scroll::before, .matrix-wrap::before { content: "↔ পুরোটা দেখতে পাশে সরাও"; display: block; position: sticky; left: 0; width: fit-content; color: var(--accent); font-size: 13px; margin-bottom: 8px; }
-  .ch-head .kick { font-size: 11px; }
   .tsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trace-board, .stage, .cmd-card { padding: 10px; }
   .room { padding: 8px; font-size: 14px; }
@@ -1323,156 +1296,308 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
   .test-log, .jsonbox { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 
+
+#ch-00 details.fold[open] { padding: 0 16px 16px; }
+#ch-00 details.fold[open] summary { padding-left: 0; }
+#ch-00 details.fold .viz { border: 0; margin-top: 8px; padding: 6px; background: none; }
+.btn, .ctl { border-radius: 10px; }
+@container (max-width: 840px) {
+  .flow-grid, .two, .three, .cmp-grid { grid-template-columns: minmax(0, 1fr); }
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tarrow, .tstep br { display: none; }
+  .tstep { min-width: 0; overflow-wrap: anywhere; }
+  .err-lanes, .test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 540px) {
+  .tsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .err-lanes, .test-grid { grid-template-columns: minmax(0, 1fr); }
+}
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
-  .bg::before { animation: none; }
 }
 
 @media (max-width: 560px) {
   .flip { height: 235px; }
-  .ch-num { width: 44px; height: 44px; border-radius: 13px; font-size: 15px; }
 }
 
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="shell" x1="0" x2=".4" y2="1">
+      <stop stop-color="white"/><stop offset=".68" stop-color="#f5f2ff"/><stop offset="1" stop-color="#bbb0f8"/>
+    </linearGradient>
+    <linearGradient id="visor" x2=".3" y2="1">
+      <stop stop-color="#434277"/><stop offset=".6" stop-color="#232449"/><stop offset="1" stop-color="#161637"/>
+    </linearGradient>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 1 1 10 3a7.6 7.6 0 0 0 10.8 11Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.3 7M3 5v6h6"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><path d="m3 8 17-4-1-3L2 5l1 4h18v10q0 2-2 2H5q-2 0-2-2Zm3-4 3 2m3-4 3 2"/><path d="m10 13 4 2-4 2Z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><rect x="15" y="16" width="7" height="5" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M21 6a6.5 6.5 0 0 1-8 8l-7 7a2.8 2.8 0 0 1-4-4l7-7a6.5 6.5 0 0 1 8-8l-4 4 4 4Z"/></symbol>
+    <symbol id="i-error" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8.2 14a2 2 0 0 1-1.7 3H3.8a2 2 0 0 1-1.7-3Z M12 9v4m0 4h.01"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M6 3h12q3 0 3 3v9q0 3-3 3H9l-6 4V6q0-3 3-3ZM8 9h8m-8 4h5"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 17-2m0-5v5h-5M21 14a9 9 0 0 1-17 2m0 5v-5h5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="m13 8 5-5m-1 9 5-5M10 6l9 9m-8-8-4 4a5 5 0 0 0 7 7l4-4M3 22l5-5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="6"/><path d="m12 11 9-9m-4 4 4 4m-7-1 2 2M7 16h.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-4 9 3 3 5-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"/></symbol>
+  </defs>
+</svg>
 <header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top"><span class="brand-mark">M</span>MCP খাতা</a>
-    <label class="chapter-picker theme-btn">সূচি ▾
-      <select id="chapterPicker" aria-label="অধ্যায়ে যাও"><option value="#top">শুরু</option></select>
-    </label>
-    <div class="nav-scroll">
-      <nav class="chap-nav" id="chapNav" aria-label="অধ্যায়">
-        <a href="#ch-00">সার</a>
-        <a href="#ch-01">01 পরিচয়</a>
-        <a href="#ch-02">02 যাত্রা</a>
-        <a href="#ch-03">03 primitive</a>
-        <a href="#ch-04">04 Tool</a>
-        <a href="#ch-05">05 Error</a>
-        <a href="#ch-06">06 Resource</a>
-        <a href="#ch-07">07 Prompt</a>
-        <a href="#ch-08">08 Trace</a>
-        <a href="#ch-09">09 Loop</a>
-        <a href="#ch-10">10 Test</a>
-        <a href="#ch-11">11 Connect</a>
-        <a href="#ch-12">12 Auth</a>
-        <a href="#ch-13">13 State</a>
-        <a href="#ch-14">14 Security</a>
-        <a href="#ch-15">15 Cheat</a>
-        <a href="#ch-16">16 Quiz</a>
-        <a href="#ch-17">17 পরে</a>
-      </nav>
-    </div>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="থিম বদলাও">থিম: auto</button>
+  <a class="brand" href="#ch-00">
+    <svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40">
+      <path fill="#714cf4" d="M2 10q9 0 17 7v20Q13 32 2 31Zm36 0q-9 0-17 7v20q6-5 17-6Z"/>
+      <path fill="#aa95ff" d="M6 5q9 2 13 10Q13 9 6 9ZM34 5q-9 2-13 10 6-6 13-6Z"/>
+      <path fill="#744aff" d="M20 0q.9 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6"/>
+    </svg>
+    <span>MCP <b>পাঠশালা</b></span>
+  </a>
+  <div class="toolbar">
+    <button id="menu" class="plain" aria-label="অধ্যায়ের তালিকা" aria-controls="sidebar" aria-expanded="true"><svg class="ic"><use href="#i-panel"/></svg></button>
+    <div class="crumbs"><span id="groupName"></span><svg class="ic"><use href="#i-chevron"/></svg><strong id="chapterName"></strong></div>
+    <button id="dictionary" class="plain" aria-haspopup="dialog"><svg class="ic"><use href="#i-book"/></svg>শব্দকোষ</button>
+    <span class="divider"></span>
+    <button class="plain" id="themeBtn" aria-label="থিম বদলাও"><svg class="ic"><use href="#i-moon"/></svg></button>
   </div>
-  <div class="bar"><i id="barFill"></i></div>
 </header>
-
+<div id="shade" hidden></div>
+<aside id="sidebar" aria-label="পাঠসূচি">
+  <div class="progress-top">
+    <div>তোমার অগ্রগতি <strong id="readCount"></strong></div>
+    <progress id="readProgress" aria-label="শেষ করা অধ্যায়" value="0" max="18"></progress>
+  </div>
+  <nav id="chapNav" aria-label="অধ্যায়"></nav>
+</aside>
+<dialog id="lexicon" aria-labelledby="lexTitle">
+  <div class="lex-head">
+    <h2 id="lexTitle">শব্দকোষ</h2>
+    <button class="plain" aria-label="বন্ধ করো"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <input type="search" id="term" aria-label="শব্দ খুঁজো" placeholder="শব্দ খুঁজো, যেমন Tool" autofocus>
+  <div id="words"></div>
+  <p id="noWords" hidden>এই নামে কিছু পাওয়া যায়নি।</p>
+</dialog>
 <main id="top">
-
-<!-- ================= HERO ================= -->
-<section class="hero wrap" aria-label="শুরু">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <span class="hero-kicker"><i></i>Claude Academy · Model Context Protocol · Lesson 1–12</span>
-      <h1><span class="grad-text">MCP শেখো</span><br>চোখে দেখে</h1>
-      <p class="hero-lead">তুমি বললে, “৬ জনের জন্য একটা রুম খোঁজো।” Claude কীভাবে রুম খুঁজল, তোমার অনুমতি নিল আর তোমার নামে বুক করল?</p>
-      <div class="hero-cta">
-        <a class="btn" href="#ch-00">যাত্রা শুরু ↓</a>
-        <a class="btn ghost" href="#ch-12">OAuth</a>
-        <a class="btn ghost" href="#ch-13">Hold → Confirm</a>
-        <a class="btn ghost" href="#ch-16">Quiz</a>
-      </div>
-      <div class="stats" aria-label="এক নজরে">
-        <span class="stat"><b data-count="12">0</b><span>lesson</span></span>
-        <span class="stat"><b data-count="4">0</b><span>tool</span></span>
-        <span class="stat"><b data-count="1">0</b><span>resource</span></span>
-        <span class="stat"><b data-count="1">0</b><span>prompt</span></span>
-        <span class="stat"><b data-count="8">0</b><span>inspector test</span></span>
-      </div>
-    </div>
-
-    <div class="hero-stage">
-      <span class="float-chip fc1"><i></i>tools/list → 4 tools</span>
-      <span class="float-chip fc2"><i></i>booked · Sunrise Hall · 10:00</span>
-      <svg class="hero-svg" viewBox="0 0 560 480" role="img" aria-label="Animated MCP circuit: তুমি Claude Code host-কে প্রশ্ন করো; host MCP server আর Claude model-এর সাথে কথা বলে; server Mock API-কে ডাকে; রঙিন data packet গুলো তীর ধরে চলছে।">
-        <defs>
-          <linearGradient id="hgHost" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B05A34"/><stop offset="1" stop-color="#A54A6C"/></linearGradient>
-          <linearGradient id="hgClaude" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#525BB2"/><stop offset="1" stop-color="#3A73A3"/></linearGradient>
-          <linearGradient id="hgServer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#277A71"/><stop offset="1" stop-color="#3F6FA8"/></linearGradient>
-          <linearGradient id="hgApi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A06B1C"/><stop offset="1" stop-color="#B0562F"/></linearGradient>
-        </defs>
-
-        <circle class="ring" cx="250" cy="192" r="76" stroke="#B0562F" opacity=".5"></circle>
-        <circle class="ring" cx="478" cy="94" r="48" stroke="#6653B8" opacity=".5" style="animation-delay:-1.2s"></circle>
-        <circle class="ring" cx="330" cy="401" r="52" stroke="#277A71" opacity=".5" style="animation-delay:-2.1s"></circle>
-
-        <path id="hp1" class="edge" d="M 122 152 C 140 152, 152 164, 170 176"></path>
-        <path id="hp2" class="edge" d="M 330 166 C 362 138, 378 116, 410 102"></path>
-        <path id="hp3" class="edge" d="M 240 244 C 240 298, 262 340, 292 372"></path>
-        <path id="hp4" class="edge" d="M 410 401 L 426 401"></path>
-        <path id="hp5" class="edge" d="M 416 130 C 388 158, 366 186, 334 204"></path>
-        <path id="hp6" class="edge" d="M 428 409 L 412 409"></path>
-        <path id="hp7" class="edge" d="M 304 372 C 270 338, 252 294, 256 246"></path>
-
-        <circle class="pk" r="4.5" fill="#B0562F"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#hp1"/></animateMotion></circle>
-        <circle class="pk" r="4.5" fill="#A54A6C"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.2s"><mpath href="#hp1"/></animateMotion></circle>
-        <circle class="pk" r="4.5" fill="#6653B8"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#hp2"/></animateMotion></circle>
-        <circle class="pk" r="4.5" fill="#3A73A3"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.3s"><mpath href="#hp2"/></animateMotion></circle>
-        <circle class="pk" r="4.5" fill="#A54A6C"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.3s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hp5"/></animateMotion></circle>
-        <circle class="pk" r="4.5" fill="#277A71"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#hp3"/></animateMotion></circle>
-        <circle class="pk" r="4.5" fill="#3A73A3"><animateMotion dur="2.8s" repeatCount="indefinite" begin="-0.4s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hp7"/></animateMotion></circle>
-        <circle class="pk" r="4.5" fill="#A06B1C"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#hp4"/></animateMotion></circle>
-        <circle class="pk" r="4.5" fill="#A06B1C"><animateMotion dur="1.5s" repeatCount="indefinite" begin="-0.4s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hp6"/></animateMotion></circle>
-
-        <rect x="14" y="118" width="108" height="56" rx="16" class="node-plain"></rect>
-        <text class="sv-t" x="68" y="143" text-anchor="middle">তুমি</text>
-        <text class="sv-s" x="68" y="160" text-anchor="middle">user</text>
-
-        <rect x="170" y="140" width="160" height="104" rx="22" fill="url(#hgHost)" style="filter:drop-shadow(0 14px 24px rgba(255,90,120,.35))"></rect>
-        <text class="sv-big" x="250" y="176" text-anchor="middle">Claude Code</text>
-        <text class="sv-ws" x="250" y="194" text-anchor="middle">Host app</text>
-        <rect x="192" y="206" width="116" height="24" rx="12" fill="rgba(255,255,255,.24)"></rect>
-        <text class="sv-ws" x="250" y="222" text-anchor="middle">MCP client ভেতরে</text>
-
-        <rect x="410" y="64" width="136" height="60" rx="16" fill="url(#hgClaude)" style="filter:drop-shadow(0 14px 24px rgba(110,90,255,.35))"></rect>
-        <text class="sv-big" x="478" y="91" text-anchor="middle">Claude</text>
-        <text class="sv-ws" x="478" y="108" text-anchor="middle">model API</text>
-
-        <rect x="250" y="372" width="160" height="58" rx="16" fill="url(#hgServer)" style="filter:drop-shadow(0 14px 24px rgba(18,194,179,.35))"></rect>
-        <text class="sv-big" x="330" y="397" text-anchor="middle">MCP server</text>
-        <text class="sv-ws" x="330" y="415" text-anchor="middle">rooms · server.py</text>
-
-        <rect x="428" y="372" width="118" height="58" rx="16" fill="url(#hgApi)" style="filter:drop-shadow(0 14px 24px rgba(245,165,36,.35))"></rect>
-        <text class="sv-w" x="487" y="397" text-anchor="middle">Mock API</text>
-        <text class="sv-ws" x="487" y="415" text-anchor="middle">127.0.0.1:8001</text>
-
-        <text class="sv-s" x="146" y="140" text-anchor="middle">query</text>
-        <text class="sv-s" x="372" y="118" text-anchor="middle">API call</text>
-        <text class="sv-s" x="232" y="302" text-anchor="end">MCP</text>
-        <text class="sv-s" x="419" y="362" text-anchor="middle">HTTP</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CH 00 : JOURNEY STAIRCASE ================= -->
 <section class="ch wrap" id="ch-00">
-  <div class="ch-head reveal">
-    <span class="ch-num">00</span>
-    <div class="ch-titles">
-      <p class="kick">Journey · Lesson 1 → 12</p>
-      <h2 class="ch-title">পথটা সিঁড়ির মতো — <span class="grad-text">LIVE পর্যন্ত</span></h2>
+  <h1 tabindex="-1"><span>MCP</span> কীভাবে কাজ করে?</h1>
+  <p class="lead">একটা মিটিং রুম বুক করার গল্পে দেখো, AI কীভাবে বাইরের সেবার সঙ্গে কথা বলে।</p>
+  <div id="story" role="region" aria-label="রুম বুকিংয়ের গল্প">
+    <div id="scene" data-frame="0">
+      <svg class="office" viewBox="0 0 1080 420" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#c3bcfc"/><stop offset=".58" stop-color="#e6ddff"/><stop offset="1" stop-color="#fff1da"/>
+          </linearGradient>
+          <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#ffe7bd"/><stop offset="1" stop-color="#fac79e"/></linearGradient>
+          <pattern id="windows" width="22" height="27" patternUnits="userSpaceOnUse"><rect width="10" height="15" rx="2" fill="#fff" opacity=".36"/></pattern>
+          <g id="glint"><path d="M0-18Q2-2 14 0 2 2 0 18-2 2-14 0-2-2 0-18Z"/></g>
+          <g id="cloud" fill="#fff"><path d="M0 0q0-20 27-20c8-48 75-49 84-8q33-10 39 17 29-1 33 11Z"/><rect y="10" x="29" width="64" height="6" rx="3"/></g>
+          <g id="leaf" stroke="#24334a" stroke-width="2.6" stroke-linejoin="round">
+            <path d="M0 1C-26-9-23-47 0-67 22-46 26-12 0 1Z"/><path d="M0 7v-55" fill="none"/>
+          </g>
+        </defs>
+        <!-- Window and skyline -->
+        <path fill="url(#sky)" d="M0 0h1080v420H0z"/>
+        <circle cx="926" cy="110" r="86" fill="#fff2eb" opacity=".3"/>
+        <circle cx="926" cy="110" r="65" fill="#fff1cd"/>
+        <g opacity=".75">
+          <use href="#cloud" transform="translate(40 152) scale(1.04)"/>
+          <use href="#cloud" transform="translate(277 61) scale(.6)"/>
+          <use href="#cloud" transform="translate(475 251) scale(1.4)"/>
+          <use href="#cloud" transform="translate(875 143) scale(1.17)"/>
+          <use href="#cloud" transform="translate(639 119) scale(.64)"/>
+        </g>
+        <g fill="#c7b8ef" opacity=".66">
+          <path d="M0 245h84v-53h63v98h100v-37h68v42h39v-59h39v62h115v-35h42v35h67v-76h52v58h20v-33h76v54h125V197h33v37h56v-52h35v54h66v154H0Z"/>
+          <path fill="#b1a1e1" d="M0 184h65v43h46v96h218v-61h62v52h41v-32h67v34h39v-15h15v-30h33v30h16v34h73V236h66v87h45v-41h53v24h85v-75h58v36h29v-95h69v205H0Z"/>
+          <path fill="url(#windows)" d="M0 186h63v145H0Zm331 85h54v70h-54Zm103 22h56v51h-56Zm112 17h51v42h-51Zm136-66h53v112h-53Zm252-1h40v94h-40Zm85-61h61v168h-61Z"/>
+        </g>
+        <g fill="#fff" opacity=".26"><path d="M38 0h100L0 214V58ZM164 0h30L0 289v-43ZM492 0h108L340 360H232Zm126 0h20L378 360h-20Zm424 0h38v72L888 360h-99Z"/></g>
+        <g fill="#f3ebff" stroke="#b8a8e8" stroke-width="3">
+          <path d="M78-2h21v356H78zm909 0h20v356h-20zM-5 335h1090v24H-5Z"/>
+          <path fill="#d5c4f6" d="M-5 1h39v339H-5zm1050 0h33v344h-33Z"/>
+          <path fill="#cfbfed" d="M-5 355h1090v36H-5Z"/>
+        </g>
+        <!-- Desk and plants -->
+        <g stroke="#262044" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+          <path fill="url(#desk)" d="M-5 366h1090v60H-5Z"/>
+          <path d="M69 369 47 198m21 158L-2 243m62 59 42-83m-44 40 19-89" fill="none"/>
+          <use href="#leaf" fill="#58ac8b" transform="translate(55 235) rotate(-32) scale(1.28)"/>
+          <use href="#leaf" fill="#32847b" transform="translate(62 270) rotate(-58) scale(1.48)"/>
+          <use href="#leaf" fill="#90d399" transform="translate(64 249) rotate(28) scale(1.38)"/>
+          <use href="#leaf" fill="#419486" transform="translate(59 307) rotate(42) scale(1.26)"/>
+          <use href="#leaf" fill="#74bf84" transform="translate(58 333) rotate(-60) scale(1.5)"/>
+          <use href="#leaf" fill="#99d389" transform="translate(63 346) rotate(-28) scale(.95)"/>
+          <path fill="#efa699" d="M18 326h94l-8 45H26Z"/>
+          <rect x="11" y="316" width="105" height="14" rx="4" fill="#ffd2ba"/>
+          <path fill="#504880" d="M73 432 50 276q-5-36 37-36h73q34 0 39 38l26 151Z"/>
+          <path fill="#7c72ae" d="M109 431 86 280q-4-32 26-40h58q30 0 38 38l26 152Z"/>
+        </g>
+        <!-- Learner at the desk -->
+        <g id="learner" stroke="#241c3a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="#f6a640" d="M152 294q-47-23-25-61 17-29 76-23l38 42-25 64Z"/>
+          <path d="M136 238q10-16 36-15" fill="none" stroke="#ffe58a" stroke-width="7"/>
+          <path fill="#eb8733" d="M216 282q35 28 50 63l75 12v37H208Z"/>
+          <path fill="#ffc08a" d="M177 180q9 36-6 59l45 40 27-13-10-61Z"/>
+          <path fill="#df795e" stroke="none" d="M180 201q19 42 56 48l-5-39Z"/>
+          <path fill="#ffc593" d="M171 165q2-61 55-60 62-1 60 57l-1 16q1 5 11 16 5 6-12 10c-2 36-24 45-57 32q-17-7-27-21l-21-9Z"/>
+          <path fill="#ffdaa6" stroke="none" d="M267 141q10 7 15 21l-2 17q0 4 12 16l-11 3-8-10Z"/>
+          <path fill="#27203a" d="M179 222q-16-3-24-16-14 1-19-17l-8 3q8-10 4-19-18-20-5-41-7-12-1-25l9 7q-2-21 20-25 1-19 27-15 19-20 39-5 16-8 32 4 18-9 31 11l9-2-2 11q24 6 11 29-4 12-24 15-12 10-24 3-8-4-11 3-10 15-29 7-6 16-4 37l-11 7q-2-18-20-10Z"/>
+          <g fill="#484062" stroke="none"><path d="M143 131q-3-28 24-29-2-14 21-16 20-17 33 2-28-5-34 15-22-4-22 15-11-2-22 13ZM230 88q23-11 33 3 17-4 18 11-20-12-34 0Z"/><path d="M142 145q4 18 20 21-7 8-3 18-16-7-17-39Z"/></g>
+          <path fill="none" d="M139 92q14-11 25 9m-12-25q15-4 18 10m27 108 42-17"/>
+          <path fill="#ffbc8c" d="M202 189q-7-15-21-9-15 9-4 24 8 11 22 7"/>
+          <path fill="none" stroke="#a25348" stroke-width="2.7" d="M183 195q4-7 10 3m-3-2-2 6"/>
+          <ellipse cx="234" cy="206" rx="13" ry="6.5" fill="#f78e73" stroke="none"/>
+          <path d="M253 210q9 10 19 1" stroke-width="3" fill="none"/>
+          <path d="M248 156q9-7 18-2" fill="none" stroke-width="5"/>
+          <g fill="#fff" fill-opacity=".19" stroke-width="3.4">
+            <ellipse cx="288" cy="180" rx="12" ry="20"/>
+            <ellipse cx="255" cy="181" rx="20" ry="21"/>
+            <path d="M275 178q4-5 7-2" fill="none"/>
+          </g>
+          <g class="blink" fill="#211934" stroke="none"><ellipse cx="263" cy="182" rx="3.9" ry="7.4"/><ellipse cx="288" cy="181" rx="2.8" ry="6.1"/></g>
+          <path d="m242 178 8-10m-7 17 12-15" stroke="white" opacity=".78" stroke-width="2.8"/>
+          <path fill="#ffbf36" d="M116 430q-4-98 28-165l31-36q24 28 60 34l3-13q21 10 27 44l17 136Z"/>
+          <path fill="#ef8c24" stroke="none" d="M125 407q13-112 43-122 42-12 61 49l24 29 14 64H122Z"/>
+          <path fill="#ffcc47" d="M131 264q-6-29 23-41l21 1q10 22 59 39l-20 29q-51-31-83-28Z"/>
+          <path d="M148 253q30 1 57 23m17 13q10 8 15 41m10-58 11 42" fill="none" stroke-width="2.8"/>
+          <path d="m235 319 2 12m20-26 2 12" stroke="white" stroke-width="4"/>
+          <path fill="#ffc391" d="M263 372q22-10 42-8 18 1 32 18l-38 9h-32Z"/>
+          <path d="m302 371 11 12m-20-10 8 11" fill="none" stroke-width="2.4"/>
+          <path fill="#ffc43d" d="M138 306q-17 12-10 54l10 42q2 13 21 13h105l-4-53-50-8-18-45q-11-31-41-16"/>
+          <path fill="#ee8a27" stroke="none" d="M134 342q5 37 24 50h95l1 19h-91q-18 2-21-12Z"/>
+          <path d="m210 354-17-1m15 3-17 12m-56-49q1-16 21-20" stroke-width="3" fill="none"/>
+          <path d="M141 313q6-17 26-16" stroke="#ffe794" stroke-width="6" fill="none"/>
+          <rect x="249" y="358" width="28" height="57" rx="7" fill="#f8a729"/>
+          <path d="M258 368v36m9-35v35" stroke="#c86926" stroke-width="2"/>
+        </g>
+        <!-- Laptop, coffee and books -->
+        <g stroke="#251f42" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="402" cy="404" rx="132" ry="7" fill="#a26462" opacity=".28" stroke="none"/>
+          <path fill="#918cb9" d="M281 386h195v13H295q-14 0-14-13Z"/>
+          <path fill="#aaa6d5" d="M333 390q-9 0-6-11l32-93q2-8 12-8h134q12 0 9 11l-32 98q-2 8-11 8H336Z"/>
+          <path fill="#d2cfee" d="M336 392q-3-3 0-12l32-91q3-9 12-9h126q12 0 9 10l-32 98q-2 7-10 7H340Z"/>
+          <path d="M375 292h128" stroke="white" opacity=".74"/>
+          <path d="m414 327-12 9 8 9m26-18 8 9-12 9m-5-23-9 28" fill="none" stroke="#7369a0" stroke-width="4"/>
+          <ellipse cx="569" cy="396" rx="44" ry="6" fill="#ac716c" opacity=".25" stroke="none"/>
+          <path fill="none" stroke-width="7" d="M584 354q31-9 24 12-3 11-23 10"/>
+          <path fill="none" stroke="#fff8e5" d="M584 354q31-9 24 12-3 11-23 10"/>
+          <path fill="#fff9e9" d="M536 343q29 4 57 0l-4 38q-1 13-16 13h-18q-14 0-15-13Z"/>
+          <path d="M546 351v27q1 10 10 10" stroke="#f4cea9" stroke-width="6" fill="none"/>
+          <path fill="#f48777" stroke="none" d="M566 378q-16-10-9-15 5-4 9 2 5-6 9-2 7 6-9 15"/>
+          <path class="steam" d="M556 332q-10-10 0-20t0-18m16 37q-8-7 0-15t0-14" stroke="#fff" stroke-width="4" fill="none"/>
+          <path fill="#9e8af5" d="M1100 369H926q-12 0-12 12t12 12h174"/>
+          <path fill="#fff7e7" d="M1090 375H928q-6 6 0 12h162"/>
+          <path fill="#ffb347" d="M1074 343H950q-14 0-14 13t14 13h124Z"/>
+          <path fill="#fff4db" d="M1073 350H950q-6 6 0 12h123Z"/>
+          <path fill="none" d="M1013 292v-56m-1 62-35-45m36 38 34-48"/>
+          <use href="#leaf" fill="#4fa888" transform="translate(1016 265) rotate(-12) scale(1.1)"/>
+          <use href="#leaf" fill="#87cc8b" transform="translate(1010 284) rotate(-52) scale(1.08)"/>
+          <use href="#leaf" fill="#448c80" transform="translate(1020 289) rotate(44) scale(1.2)"/>
+          <path fill="#faf3ff" d="M976 284h76l-6 48q-1 11-13 11h-38q-12 0-13-11Z"/>
+          <path fill="#dbd3fe" stroke="none" d="M980 287h14l4 38q0 11 15 16h-18q-10 0-11-9Z"/>
+        </g>
+        <!-- Message in flight -->
+        <g class="flight">
+          <path class="mail-trail" d="M436 239c68 34 151-37 120-44-31-7-12 75 106 23" fill="none" stroke="#6d49cf" stroke-dasharray="7 9" stroke-linecap="round" stroke-width="3.5"/>
+          <g class="plane" transform="translate(637 201) rotate(-12)">
+            <path fill="#8057ee" d="M0 4 60-8 37 32 25 18 15 26l-2-13Z"/>
+            <path fill="#5335ac" d="m13 13 47-21-35 26-10 8Z"/>
+            <path fill="#b09aff" d="m15 26 4-13L60-8 25 18Z"/>
+          </g>
+        </g>
+        <!-- Floating assistant -->
+        <ellipse cx="823" cy="380" rx="79" ry="9" fill="#914964" opacity=".24"/>
+        <g id="assistantBot" class="floatbot">
+          <g transform="rotate(7 826 206)" stroke="#241c49" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M824 119v-41" stroke-width="6"/>
+            <circle cx="824" cy="73" r="14" fill="#8663ff"/>
+            <path d="M817 71q0-5 6-5" stroke="#fff" stroke-width="4"/>
+            <path fill="#6e50cd" d="M778 220h93v42h-93Z"/>
+            <path fill="url(#shell)" d="M758 255q0-19 21-20h92q25 0 22 24-8 76-65 80-61 2-70-84Z"/>
+            <path d="M766 253q50 19 115-5" fill="none" stroke="#c8bdf8" stroke-width="7"/>
+            <rect x="792" y="272" width="52" height="29" rx="14" fill="#6f51d8" stroke-width="3"/>
+            <path d="M808 287h1m8 0h1m8 0h1" stroke="#fcfbff" stroke-width="5"/>
+            <g class="wave">
+              <path fill="url(#shell)" d="M751 271q-3-15-16-23-23-15-26 2-5 22 17 42 29 21 25-21Z"/>
+              <path stroke="#a896f8" d="M720 255q-2 11 8 20" stroke-width="6" fill="none"/>
+            </g>
+            <path fill="url(#shell)" d="M901 267q13-21 26-2 14 21 4 42-6 14-21 4-22-16-9-44Z"/>
+            <rect x="704" y="148" width="42" height="64" rx="21" fill="#8060f7"/>
+            <rect x="717" y="101" width="208" height="145" rx="67" fill="url(#shell)"/>
+            <path d="M738 145q15-32 54-33h56" fill="none" stroke="#fff" stroke-width="9"/>
+            <rect x="731" y="127" width="162" height="97" rx="45" fill="#afa2ed" stroke-width="2.8"/>
+            <rect x="733" y="133" width="157" height="90" rx="42" fill="url(#visor)" stroke-width="3"/>
+            <path d="M745 168q6-22 32-24h31" stroke="#58548d" stroke-width="4" fill="none"/>
+            <g stroke="none">
+              <g class="blink" fill="#8cfff3"><rect x="770" y="162" width="15" height="30" rx="7.5"/><rect x="830" y="162" width="15" height="30" rx="7.5"/></g>
+              <g fill="#fd94c5"><ellipse cx="763" cy="196" rx="9" ry="4.5"/><ellipse cx="853" cy="196" rx="9" ry="4.5"/></g>
+            </g>
+            <path d="M796 193q11 15 23 0" stroke="#8cfff3" stroke-width="5" fill="none"/>
+            <rect x="904" y="145" width="38" height="66" rx="18" fill="#7452d9"/>
+            <rect x="915" y="150" width="28" height="56" rx="14" fill="#997cff" stroke-width="2.5"/>
+            <path d="M927 159q-5 1-5 8v10" fill="none" stroke="#d4c6ff" stroke-width="4"/>
+          </g>
+        </g>
+        <g stroke="#392454" stroke-width="2.2" fill="#ffce47">
+          <use href="#glint" x="715" y="96"/>
+          <use href="#glint" x="940" y="249"/>
+          <use href="#glint" x="662" y="299" transform="translate(165 75) scale(.75)"/>
+        </g>
+        <g fill="#fff">
+          <use href="#glint" transform="translate(316 238) scale(.72)"/>
+          <use href="#glint" transform="translate(747 70) scale(.65)"/>
+          <use href="#glint" transform="translate(954 218) scale(.6)"/>
+          <use href="#glint" transform="translate(692 319) scale(.52)"/>
+        </g>
+      </svg>
+      <span class="scene-no"><svg class="ic"><use href="#i-film"/></svg><span id="frameCount"></span></span>
+      <button class="plain" id="expand" aria-label="গল্প বড় করে দেখো" aria-pressed="false"><svg class="ic"><use href="#i-full"/></svg></button>
+      <div id="dialogue" aria-live="polite" aria-atomic="true"></div>
     </div>
-    <span class="chip">৫ ধাপ</span>
+    <div class="transport">
+      <button class="plain" id="storyPlay" aria-label="গল্প চালাও"><svg class="ic"><use href="#i-play"/></svg></button>
+      <button class="plain" id="resetStory" aria-label="শুরু থেকে দেখো" title="শুরু থেকে দেখো"><svg class="ic"><use href="#i-again"/></svg></button>
+      <div id="timeline" role="group" aria-label="দৃশ্য বেছে নাও"></div>
+      <button class="plain" id="speed" aria-label="গল্পের গতি বদলাও" title="গল্পের গতি বদলাও">1×</button>
+      <span class="divider"></span>
+      <button class="plain" id="backFrame" aria-label="আগের দৃশ্য"><svg class="ic"><use href="#i-chevron"/></svg></button>
+      <button class="primary" id="nextFrame"><span>পরের দৃশ্য</span><svg class="ic"><use href="#i-next"/></svg></button>
+    </div>
+    <div id="insight">
+      <svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" stroke="#6a4314" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none">
+        <path fill="#ffd65c" d="M15 29q0-3-3-6a10.5 10.5 0 1 1 16 0q-3 3-3 6Z"/>
+        <path d="M20 29v-8l-3-3m3 3 3-3M16 33h8m-6 3h4M20 1v3M4 17H1m38 0h-3M6 5l3 3m22 0 3-3M6 29l2-2m24 0 2 2"/>
+      </svg>
+      <div><h2 id="insightTitle"></h2><p id="explanation"></p></div>
+    </div>
   </div>
-  <p class="lead reveal">প্রতিটা ধাপ আগের ধাপের উপর একটু ক্ষমতা যোগ করে। সিঁড়িতে চাপ দাও — কোন ধাপ কী যোগ করল, সেটা নিচে জ্বলবে।</p>
+  <details class="fold">
+    <summary>প্রজেক্ট তৈরির ৫ ধাপ দেখো</summary>
+    <p class="lead">সিঁড়ির যেকোনো ধাপ বেছে নাও। দেখো, সেই ধাপে কী যোগ হলো।</p>
 
   <div class="viz reveal">
     <div class="stair-scroll">
@@ -1549,7 +1674,7 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
 
     <div class="stair-ctl">
       <button class="ctl" id="stairPlay" type="button" aria-pressed="true">⏸ auto</button>
-      <span class="small">সিঁড়িতে ক্লিক করো বা auto চালু রাখো</span>
+      <span class="small">ধাপ বেছে নাও বা auto চালাও</span>
     </div>
 
     <div class="contrib" id="stairNote" aria-live="polite">
@@ -1573,6 +1698,7 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
       <a class="lrib" href="#ch-13"><b>12</b>State</a>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- ================= CH 01 : WHO TALKS TO WHOM ================= -->
@@ -1583,10 +1709,33 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
       <p class="kick">ভিত্তি · Lesson 1</p>
       <h2 class="ch-title">কে কার সাথে কথা বলে?</h2>
     </div>
-    <span class="chip">mental model</span>
   </div>
-  <p class="lead reveal">Claude কখনো MCP server-কে সরাসরি ডাকে না। নিচের পথগুলোতে চাপ দিয়ে দেখো — কোন তারে কে কথা বলে।</p>
+  <p class="lead reveal">গল্পের পাঁচটি চরিত্রের ওপর চাপ দিয়ে দেখো, কার কী কাজ। খেয়াল করো, Model আর MCP server-এর মাঝে কে আছে।</p>
 
+  <div class="cast" role="group" aria-label="গল্পের চরিত্র">
+    <button style="grid-area:user;--wash:#ffebc7" data-role-note="তুমি কী চাও সেটা অ্যাপকে বলো। যেমন, ৬ জনের জন্য একটা রুম খুঁজে দাও। রুম বুক করার সিদ্ধান্তও তোমার।">
+      <svg viewBox="97 35 235 235" aria-hidden="true"><use href="#learner"/></svg>তুমি
+    </button>
+    <div class="cord down" style="grid-area:ask"></div>
+    <button style="grid-area:host;--wash:var(--accent-soft);--tint:var(--accent)" data-role-note="তুমি যে অ্যাপে কথা বলছ, সেটাই Host। এখানে সেটা Claude Code। এর ভেতরে থাকে MCP client। Model কোন কাজ করতে বললে এই Client-ই Server-কে অনুরোধ পাঠায়।">
+      <svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg>Host app <span class="sr-only">ও </span><small>MCP client</small>
+    </button>
+    <div class="cord vertical" style="grid-area:api"></div>
+    <button style="grid-area:model;--wash:#dfd8ff" data-role-note="Claude তোমার কথার অর্থ বোঝে। কোন Tool দরকার আর কী তথ্য দিতে হবে, তা Host-কে বলে। Claude নিজে MCP server-কে ডাকে না।">
+      <svg viewBox="681 47 286 286" aria-hidden="true"><use href="#assistantBot"/></svg>Model
+    </button>
+    <div class="cord down" style="grid-area:mcp"><span>MCP</span></div>
+    <button style="grid-area:server;--wash:var(--c-teal-bg);--tint:var(--c-teal)" data-role-note="আমাদের rooms server রুম খোঁজার Tool চালায়। বুকিং সেবা থেকে তথ্য এনে দেখে কোন রুম খালি আর কোনটায় যথেষ্ট আসন আছে। তারপর ফল পাঠায় Client-কে।">
+      <svg class="ic" aria-hidden="true"><use href="#i-nodes"/></svg>MCP server
+    </button>
+    <div class="cord" style="grid-area:http"><span>HTTP</span></div>
+    <button style="grid-area:service;--wash:var(--c-amber-bg);--tint:var(--c-amber)" data-role-note="কোন রুমে কত আসন আর কোন সময়ে বুকিং আছে, এই সেবা তা জানায়। MCP server সাধারণ HTTP অনুরোধ পাঠিয়ে তথ্য নেয়। এখানে আসল সেবার বদলে Mock API ব্যবহার করেছি।">
+      <svg class="ic" aria-hidden="true"><use href="#i-data"/></svg>Booking API
+    </button>
+    <div class="cast-note" aria-live="polite"><h3></h3><p></p></div>
+  </div>
+  <details class="fold">
+    <summary>কোডের ভেতরে অনুরোধ কোন পথে যায়?</summary>
   <div class="viz reveal">
     <div class="svg-scroll">
       <svg id="netSvg" class="dgm" viewBox="0 0 940 566" role="img" aria-label="Who talks to whom: তুমি Host app-কে প্রশ্ন করো; Host-এর service Claude API ডাকে, MCP client rooms MCP server-কে MCP messages পাঠায়, server Mock Booking API-কে HTTP ডাকে; Claude সরাসরি MCP server-কে ডাকে না।">
@@ -1686,18 +1835,19 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
     </div>
   </div>
 
+  </details>
   <div class="cmp-grid">
     <div class="cmp bad reveal">
       <h3>Direct API</h3>
-      <ul><li>প্রতি service-এ আলাদা glue code</li><li>tool discovery নেই</li><li>client বদলালে নতুন কাজ</li></ul>
+      <ul><li>প্রতিটি সেবার জন্য আলাদা কোড লাগে</li><li>কী কী কাজ করা যায়, তা অ্যাপকে আলাদাভাবে জানাতে হয়</li></ul>
     </div>
     <div class="cmp bad reveal" style="--d:80ms">
       <h3>CLI</h3>
-      <ul><li>মানুষের command-এর জন্য</li><li>structured output নেই</li><li>error parse কঠিন</li></ul>
+      <ul><li>Command আর ফলের ধরন একেক প্রোগ্রামে একেক রকম</li><li>মানুষের জন্য লেখা error অ্যাপের বোঝা কঠিন হতে পারে</li></ul>
     </div>
     <div class="cmp ok reveal" style="--d:160ms">
       <h3>MCP server <span class="chip grad mini">বাছলাম</span></h3>
-      <ul><li>নাম + description + schema → discoverable</li><li>Inspector-এ test করা যায়</li><li>এক server, অনেক client</li></ul>
+      <ul><li>Client নিজেই কাজের তালিকা চাইতে পারে</li><li>একই server নানা অ্যাপে চলে</li><li>Inspector দিয়ে পরীক্ষা করা যায়</li></ul>
     </div>
   </div>
 
@@ -1777,31 +1927,31 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
     <span class="ch-num">03</span>
     <div class="ch-titles">
       <p class="kick">মডেল · Lesson 7</p>
-      <h2 class="ch-title">তিন primitive — কে সিদ্ধান্ত নেয়?</h2>
+      <h2 class="ch-title">Tool, Resource আর Prompt কে বেছে নেয়?</h2>
     </div>
     <span class="chip">interactive</span>
   </div>
-  <p class="lead reveal">কার্ডে চাপ দিয়ে প্রতিটার animated demo দেখো। একটাই প্রশ্ন: <strong>কে decide করে</strong>?</p>
+  <p class="lead reveal">রুম বুক করতে কাজ চালাতে হয়, মিটিংয়ের সূচি জানতে তথ্য পড়তে হয়। কার্ড বেছে দেখো কোনটি কখন লাগে।</p>
 
   <div class="prim-grid">
     <button class="prim-card p-tool active reveal" data-prim="tool" type="button" aria-pressed="true">
       <span class="prim-orb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8L20 10h-6z"/></svg></span>
       <h3>Tool</h3>
-      <span class="prim-who">Model decide করে</span>
+      <span class="prim-who">Model বেছে নেয়</span>
       <p>Claude বেছে নেয়, action চালায়।</p>
       <span class="mcode">find_available_rooms · book_room</span>
     </button>
     <button class="prim-card p-resource reveal" data-prim="resource" type="button" aria-pressed="false" style="--d:80ms">
       <span class="prim-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/></svg></span>
       <h3>Resource</h3>
-      <span class="prim-who">App decide করে</span>
+      <span class="prim-who">অ্যাপ বেছে নেয়</span>
       <p>URI-addressable read-only data।</p>
       <span class="mcode">agenda://spring-workshop</span>
     </button>
     <button class="prim-card p-prompt reveal" data-prim="prompt" type="button" aria-pressed="false" style="--d:160ms">
       <span class="prim-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v14H4z"/><path d="M8 10h8M8 14h5"/></svg></span>
       <h3>Prompt</h3>
-      <span class="prim-who">User decide করে</span>
+      <span class="prim-who">তুমি বেছে নাও</span>
       <p>পুনর্ব্যবহারযোগ্য workflow template।</p>
       <span class="mcode">book_team_meeting(day)</span>
     </button>
@@ -1871,7 +2021,7 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
     <span class="ch-num">04</span>
     <div class="ch-titles">
       <p class="kick">Server · Lesson 2 + 5</p>
-      <h2 class="ch-title">একটা Tool-এর anatomy</h2>
+      <h2 class="ch-title">একটা Tool কী দিয়ে তৈরি?</h2>
     </div>
     <span class="chip">click &amp; watch</span>
   </div>
@@ -2243,13 +2393,22 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
     <span class="ch-num">08</span>
     <div class="ch-titles">
       <p class="kick">Trace · Lesson 2 mechanics</p>
-      <h2 class="ch-title">find_available_rooms — ভেতরে কী ঘটে</h2>
+      <h2 class="ch-title">কোন রুমগুলো তালিকায় থাকবে?</h2>
     </div>
-    <span class="chip">4 → 1 → 3</span>
+    <span class="chip">find_available_rooms</span>
   </div>
-  <p class="lead reveal">Input: <code>day = 2027-03-02</code>, <code>hour = 10</code>, <code>people = 6</code>। <strong>Run</strong> চাপলে ধাপে ধাপে rooms filter হতে দেখবে। যেকোনো ধাপে সরাসরি যেতে নম্বরে চাপো।</p>
+  <p class="lead reveal">প্রথমে ৩ জন বেছে নাও। এবার সময় ১০টা থেকে ১১টা করো। দেখো, কেন Quiet Room শুধু দ্বিতীয়বার তালিকায় আসে।</p>
 
   <div class="viz reveal">
+    <div class="trace-inputs">
+      <label>কতজন?
+        <select id="people"><option value="3">৩ জন</option><option value="6" selected>৬ জন</option><option value="8">৮ জন</option><option value="15">১৫ জন</option><option value="21">২১ জন</option></select>
+      </label>
+      <label>কখন?
+        <select id="hour"><option value="10">সকাল ১০টা</option><option value="11">সকাল ১১টা</option></select>
+      </label>
+      <button class="btn sm" id="traceRun" type="button">▶ ধাপে ধাপে দেখো</button>
+    </div>
     <div class="tsteps" id="traceSteps" role="group" aria-label="ধাপ">
       <button class="tstep" data-trace="1" type="button"><span class="tn">STEP 1</span>validate<br><code>day · 0–23 · ≥1</code></button>
       <span class="tarrow">→</span>
@@ -2268,29 +2427,19 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
       <span class="sweep-line" aria-hidden="true"></span>
       <div class="io-row">
         <span class="io-chip">day 2027-03-02</span>
-        <span class="io-chip">hour 10</span>
-        <span class="io-chip">people 6</span>
+        <span class="io-chip" id="hourValue"></span>
+        <span class="io-chip" id="peopleValue"></span>
         <span class="gate">✓ validate</span>
       </div>
-      <div class="rooms">
-        <div class="room keep" data-room="1" style="--capacity:30%"><b>1</b><span class="nm">Sunrise Hall</span><span class="seats">6 seats</span></div>
-        <div class="room" data-room="2" style="--capacity:15%"><b>2</b><span class="nm">Quiet Room</span><span class="seats">3 seats</span><span class="why">booked @10 · 3 &lt; 6</span></div>
-        <div class="room keep" data-room="3" style="--capacity:60%"><b>3</b><span class="nm">Board Room</span><span class="seats">12 seats</span></div>
-        <div class="room keep" data-room="4" style="--capacity:100%"><b>4</b><span class="nm">Workshop Room</span><span class="seats">20 seats</span></div>
-      </div>
+      <div class="rooms"></div>
       <span class="seed">seeded booking: room 2 · 2027-03-02 · 10:00</span>
-      <div class="jsonbox">{"available_rooms": [
-  {"id": 1, "name": "Sunrise Hall", "seats": 6},
-  {"id": 3, "name": "Board Room", "seats": 12},
-  {"id": 4, "name": "Workshop Room", "seats": 20}
-]}</div>
+      <div class="jsonbox"></div>
     </div>
 
     <div class="trace-player">
-      <button class="btn sm" id="traceRun" type="button">▶ Run</button>
       <div class="pbar"><i id="traceBar" style="width:100%"></i></div>
     </div>
-    <div class="trace-note" id="traceNote" aria-live="polite"><b>ফল:</b> ৩টা room — room 2 বাদ দুই কারণে (seats 3 &lt; 6, আর hour 10-এ booked)। শুধু দরকারি তিনটা field: id, name, seats।</div>
+    <div class="trace-note" id="traceNote" aria-live="polite"></div>
   </div>
 </section>
 
@@ -2799,7 +2948,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     <span class="ch-num">14</span>
     <div class="ch-titles">
       <p class="kick">Security + Goal</p>
-      <h2 class="ch-title">কী সুরক্ষিত, লক্ষ্য কতদূর</h2>
+      <h2 class="ch-title">কোন স্তরে কী সুরক্ষা আছে?</h2>
     </div>
     <span class="chip">defense in depth</span>
   </div>
@@ -2913,7 +3062,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     <span class="ch-num">15</span>
     <div class="ch-titles">
       <p class="kick">রিভিশন · Cheat sheet</p>
-      <h2 class="ch-title">এক নজরে command, আর যেসব ভুল থেকে শিখলাম</h2>
+      <h2 class="ch-title">দরকারি command ও সাধারণ ভুল</h2>
     </div>
     <span class="chip">দেখে নাও</span>
   </div>
@@ -2961,7 +3110,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     <span class="ch-num">16</span>
     <div class="ch-titles">
       <p class="kick">Quiz · flip</p>
-      <h2 class="ch-title">১২টা flip কার্ড — উত্তর উল্টে দেখো</h2>
+      <h2 class="ch-title">১২টি প্রশ্নে নিজেকে যাচাই করো</h2>
     </div>
     <span class="chip">click</span>
   </div>
@@ -3051,7 +3200,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     <span class="ch-num">17</span>
     <div class="ch-titles">
       <p class="kick">Roadmap</p>
-      <h2 class="ch-title">Lesson 13, আর নামের চিটশিট</h2>
+      <h2 class="ch-title">অনুশীলন ও শব্দকোষ</h2>
     </div>
     <span class="chip">পরের পথ</span>
   </div>
@@ -3112,9 +3261,13 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
   </div>
 </section>
 
+<div class="wrap lesson-end">
+  <a class="plain" id="prevChapter"><svg class="ic"><use href="#i-next"/></svg>আগের অধ্যায়</a>
+  <button class="plain" id="finish"></button>
+  <a class="primary" id="nextChapter"></a>
+</div>
 <footer class="foot wrap">
-  <p>সূত্র: rooms-mcp/rooms_mcp/ · dev/mock_booking_api.py · basic/lab · notes · Lesson 1–12 · SDK mcp[cli] 2.4.1 · 2026-12-29</p>
-  <p>এক ফাইলেই পুরো journey — diagram, animation, quiz। পুরনো how-it-works-এর সব stage এখানে merge করা।</p>
+  <p>rooms-mcp · dev/mock_booking_api.py · basic/lab · Lesson 1–12 · SDK mcp[cli] 2.4.1</p>
 </footer>
 </main>
 
@@ -3130,36 +3283,51 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     });
   }
 
-  /* ---------- theme ---------- */
-  var themeBtn = document.getElementById('themeBtn');
-  var order = ['auto', 'light', 'dark'];
-  var curTheme = 'auto';
-  try { curTheme = localStorage.getItem('mcp-notebook-theme') || 'auto'; } catch (e) {}
-  function applyTheme() {
-    if (curTheme === 'auto') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme', curTheme);
-    if (themeBtn) themeBtn.textContent = 'থিম: ' + curTheme;
+  const byId = id => document.getElementById(id);
+  const bn = n => n.toLocaleString('bn-BD');
+  const icon = name => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const theme = byId('themeBtn');
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme(mode) {
+    const dark = mode === 'dark' || (mode !== 'light' && systemTheme.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    theme.innerHTML = icon(dark ? 'sun' : 'moon');
+    theme.title = dark ? 'হালকা থিম' : 'গাঢ় থিম';
   }
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      curTheme = order[(order.indexOf(curTheme) + 1) % order.length];
-      try { localStorage.setItem('mcp-notebook-theme', curTheme); } catch (e) {}
-      applyTheme();
-    });
-  }
-  applyTheme();
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('mcp-notebook-theme'); } catch {}
+  applyTheme(savedTheme);
+  theme.onclick = () => {
+    savedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(savedTheme);
+    try { localStorage.setItem('mcp-notebook-theme', savedTheme); } catch {}
+  };
+  systemTheme.addEventListener('change', () => applyTheme(savedTheme));
 
-  /* ---------- topbar progress + scrollspy ---------- */
-  var barFill = document.getElementById('barFill');
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#chapNav a'));
-  var navSections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  const picker = document.getElementById('chapterPicker');
-  const strip = document.querySelector('.nav-scroll');
-  navSections.forEach(section => {
-    const number = section.querySelector('.ch-num').textContent;
-    picker.add(new Option(number + ' · ' + section.querySelector('h2').textContent, '#' + section.id));
+  /* Keep the original chapter URLs, including the links in the roadmap. */
+  const sections = [...document.querySelectorAll('main > .ch')];
+  const groups = {0: 'শুরু করি', 3: 'MCP-এর মূল ধারণা', 8: 'ভেতরে কী ঘটে', 11: 'সংযোগ ও নিরাপত্তা', 15: 'ঝালাই করে নাও'};
+  const indexItems = [
+    ['film', 'রুম বুকিংয়ের গল্প'], ['nodes', 'কে কার সাথে কথা বলে'], ['route', 'বুকিংয়ের ৮ ধাপ'],
+    ['stack', 'তিনটি মূল উপাদান'], ['tool', 'Tool কীভাবে কাজ করে'], ['error', 'Error সামলানো'],
+    ['data', 'Resource থেকে তথ্য'], ['chat', 'Prompt দিয়ে শুরু'], ['search', 'রুম খোঁজার ধাপ'],
+    ['loop', 'LLM loop'], ['flask', 'Inspector দিয়ে পরীক্ষা'], ['plug', 'Client সংযোগ'],
+    ['key', 'OAuth ও পরিচয়'], ['clock', 'Hold ও Confirm'], ['shield', 'নিরাপত্তা'],
+    ['code', 'Command ও সাধারণ ভুল'], ['quiz', 'নিজেকে যাচাই করো'], ['book', 'অনুশীলন ও শব্দকোষ']
+  ];
+  const nav = byId('chapNav');
+  const links = sections.map((section, i) => {
+    if (groups[i]) {
+      const heading = document.createElement('h2');
+      heading.textContent = groups[i];
+      nav.append(heading);
+    }
+    const link = document.createElement('a');
+    link.href = '#' + section.id;
+    link.innerHTML = `${icon(indexItems[i][0])}${indexItems[i][1]}<span class="read-mark">${icon('check')}</span>`;
+    nav.append(link);
+    return link;
   });
-  picker.addEventListener('change', () => { location.hash = picker.value; });
   const lessonLinks = document.querySelectorAll('.lesson-ribbon a');
   document.querySelectorAll('.rm.done').forEach((item, i) => {
     const link = document.createElement('a');
@@ -3168,31 +3336,286 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     link.append(...item.childNodes);
     item.replaceWith(link);
   });
-  let activeChapter = -1;
-  function onScroll() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    var p = h > 0 ? Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / h)) : 0;
-    if (barFill) barFill.style.width = (p * 100).toFixed(1) + '%';
-    const target = Math.max(120, window.innerHeight * .28);
-    let index = navSections.length - 1;
-    while (index >= 0 && navSections[index].getBoundingClientRect().top > target) index--;
-    if (activeChapter === index) return;
-    activeChapter = index;
-    picker.selectedIndex = index + 1;
-    navLinks.forEach((a, i) => {
-      a.classList.toggle('active', i === index);
-      if (i === index) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+
+  /* One decision per concept. A wrong answer gives the reason, not a score. */
+  const checks = [
+    ['শুধু রুম খুঁজতে বললে কোন কাজটা করা ঠিক?', 'খালি রুম দেখানো', 'প্রথম রুম বুক করা', 0, 'খোঁজার জন্য তথ্য পড়াই যথেষ্ট। বুক করার আগে তোমার অনুমতি লাগবে।'],
+    ['MCP server-কে অনুরোধ পাঠায় কে?', 'Model', 'Host-এর MCP client', 1, 'Model কাজের প্রস্তাব দেয়। Client সেই অনুরোধ পাঠায়।'],
+    ['কোন বার্তায় tool চালানোর অনুরোধ যায়?', 'tools/list', 'tools/call', 1, 'tools/list শুধু কাজের তালিকা আনে। tools/call নির্দিষ্ট কাজ চালায়।'],
+    ['টিম মিটিংয়ের তৈরি নির্দেশনা তুমি নিজে বেছে নিলে। এটা কী?', 'Prompt', 'Resource', 0, 'Prompt হলো ব্যবহারকারীর বেছে নেওয়া নির্দেশনা। Resource থেকে তথ্য পড়া হয়।'],
+    ['কোন অংশ দেখে model বোঝে কখন tool ব্যবহার করতে হবে?', 'Description', 'Output', 0, 'Description কাজের উদ্দেশ্য জানায়। Output পাওয়া যায় কাজ শেষ হলে।'],
+    ['বুকিংয়ের ফল জানা যায়নি। এবার কী করবে?', 'আবার বুক করব', 'আগের বুকিং যাচাই করব', 1, 'অনুরোধ সফল হলেও উত্তর হারাতে পারে। আবার পাঠালে দুবার বুকিং হতে পারে।'],
+    ['Agenda বদলালে নতুন তথ্য পাবে কীভাবে?', 'URI আবার পড়ে', 'আগের উত্তর দেখে', 0, 'এই server প্রতিবার পড়ার সময় আবার API থেকে agenda আনে।'],
+    ['Prompt নেওয়া মাত্রই কি রুম বুক হয়?', 'হ্যাঁ', 'না', 1, 'Prompt শুধু নির্দেশনা দেয়। বুক করতে আলাদা tool চালাতে হয়।'],
+    ['৬ জনের জন্য ৩ আসনের রুম খালি থাকলে কি ফলাফলে আসবে?', 'হ্যাঁ', 'না', 1, 'রুম খালি হতে হবে এবং অন্তত ৬টি আসন থাকতে হবে।'],
+    ['Tool চালানোর পর model-কে কী ফেরত দিতে হয়?', 'tool_result', 'tools/list', 0, 'কাজের ফল পেয়ে model ঠিক করে আর কোনো কাজ বাকি আছে কি না।'],
+    ['Mock API বন্ধ করে আবার চালালে নতুন বুকিং থাকবে?', 'থাকবে', 'থাকবে না', 1, 'এই mock শুধু চলার সময় memory-তে নতুন বুকিং রাখে।'],
+    ['এই প্রজেক্টে URL দিয়ে সংযোগের জন্য কোনটি নেবে?', 'Streamable HTTP', 'stdio', 0, 'stdio স্থানীয় process-এর input ও output ব্যবহার করে। HTTP-তে endpoint-এর URL লাগে।'],
+    ['বুকিংয়ে কার নাম বসবে, সেটা কোথা থেকে আসে?', 'Tool input', 'যাচাই করা token-এর subject', 1, 'Server যাচাই করা পরিচয় ব্যবহার করে। Model-এর দেওয়া নাম নয়।'],
+    ['Hold থাকা মানেই কি রুমটা অন্যদের জন্য বন্ধ?', 'না', 'হ্যাঁ', 0, 'এই hold শুধু পছন্দ মনে রাখে। Confirm করার আগে রুমটি অন্য কেউ বুক করতে পারে।'],
+    ['Booking API-তে কোনটি যায়?', 'ব্যবহারকারীর OAuth token', 'Server-এর নিজস্ব API key', 1, 'ব্যবহারকারীর token কেবল MCP server-এর জন্য।']
+  ];
+  checks.forEach(([question, a, b, answer, why], i) => {
+    const check = document.createElement('div');
+    check.className = 'checkpoint';
+    check.innerHTML = `<h3>${question}</h3><button class="plain">${a}</button><button class="plain">${b}</button><p role="status"></p>`;
+    const options = check.querySelectorAll('button');
+    options.forEach((option, n) => {
+      option.setAttribute('aria-pressed', false);
+      option.onclick = () => {
+        options.forEach(el => el.setAttribute('aria-pressed', el === option));
+        check.style.setProperty('--result', n === answer ? 'var(--c-green)' : 'var(--c-red)');
+        check.querySelector('p').textContent = (n === answer ? 'ঠিক। ' : 'আরেকবার ভাবো। ') + why;
+      };
     });
-    if (index < 0) { strip.scrollLeft = 0; return; }
-    const linkBox = navLinks[index].getBoundingClientRect(), bounds = strip.getBoundingClientRect();
-    if (linkBox.left < bounds.left || linkBox.right > bounds.right) {
-      strip.scrollLeft += linkBox.left - bounds.left + (linkBox.width - bounds.width) / 2;
+    sections[i].append(check);
+  });
+
+  const compact = matchMedia('(max-width: 960px)');
+  const sidebar = byId('sidebar');
+  const menu = byId('menu');
+  const shade = byId('shade');
+  const finish = byId('finish');
+  let active = 0;
+  const completed = new Set();
+  try {
+    const stored = JSON.parse(localStorage.getItem('rooms-read') || '[]');
+    sections.forEach(s => { if (stored.includes(s.id)) completed.add(s.id); });
+  } catch {}
+  function progress() {
+    links.forEach((a, i) => {
+      const done = completed.has(sections[i].id);
+      a.querySelector('.read-mark').classList.toggle('complete', done);
+      a.setAttribute('aria-label', indexItems[i][1] + (done ? ' — শেষ' : ''));
+    });
+    byId('readProgress').max = links.length;
+    byId('readProgress').value = completed.size;
+    byId('readCount').textContent = `${bn(completed.size)} / ${bn(links.length)}`;
+    const done = completed.has(sections[active].id);
+    finish.setAttribute('aria-pressed', done);
+    finish.innerHTML = icon('check') + (done ? 'পড়া শেষ' : 'শেষ করেছি');
+  }
+  finish.onclick = () => {
+    const id = sections[active].id;
+    if (completed.has(id)) completed.delete(id);
+    else completed.add(id);
+    try { localStorage.setItem('rooms-read', JSON.stringify([...completed])); } catch {}
+    progress();
+  };
+  function positionLink() {
+    const rect = links[active].getBoundingClientRect();
+    const bounds = nav.getBoundingClientRect();
+    if (rect.top < bounds.top || rect.bottom > bounds.bottom) {
+      nav.scrollTop += rect.top - bounds.top - bounds.height / 2;
     }
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  function showMenu(open) {
+    sidebar.hidden = !open;
+    shade.hidden = !open || !compact.matches;
+    byId('top').inert = !shade.hidden;
+    menu.setAttribute('aria-expanded', open);
+    if (open) positionLink();
+  }
+  menu.onclick = () => {
+    showMenu(sidebar.hidden);
+    if (compact.matches && !sidebar.hidden) links[active].focus();
+  };
+  shade.onclick = () => showMenu(false);
+  compact.addEventListener('change', () => showMenu(!compact.matches));
+  showMenu(!compact.matches);
+
+  const lexicon = byId('lexicon');
+  const words = byId('words');
+  const term = byId('term');
+  document.querySelectorAll('.gloss .gitem').forEach(entry => words.append(entry.cloneNode(true)));
+  term.oninput = () => {
+    const query = term.value.trim().toLowerCase();
+    for (const entry of words.children) entry.hidden = !entry.textContent.toLowerCase().includes(query);
+    byId('noWords').hidden = !!words.querySelector(':not([hidden]).gitem');
+    words.scrollTop = 0;
+  };
+  byId('dictionary').onclick = () => {
+    if (compact.matches) showMenu(false);
+    stopStory();
+    lexicon.showModal();
+    term.select();
+  };
+  lexicon.querySelector('button').onclick = () => lexicon.close();
+
+  /* A local simulation: nothing here sends a booking to the server. */
+  const story = byId('story');
+  const scene = byId('scene');
+  const dialogue = byId('dialogue');
+  const nextFrame = byId('nextFrame');
+  const storyPlay = byId('storyPlay');
+  const sampleRooms = [
+    {id: 1, name: 'Sunrise Hall', seats: 6},
+    {id: 2, name: 'Quiet Room', seats: 3},
+    {id: 3, name: 'Board Room', seats: 12},
+    {id: 4, name: 'Workshop Room', seats: 20}
+  ];
+  function exclusions(room, people, hour) {
+    const reasons = [];
+    if (room.id === 2 && hour === 10) reasons.push('আগেই বুক করা');
+    if (room.seats < people) reasons.push('আসন কম');
+    return reasons;
+  }
+  const rooms = sampleRooms.filter(room => !exclusions(room, 6, 10).length);
+  let frame = 0, choice = null, timer, speed = 1;
+  const frames = [
+    {
+      say: () => 'কাল সকাল ১০টায় ৬ জনের<br>জন্য একটা রুম খুঁজে দাও।',
+      title: 'AI কীভাবে জানবে কোন রুম খালি?',
+      note: 'AI নিজে বুকিংয়ের তালিকা দেখতে পায় না। <b>MCP (Model Context Protocol)</b> হলো অ্যাপ আর বাইরের সেবার মধ্যে কথা বলার সাধারণ নিয়ম। এই নিয়ম মেনে অ্যাপটি রুমের তালিকা চাইতে পারে।'
+    },
+    {
+      say: () => 'আগে খালি রুম খুঁজে দেখি।<strong>find_available_rooms</strong>',
+      title: 'কাজটা বেছে নেয় Model',
+      note: 'কাজ করার জন্য যে ফাংশন পাওয়া যায় তাকে বলে <b>Tool</b>। এখানে Model হলো Claude। সে তালিকা থেকে রুম খোঁজার Tool বেছে নেয়। এই গল্পে কাল মানে ২ মার্চ ২০২৭।'
+    },
+    {
+      say: () => `অনুরোধটা যাচ্ছে এভাবে<div class="story-path"><span>${icon('panel')}Client</span><i>MCP</i><span>${icon('nodes')}Server</span><i>HTTP</i><span>${icon('data')}Booking API</span></div>`,
+      title: 'অনুরোধ পাঠায় অ্যাপের ভেতরের MCP client',
+      note: '<b>Client</b> MCP-এর নিয়ম মেনে <b>Server</b>-কে রুম খুঁজতে বলে। Server বুকিং সেবার <b>API</b> থেকে তালিকা আনে। তারপর দেখে কোন রুমে অন্তত ৬টি আসন আছে আর কোনগুলো সকাল ১০টায় খালি।'
+    },
+    {
+      say: () => `কোন রুমটা নেবে?${rooms.map(r => `<button class="pick-room" aria-pressed="${choice === r}">${r.name}<span>${bn(r.seats)} আসন</span></button>`).join('')}`,
+      title: 'তথ্য পড়া আর বুক করা আলাদা কাজ',
+      note: 'তিনটি রুম খালি আছে। একটি বেছে নাও। এখনও কোনো রুম বুক হয়নি। পরের ধাপে তোমার অনুমতি লাগবে।'
+    },
+    {
+      say: () => `${choice.name} বুক করব?<strong>book_room · room_id: ${choice.id}</strong>`,
+      title: 'এবার কি বুকিংয়ের অনুরোধ পাঠাবে?',
+      note: 'তোমার অনুমতি পেলে অ্যাপের MCP client এবার <b>book_room</b> চালাতে বলবে। মত বদলালে আগের দৃশ্যে ফিরে যাও। এটা শুধু অনুশীলন, সত্যিকারের বুকিং হবে না।'
+    },
+    {
+      say: () => `${icon('check')} ${choice.name}<br>বুক হয়েছে!<strong>02 Mar 2027 · 10:00</strong>`,
+      title: 'কাজ শেষ হলে ফল ফিরে আসে',
+      note: 'Booking API সফল হওয়ার খবর দিলে Server তা Client-কে জানায়। অ্যাপ ফলটা Model-কে দেয়। তখনই তুমি নিশ্চিত উত্তর পাও। অন্য রুম নিয়ে দেখতে চাইলে গল্পটা আবার চালাও।'
+    }
+  ];
+  const segments = frames.map(({title}, i) => {
+    const segment = document.createElement('button');
+    segment.title = `${bn(i + 1)}. ${title}`;
+    segment.setAttribute('aria-label', segment.title);
+    segment.onclick = () => showFrame(i);
+    byId('timeline').append(segment);
+    return segment;
+  });
+  function stopStory() {
+    clearTimeout(timer);
+    timer = null;
+    storyPlay.innerHTML = icon('play');
+    storyPlay.setAttribute('aria-label', 'গল্প চালাও');
+  }
+  function showFrame(n) {
+    stopStory();
+    frame = n;
+    if (n === 0) choice = null;
+    scene.dataset.frame = n;
+    byId('frameCount').textContent = `দৃশ্য ${bn(n + 1)} / ${bn(frames.length)}`;
+    const item = frames[n];
+    dialogue.innerHTML = item.say();
+    byId('insightTitle').textContent = item.title;
+    byId('explanation').innerHTML = item.note;
+    if (!reduce) dialogue.animate([{opacity: .35, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], 320);
+    const choices = [...dialogue.querySelectorAll('button')];
+    choices.forEach((b, i) => {
+      b.onclick = () => {
+        choice = rooms[i];
+        choices.forEach(button => button.setAttribute('aria-pressed', button === b));
+        updateControls();
+      };
+    });
+    updateControls();
+  }
+  function updateControls() {
+    segments.forEach((button, i) => {
+      button.classList.toggle('seen', i < frame);
+      if (i === frame) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+      button.disabled = (i === 4 && !choice) || (i === 5 && frame !== 5);
+    });
+    byId('backFrame').disabled = frame === 0;
+    storyPlay.disabled = frame === 3 || frame === 4;
+    nextFrame.disabled = frame === 3 && !choice;
+    const action = {3: choice ? 'পরের দৃশ্য' : 'রুম বেছে নাও', 4: 'বুক করো', 5: 'আবার দেখো'};
+    nextFrame.querySelector('span').textContent = action[frame] || 'পরের দৃশ্য';
+    nextFrame.querySelector('use').setAttribute('href', frame === 5 ? '#i-again' : '#i-next');
+  }
+  function playStory() {
+    if (frame === 5) showFrame(0);
+    if (frame >= 3) return;
+    storyPlay.innerHTML = icon('pause');
+    storyPlay.setAttribute('aria-label', 'গল্প থামাও');
+    timer = setTimeout(() => {
+      showFrame(frame + 1);
+      playStory();
+    }, 8500 / speed);
+  }
+  storyPlay.onclick = () => timer ? stopStory() : playStory();
+  nextFrame.onclick = () => showFrame((frame + 1) % frames.length);
+  byId('backFrame').onclick = () => showFrame(frame - 1);
+  byId('resetStory').onclick = () => showFrame(0);
+  byId('speed').onclick = () => {
+    speed = speed === 2 ? .5 : speed + .5;
+    byId('speed').textContent = speed + '×';
+    if (timer) { stopStory(); playStory(); }
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopStory(); });
+  function enlarge(enabled) {
+    story.classList.toggle('enlarged', enabled);
+    byId('expand').setAttribute('aria-pressed', enabled);
+    byId('expand').setAttribute('aria-label', enabled ? 'ছোট করো' : 'গল্প বড় করে দেখো');
+    byId('expand').innerHTML = icon(enabled ? 'close' : 'full');
+    document.querySelectorAll('.topbar, #sidebar, #ch-00 > :not(#story), .lesson-end').forEach(el => el.inert = enabled);
+  }
+  byId('expand').onclick = () => enlarge(!story.classList.contains('enlarged'));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || lexicon.open) return;
+    if (story.classList.contains('enlarged')) enlarge(false);
+    if (!shade.hidden) { showMenu(false); menu.focus(); }
+  });
+  showFrame(0);
+
+  function openChapter(initial = false) {
+    stopStory();
+    if (!initial) {
+      clearTimeout(traceTimer);
+      if (loopTimer) stopLoop();
+    }
+    if (story.classList.contains('enlarged')) enlarge(false);
+    if (compact.matches) showMenu(false);
+    active = Math.max(0, links.findIndex(a => a.hash === location.hash));
+    sections.forEach((section, i) => {
+      section.hidden = active !== i;
+      if (active === i) links[i].setAttribute('aria-current', 'page');
+      else links[i].removeAttribute('aria-current');
+    });
+    byId('chapterName').textContent = indexItems[active][1];
+    for (let i = active; i >= 0; i--) {
+      if (groups[i]) { byId('groupName').textContent = groups[i]; break; }
+    }
+    byId('prevChapter').hidden = active === 0;
+    byId('prevChapter').href = links[Math.max(0, active - 1)].hash;
+    byId('nextChapter').href = links[(active + 1) % links.length].hash;
+    byId('nextChapter').innerHTML = (active === links.length - 1 ? 'শুরুতে ফিরে যাও' : 'পরের অধ্যায়') + icon('next');
+    document.title = indexItems[active][1] + ' · MCP পাঠশালা';
+    progress();
+    positionLink();
+    window.scrollTo({top: 0, behavior: 'instant'});
+    if (!initial) {
+      const title = sections[active].querySelector('h1, h2');
+      title.tabIndex = -1;
+      title.focus({preventScroll: true});
+    }
+  }
+  window.addEventListener('hashchange', () => openChapter());
+  nav.addEventListener('click', e => {
+    const link = e.target.closest('a');
+    if (link && link.hash === location.hash) { e.preventDefault(); openChapter(); }
+  });
+  openChapter(true);
 
   /* Start demonstrations where the reader can see them. */
   document.querySelectorAll('.err-lanes, .mini3, .mock-grid, .layers, .gloss, .cheat-grid, .road').forEach(group => {
@@ -3224,21 +3647,6 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
-
-  /* ---------- hero counters ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
-    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
-    if (reduce) { el.textContent = String(target); return; }
-    var start = null, dur = 950;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min(1, (ts - start) / dur);
-      el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  });
-
   /* ---------- ch 00 : staircase player ---------- */
   var stairs = document.getElementById('stairs');
   if (stairs) {
@@ -3264,7 +3672,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
   var stairNote = document.getElementById('stairNote');
   var stairLink = document.getElementById('stairLink');
   var stairPlayBtn = document.getElementById('stairPlay');
-  var stairIdx = 4, stairTimer = null, stairAuto = !reduce, stairsVisible = true;
+  var stairIdx = 4, stairTimer = null, stairAuto = false, stairsVisible = true;
   function setStair(i) {
     stairIdx = i;
     stairEls.forEach(function (g, j) {
@@ -3328,6 +3736,15 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
   }
 
   /* ---------- ch 01 : hop focus ---------- */
+  const cast = document.querySelectorAll('.cast button');
+  cast.forEach(button => {
+    button.onclick = () => {
+      cast.forEach(el => el.setAttribute('aria-pressed', el === button));
+      document.querySelector('.cast-note h3').textContent = button.textContent.trim();
+      document.querySelector('.cast-note p').textContent = button.dataset.roleNote;
+    };
+  });
+  cast[1].click();
   var HOP = {
     all: '<b>সব তার:</b> Host app-এর ভেতরে router → handler → service, আর MCP client। Claude শুধু <code>tool_use</code> বেছে নেয়; আসল call করে host-এর MCP client।',
     query: '<b>query ·</b> তুমি → Host app: প্রশ্ন/profile আসে। router → handler → service।',
@@ -3403,7 +3820,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     var seqNext = document.getElementById('seqNext');
     var seqPlay = document.getElementById('seqPlay');
     var actorChips = Array.prototype.slice.call(document.querySelectorAll('#actorsRow .achip'));
-    var seqIdx = 0, seqAuto = !reduce, seqTimer = null, seqInView = true;
+    var seqIdx = 0, seqAuto = false, seqTimer = null, seqInView = true;
 
     SEQ.forEach(function (s, i) {
       var b = document.createElement('button');
@@ -3595,11 +4012,32 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     1: '<b>validate ·</b> MCPServer নিজেই schema বানায় আর input যাচাই করে — day date, hour 0–23, people ≥ 1। ভুল হলে function চলে না, API-ও ডাকা হয় না।',
     2: '<b>GET /rooms ·</b> প্রথম HTTP call — ৪টা room আসে। network fail বা 5xx হলে ToolError।',
     3: '<b>GET /bookings?day=2027-03-02 ·</b> ঐ দিনের booking — এখানে একটাই: room 2, hour 10।',
-    4: '<b>filter ·</b> hour 10-এ booked room-এর id বাদ (<code>{2}</code>), তারপর seats ≥ 6 — room 2 (3 seats) দুই কারণেই বাদ; থাকে 1, 3, 4।',
-    5: '<b>sanitize ·</b> বাইরের API থেকে আসা নাম untrusted: control char → space, whitespace collapse, strip, ৮০ limit।',
-    6: '<b>return ·</b> শুধু দরকারি তিনটা field: id, name, seats → <code>{"available_rooms":[…]}</code>।'
+    5: '<b>sanitize ·</b> রুমের নাম থেকে অপ্রয়োজনীয় ফাঁক ও control character সরিয়ে সর্বোচ্চ ৮০টি অক্ষর রাখা হয়।'
   };
   var traceTimer = null;
+  function refreshTrace() {
+    clearTimeout(traceTimer);
+    const people = Number(byId('people').value);
+    const hour = Number(byId('hour').value);
+    byId('peopleValue').textContent = `people ${people}`;
+    byId('hourValue').textContent = `hour ${hour}`;
+    const available = [];
+    traceBoard.querySelector('.rooms').innerHTML = sampleRooms.map(room => {
+      const why = exclusions(room, people, hour);
+      if (!why.length) available.push(room);
+      return `<div class="room ${why.length ? '' : 'keep'}" style="--capacity:${room.seats * 5}%">
+        <b>${room.id}</b><span class="nm">${room.name}</span><span class="seats">${bn(room.seats)} আসন</span>
+        <span class="why">${why.join(' · ')}</span></div>`;
+    }).join('');
+    const rows = available.map(room => '  ' + JSON.stringify(room)).join(',\n');
+    traceBoard.querySelector('.jsonbox').textContent = `{"available_rooms": [${rows ? '\n' + rows + '\n' : ''}]}`;
+    const result = available.length ? `${bn(available.length)}টি রুম পাওয়া গেল।` : 'কোনো রুম মিলল না। লোকসংখ্যা কমিয়ে দেখো।';
+    TRACE_NOTES[4] = `<b>filter ·</b> সকাল ${bn(hour)}টায় খালি থাকতে হবে। আসন লাগবে অন্তত ${bn(people)}টি। ${result}`;
+    TRACE_NOTES[6] = `<b>${result}</b> প্রতিটি রুমের শুধু id, name আর seats ফেরত যায়।`;
+    setTrace(6);
+  }
+  byId('people').onchange = byId('hour').onchange = refreshTrace;
+  refreshTrace();
   function setTrace(n) {
     if (!traceBoard) return;
     traceBoard.classList.toggle('gate-on', n >= 1);
