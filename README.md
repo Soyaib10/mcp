@@ -2,20 +2,82 @@
 
 Claude Academy–aligned Model Context Protocol course materials.
 
-| Track | Path | Status |
-| --- | --- | --- |
-| **Basic** | [`basic/`](basic/) | Introduction to MCP — study pack + coding project |
-| **Advanced** | [`advanced/`](advanced/) | Coming next |
+## 1. Basic
 
-## Start (Basic)
+Intro track — study pack + small coding lab.
 
-1. Study plan: [`basic/00-start-here/STUDY_PLAN.md`](basic/00-start-here/STUDY_PLAN.md)
-2. Hands-on project: [`basic/project/`](basic/project/)
+- [`basic/`](basic/) — study pack, modules, checkpoints
+- [`basic/lab/`](basic/lab/) — hands-on MCP server + client project
+- SDK: MCP Python SDK v1 (`FastMCP`)
 
 ```bash
-cd basic/project
+cd basic/lab
 cp .env.example .env   # then set ANTHROPIC_API_KEY
 uv venv && source .venv/bin/activate
 uv pip install -e .
-uv run main.py
 ```
+
+## 2. Advanced
+
+Placeholder for advanced MCP topics — multi-server setups, remote transports,
+auth, production patterns.
+
+- [`advanced/`](advanced/)
+- Coming next.
+
+## 3. rooms-mcp
+
+Meeting-room booking MCP server — the main hands-on project, covering
+Lessons 1–13 of the Claude Academy course.
+
+- [`rooms-mcp/`](rooms-mcp/) — server code
+- [`rooms-mcp/learning-guide.html`](rooms-mcp/learning-guide.html) — interactive
+  Bangla guide (18 chapters, animated flows, quizzes)
+- SDK: MCP Python SDK v2 (`MCPServer`)
+
+### Layout (layers)
+
+```
+rooms_mcp/
+  main.py            entry point — run streamable HTTP
+  config.py          env settings (BOOKING_API_URL, BOOKING_API_KEY, ISSUER_URL)
+  mcp/               interface layer
+    server.py        composition root — wire auth + service + handlers
+    tools.py         find_available_rooms, book_room, hold_room, confirm_booking
+    resources.py     agenda://spring-workshop
+    prompts.py       book_team_meeting
+  services/
+    booking.py       business rules — availability, booking, holds, progress, errors
+    holds.py         in-memory hold store (TTL + owner-scoped + one-time)
+  clients/
+    booking_api.py   HTTP calls to the booking API
+  auth/
+    provider.py      in-memory test OAuth provider (learning only)
+```
+
+Dependencies point inward: `mcp` → `services` → `clients`. Auth sits beside `mcp`.
+
+### Run
+
+```bash
+cd rooms-mcp
+uv run python dev/mock_booking_api.py   # terminal 1 — mock booking API
+uv run python server.py                 # terminal 2 — MCP server
+```
+
+Server: `http://127.0.0.1:8000/mcp`. Config comes from `.env`
+(`BOOKING_API_URL`, `BOOKING_API_KEY`).
+
+### What it covers
+
+- **Tools, resources, prompts** — availability search, booking, agenda resource,
+  team-meeting prompt
+- **Auth (Lesson 11)** — OAuth 2.1 + PKCE, discovery, DCR, token identity
+  - Metadata: `/.well-known/oauth-protected-resource/mcp`,
+    `/.well-known/oauth-authorization-server`
+  - Endpoints: `/register`, `/authorize`, `/token`
+  - User token is never forwarded downstream; server uses `BOOKING_API_KEY`
+- **State across calls (Lesson 12)** — `hold_room` → `hold_id` →
+  `confirm_booking`; owner-scoped, 300s TTL, one-time use
+- **Progress (Lesson 13)** — `ctx.report_progress(progress, total)` after each
+  downstream step (`1/2`, `2/2`); client must send `_meta.progressToken`
