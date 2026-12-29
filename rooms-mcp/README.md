@@ -10,11 +10,12 @@ rooms_mcp/
   config.py          env settings (BOOKING_API_URL, BOOKING_API_KEY)
   mcp/               interface layer
     server.py        composition root — wire auth + service + handlers
-    tools.py         find_available_rooms, book_room
+    tools.py         find_available_rooms, book_room, hold_room, confirm_booking
     resources.py     agenda://spring-workshop
     prompts.py       book_team_meeting
   services/
-    booking.py       business rules — availability, booking, errors
+    booking.py       business rules — availability, booking, holds, errors
+    holds.py         in-memory hold store (TTL + owner-scoped + one-time)
   clients/
     booking_api.py   HTTP calls to the booking API
   auth/

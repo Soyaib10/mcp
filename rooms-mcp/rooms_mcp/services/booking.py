@@ -4,6 +4,7 @@ import re
 from datetime import date
 
 from rooms_mcp.clients.booking_api import BookingApiClient, BookingApiError
+from rooms_mcp.services.holds import Hold, HoldNotFound, HoldStore
 
 
 class ServiceUnavailable(Exception):
@@ -16,6 +17,12 @@ class RoomNotFound(Exception):
     def __init__(self, room_id: int) -> None:
         self.room_id = room_id
         super().__init__(f"room {room_id} not found")
+
+
+class RoomAlreadyBooked(Exception):
+    def __init__(self, room_id: int) -> None:
+        self.room_id = room_id
+        super().__init__(f"room {room_id} already booked")
 
 
 class BookingFailed(Exception):
@@ -35,8 +42,11 @@ def sanitize_text(value: str, limit: int = 80) -> str:
 
 
 class BookingService:
-    def __init__(self, api: BookingApiClient) -> None:
+    def __init__(
+        self, api: BookingApiClient, holds: HoldStore | None = None
+    ) -> None:
         self.api = api
+        self.holds = holds if holds is not None else HoldStore()
 
     async def find_available_rooms(
         self, day: date, hour: int, people: int
@@ -67,6 +77,29 @@ class BookingService:
             if exc.status == 404:
                 raise RoomNotFound(room_id) from exc
             raise BookingFailed(exc.status) from exc
+
+    async def hold_room(
+        self, room_id: int, day: date, hour: int, booked_by: str
+    ) -> Hold:
+        try:
+            rooms = await self.api.list_rooms()
+            bookings = await self.api.list_bookings(day.isoformat())
+        except BookingApiError as exc:
+            raise ServiceUnavailable(exc.status) from exc
+
+        if not any(room["id"] == room_id for room in rooms):
+            raise RoomNotFound(room_id)
+        if any(
+            booking["room_id"] == room_id and booking["hour"] == hour
+            for booking in bookings
+        ):
+            raise RoomAlreadyBooked(room_id)
+        return self.holds.create(room_id, day, hour, booked_by)
+
+    async def confirm_booking(self, hold_id: str, booked_by: str) -> Hold:
+        hold = self.holds.take(hold_id, booked_by)
+        await self.book_room(hold.room_id, hold.day, hold.hour, booked_by)
+        return hold
 
     async def get_agenda(self) -> str:
         try:

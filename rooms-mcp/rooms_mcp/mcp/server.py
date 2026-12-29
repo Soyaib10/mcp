@@ -11,6 +11,7 @@ from rooms_mcp.mcp.prompts import register_prompts
 from rooms_mcp.mcp.resources import register_resources
 from rooms_mcp.mcp.tools import register_tools
 from rooms_mcp.services.booking import BookingService
+from rooms_mcp.services.holds import HoldStore
 
 
 def build_server(settings: Settings) -> MCPServer:
@@ -26,7 +27,8 @@ def build_server(settings: Settings) -> MCPServer:
         auth_server_provider=provider,
     )
     api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)
-    service = BookingService(api)
+    holds = HoldStore()
+    service = BookingService(api, holds)
     register_tools(mcp, service)
     register_resources(mcp, service)
     register_prompts(mcp)

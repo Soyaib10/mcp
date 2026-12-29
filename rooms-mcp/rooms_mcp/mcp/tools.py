@@ -13,9 +13,11 @@ from rooms_mcp.services.booking import (
     BookingFailed,
     BookingService,
     BookingUncertain,
+    RoomAlreadyBooked,
     RoomNotFound,
     ServiceUnavailable,
 )
+from rooms_mcp.services.holds import HoldNotFound
 
 
 def register_tools(mcp: MCPServer, service: BookingService) -> None:
@@ -100,4 +102,103 @@ def register_tools(mcp: MCPServer, service: BookingService) -> None:
             "room_id": room_id,
             "day": day.isoformat(),
             "hour": hour,
+        }
+
+    @mcp.tool(
+        annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False)
+    )
+    async def hold_room(
+        room_id: Annotated[
+            int, Field(ge=1, description="Room id returned by find_available_rooms.")
+        ],
+        day: Annotated[date, Field(description="Date to hold, as YYYY-MM-DD.")],
+        hour: Annotated[
+            int,
+            Field(
+                ge=0,
+                le=23,
+                description="Hour of the day in 24-hour time (2 p.m. is 14).",
+            ),
+        ],
+    ) -> dict[str, Any]:
+        """Temporarily hold a room before confirming the booking.
+
+        Returns a hold_id handle valid for a few minutes. Pass that hold_id
+        to confirm_booking once the person agrees to book.
+        """
+        token = get_access_token()
+        if token is None or token.subject is None:
+            raise ToolError("Sign in required to hold a room.")
+
+        try:
+            hold = await service.hold_room(room_id, day, hour, token.subject)
+        except ServiceUnavailable as exc:
+            if exc.status is None or exc.status >= 500:
+                raise ToolError(
+                    "The room service is not responding. "
+                    "Cannot hold the room. Try again later."
+                )
+            raise ToolError(
+                f"Could not hold the room (status {exc.status}). Try again later."
+            )
+        except RoomNotFound:
+            raise ToolError(
+                f"No room has the ID {room_id}. "
+                "Call find_available_rooms to look up the room's ID."
+            )
+        except RoomAlreadyBooked:
+            raise ToolError(
+                f"Room {room_id} is already booked for {day.isoformat()} at {hour}:00. "
+                "Call find_available_rooms to pick another room or hour."
+            )
+        return {
+            "hold_id": hold.hold_id,
+            "room_id": hold.room_id,
+            "day": hold.day.isoformat(),
+            "hour": hold.hour,
+            "expires_in": service.holds.ttl_seconds,
+        }
+
+    @mcp.tool(
+        annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False)
+    )
+    async def confirm_booking(
+        hold_id: Annotated[
+            str, Field(min_length=1, description="Hold id returned by hold_room.")
+        ],
+    ) -> dict[str, Any]:
+        """Confirm a room hold and create the booking.
+
+        Only confirm a hold the person has agreed to book. Each hold_id can
+        only be used once by the person who created it.
+        """
+        token = get_access_token()
+        if token is None or token.subject is None:
+            raise ToolError("Sign in required to confirm a booking.")
+
+        try:
+            hold = await service.confirm_booking(hold_id, token.subject)
+        except HoldNotFound:
+            raise ToolError(
+                "Hold not found or expired. "
+                "Call find_available_rooms and hold_room to create a new hold."
+            )
+        except BookingUncertain:
+            raise ToolError(
+                "The booking may or may not have gone through. "
+                "Do not retry or book another room. "
+                "Ask the person to check."
+            )
+        except RoomNotFound:
+            raise ToolError(
+                "The held room no longer exists. "
+                "Call find_available_rooms to pick another room."
+            )
+        except BookingFailed as exc:
+            raise ToolError(f"Booking failed with status {exc.status}.")
+        return {
+            "booked": True,
+            "room_id": hold.room_id,
+            "day": hold.day.isoformat(),
+            "hour": hold.hour,
         }

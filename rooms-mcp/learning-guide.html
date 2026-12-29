@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MCP শেখার খাতা</title>
-<meta name="description" content="MCP Lesson 1–11 — animation আর diagram-এ শেখা।">
+<meta name="description" content="MCP Lesson 1–12 — animation আর diagram-এ শেখা।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400..800&family=Sora:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
   --surface-strong: #FFFEFB;
   --surface-2: #F5EEDF;
   --fg: #3A3125;
-  --fg-muted: #6F6454;
+  --fg-muted: #5E5346;
   --line: rgba(122, 92, 58, .14);
   --line-strong: rgba(122, 92, 58, .26);
 
@@ -54,7 +54,7 @@
   --c-green: #2B6F4C;  --c-green-bg: rgba(92, 168, 120, .13);
 
   --g-brand: linear-gradient(115deg, #C28361 0%, #B87652 50%, #AE6C47 100%);
-  --g-head: linear-gradient(115deg, #B4693F 0%, #C67C54 55%, #A3572F 100%);
+  --g-head: linear-gradient(115deg, #8E4123, #A34F25 55%, #8F3E2C);
   --g-tool: linear-gradient(135deg, #B85A36, #A94E70);
   --g-resource: linear-gradient(135deg, #277A71, #3F6FA8);
   --g-prompt: linear-gradient(135deg, #6653B8, #8E4DA8);
@@ -85,7 +85,7 @@
 
   --font-body: "Inter", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Sora", "Anek Bangla", "Hind Siliguri", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "JetBrains Mono", "Hind Siliguri", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -97,7 +97,7 @@
     --surface-strong: #1C2028;
     --surface-2: #262B36;
     --fg: #E8E4DA;
-    --fg-muted: #9BA1AE;
+    --fg-muted: #BDC5D1;
     --line: rgba(255, 255, 255, .07);
     --line-strong: rgba(255, 255, 255, .18);
 
@@ -164,7 +164,7 @@
   --surface-strong: #1C2028;
   --surface-2: #262B36;
   --fg: #E8E4DA;
-  --fg-muted: #9BA1AE;
+  --fg-muted: #BDC5D1;
   --line: rgba(255, 255, 255, .07);
   --line-strong: rgba(255, 255, 255, .18);
 
@@ -233,7 +233,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 15.5px/1.72 var(--font-body);
+  font: 400 17px/1.72 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -277,7 +277,7 @@ code { font: 500 .86em var(--font-mono); background: var(--surface-2); padding: 
   background-image: radial-gradient(circle, var(--fg-muted) 1.1px, transparent 1.6px);
   background-size: 28px 28px;
   background-position: 14px 14px;
-  opacity: .22;
+  opacity: .085;
 }
 
 @keyframes auroraMove {
@@ -378,7 +378,7 @@ code { font: 500 .86em var(--font-mono); background: var(--surface-2); padding: 
 
 /* ---------- chapters & sections ---------- */
 
-.ch { padding-top: clamp(60px, 8.5vw, 104px); scroll-margin-top: 64px; position: relative; }
+.ch { margin-top: clamp(58px, 7vw, 94px); scroll-margin-top: 80px; position: relative; }
 .ch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .ch-num {
   display: inline-grid; place-items: center; flex: 0 0 auto;
@@ -388,10 +388,9 @@ code { font: 500 .86em var(--font-mono); background: var(--surface-2); padding: 
 }
 .ch-titles { min-width: 0; flex: 1 1 260px; }
 .ch-title { font-size: clamp(24px, 3.4vw, 38px); font-weight: 700; margin-top: 2px; }
-.lead { margin-top: 12px; max-width: 66ch; color: var(--fg-muted); font-size: 15.5px; }
+.lead { margin-top: 14px; max-width: 82ch; color: var(--fg-muted); font-size: clamp(16px, 1.6vw, 18px); text-wrap: pretty; }
 
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0ms); }
-.reveal.in { opacity: 1; transform: none; }
+.reveal.in { animation: fadeUp .48s var(--d, 0ms) backwards; }
 
 /* ---------- visual stage ---------- */
 
@@ -566,7 +565,8 @@ svg.dgm { display: block; width: 100%; height: auto; }
 .achip.api    { color: var(--c-blue);   background: var(--surface-2); border-color: var(--line); }
 .achip.claude { color: var(--fg); background: var(--surface-2); border-color: var(--line-strong); }
 .achip.claude::before { background: var(--g-brand); box-shadow: 0 0 8px var(--violet-c); }
-.actors .achip { opacity: .42; }
+.actors .achip { color: var(--fg-muted); background: var(--surface); }
+.actors .achip.is-active { color: var(--c-teal); background: var(--c-teal-bg); }
 .actors .achip.is-active { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 1.5px currentColor, 0 0 18px -4px currentColor; }
 
 .stage { border-radius: 18px; border: 1px solid var(--line); background: var(--surface); padding: 16px; min-height: 190px; }
@@ -650,7 +650,7 @@ svg.dgm { display: block; width: 100%; height: auto; }
 .demo .template { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-strong); font: 500 12.5px/1.7 var(--font-mono); overflow: hidden; }
 .demo .tline { opacity: 0; }
 .demo.active .tline { animation: fadeUp .45s both; }
-.demo.active .tline.t1 { animation: typeIn 1.3s steps(44) both, fadeUp .01s both; opacity: 1; white-space: nowrap; overflow: hidden; border-right: 2px solid var(--c-violet); width: 0; animation: typeIn 1.3s steps(44) both; }
+.demo.active .tline.t1 { animation: typeIn 1.3s steps(44) both; opacity: 1; }
 .demo.active .tline.t2 { animation-delay: 1.35s; }
 .demo.active .tline.t3 { animation-delay: 1.6s; }
 .demo .ptools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -660,7 +660,7 @@ svg.dgm { display: block; width: 100%; height: auto; }
 .demo.active .ptool:nth-child(3) { animation-delay: 2.6s; }
 .demo.active .ptool:nth-child(4) { animation-delay: 2.9s; }
 .demo.active .ptool:nth-child(5) { animation-delay: 3.2s; }
-@keyframes typeIn { from { width: 0; } to { width: 100%; } }
+@keyframes typeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes slideUp { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes popIn { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
@@ -703,12 +703,12 @@ svg.dgm { display: block; width: 100%; height: auto; }
 .iochip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font: 600 11.5px var(--font-mono); border: 1px solid transparent; }
 .iochip.ok { color: var(--c-green); background: var(--c-green-bg); }
 .iochip.bad { color: var(--c-red); background: var(--c-red-bg); }
-.anat-panel.active .iochip.valid { animation: slideThrough 1.8s ease-in-out infinite; }
+.anat-panel.active .iochip.valid { animation: slideThrough .65s ease-out backwards; }
 .anat-panel.active .iochip.valid.v2 { animation-delay: .25s; }
 .anat-panel.active .iochip.valid.v3 { animation-delay: .5s; }
-.anat-panel.active .iochip.badv { animation: bounceBack 1.8s ease-in-out infinite; }
-@keyframes slideThrough { 0% { opacity: 0; transform: translateX(-18px); } 25% { opacity: 1; transform: translateX(0); } 70% { opacity: 1; transform: translateX(120px); } 100% { opacity: 0; transform: translateX(160px); } }
-@keyframes bounceBack { 0% { opacity: 0; transform: translateX(-10px); } 20% { opacity: 1; transform: translateX(30px); } 40% { transform: translateX(-10px) rotate(-2deg); } 55% { transform: translateX(-14px) rotate(2deg); } 70% { transform: translateX(-14px) rotate(0); } 100% { opacity: 0; transform: translateX(-30px); } }
+.anat-panel.active .iochip.badv { animation: bounceBack .55s ease-in-out; }
+@keyframes slideThrough { from { opacity: .3; transform: translateX(-12px); } }
+@keyframes bounceBack { 25%, 75% { transform: translateX(4px); } 50% { transform: translateX(-4px); } }
 .err-toast { padding: 9px 13px; border-radius: 12px; background: var(--c-red-bg); border: 1px solid var(--c-red); color: var(--c-red); font: 500 11.5px/1.5 var(--font-mono); }
 
 .annot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -729,7 +729,7 @@ svg.dgm { display: block; width: 100%; height: auto; }
 .san .clean { font: 600 12.5px var(--font-mono); padding: 8px 12px; border-radius: 12px; background: var(--c-green-bg); color: var(--c-green); border: 1px solid var(--c-green); opacity: 0; }
 .anat-panel.active .san .clean { animation: popIn .6s 1.1s both; }
 .anat-panel.active .san .dirty { animation: dirtyOut .5s 1s both; }
-@keyframes dirtyOut { to { opacity: .28; transform: scale(.94); } }
+@keyframes dirtyOut { to { transform: scale(.96); } }
 .san .wave { flex: 1 1 80px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, transparent, var(--c-red), var(--violet-c), var(--c-green), transparent); background-size: 200% 100%; animation: sweep 1.6s linear infinite; }
 @keyframes sweep { to { background-position: -200% 0; } }
 .limit { display: flex; align-items: center; gap: 10px; font: 600 11px var(--font-mono); color: var(--fg-muted); }
@@ -836,7 +836,7 @@ pre.code .n { color: var(--code-num); }
 .prompt-viz .prow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .template-card { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--surface-strong); font: 500 12.5px/1.75 var(--font-mono); overflow: hidden; }
 .template-card .tline { opacity: 0; }
-.prompt-viz.run .template-card .tline.t1 { animation: typeIn 1.4s steps(48) both; opacity: 1; white-space: nowrap; overflow: hidden; border-right: 2px solid var(--c-violet); }
+.prompt-viz.run .template-card .tline.t1 { animation: typeIn 1.4s steps(48) both; opacity: 1; }
 .prompt-viz.run .template-card .tline.t2 { animation: fadeUp .4s 1.5s both; }
 .prompt-viz.run .template-card .tline.t3 { animation: fadeUp .4s 1.7s both; }
 .prompt-viz .ptools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
@@ -876,7 +876,7 @@ pre.code .n { color: var(--code-num); }
 .trace-board.show-rooms .room:nth-child(2) { transition-delay: .08s; }
 .trace-board.show-rooms .room:nth-child(3) { transition-delay: .16s; }
 .trace-board.show-rooms .room:nth-child(4) { transition-delay: .24s; }
-.trace-board.filtered .room[data-room="2"] { opacity: .32; filter: grayscale(.4); }
+.trace-board.filtered .room[data-room="2"] { border-color: var(--c-red); background: var(--c-red-bg); }
 .trace-board.filtered .room[data-room="2"] .nm { text-decoration: line-through; }
 .trace-board.filtered .room[data-room="2"] .why { display: inline-block; }
 .trace-board.filtered .room.keep { border-color: var(--c-green); background: var(--surface-strong); box-shadow: none; }
@@ -896,7 +896,7 @@ pre.code .n { color: var(--code-num); }
 .loop-svg { width: 100%; max-width: 640px; min-width: 560px; margin-inline: auto; display: block; }
 .station { cursor: pointer; transition: transform .3s, filter .3s; }
 .station:hover { filter: brightness(1.12); }
-.station.sel { filter: drop-shadow(0 0 14px rgba(255, 255, 255, .7)); }
+.station.sel rect { stroke: var(--accent); stroke-width: 4; }
 .station:focus-visible { outline: none; }
 .station:focus-visible rect { stroke: #fff; stroke-width: 3; }
 .station rect { transition: stroke .25s; }
@@ -1059,24 +1059,130 @@ details.gotcha .gbody b { color: var(--fg); }
 .flip-back .a { font-size: 12.5px; line-height: 1.65; color: var(--fg-muted); overflow-y: auto; }
 .flip-back .a b { color: var(--fg); }
 
-/* ---------- ch 12 auth ---------- */
-
-.auth-stage { margin-top: 14px; padding: 15px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 62px; }
-.auth-stage .mcode { font-size: 11.5px; }
+/* ---------- ch 12–13: sequence diagrams ---------- */
+.walkthrough { --flow: var(--c-violet); --wash: var(--c-violet-bg); }
+#holdFlow { --flow: var(--c-teal); --wash: var(--c-teal-bg); }
+.flow-heading, .flow-heading label, .flow-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.flow-heading { justify-content: space-between; margin-bottom: 8px; }
+.flow-heading h3 { font-size: clamp(19px, 2vw, 24px); }
+.flow-heading label { font-size: 15px; color: var(--fg-muted); }
+.walkthrough select {
+  background: var(--surface-strong); color: var(--fg); font: 600 14px var(--font-body);
+  border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 8px; min-height: 40px; max-width: 100%; cursor: pointer;
+}
+.flow-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(355px, 1fr); gap: 22px; margin-top: 20px; scroll-margin-top: 105px; }
+.sequence { background: var(--surface-strong); border: 1px solid var(--line-strong); border-radius: 18px; padding: 14px 8px 10px 40px; min-width: 0; }
+.participants { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.participant { text-align: center; color: var(--c-violet); line-height: 1.3; }
+.participant.server { color: var(--c-teal); }
+.participant.oauth, .participant.store { color: var(--c-amber); }
+.participant.api { color: var(--c-blue); }
+.participant svg {
+  display: block; width: 38px; height: 38px; margin: 0 auto 5px; padding: 7px; border: 1px solid var(--line-strong);
+  border-radius: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: background .25s, transform .25s, border-color .25s;
+}
+.participant.engaged svg { border-color: currentColor; background: color-mix(in srgb, currentColor 11%, transparent); transform: translateY(-2px); }
+.participant b { display: block; font: 700 14px var(--font-body); }
+.participant small { color: var(--fg-muted); font-size: 12px; }
+.exchanges {
+  margin-top: 6px;
+  background: linear-gradient(90deg, transparent calc(50% - 1px), var(--line) 0 calc(50% + 1px), transparent 0) 0 0 / 25% 100%;
+}
+.exchange {
+  position: relative; display: block; width: 100%; height: 47px; border: none; cursor: pointer;
+  background: none; color: var(--fg-muted); padding: 0; isolation: isolate;
+}
+.exchange::before { content: ""; position: absolute; inset: 1px 0 1px -34px; border-radius: 9px; transition: background .2s; z-index: -1; }
+.exchange:hover::before { background: var(--ring-track); }
+.exchange[aria-pressed="true"]::before { background: var(--wash); box-shadow: inset 3px 0 var(--flow); }
+.exchange.rejected { --flow: var(--c-red); --wash: var(--c-red-bg); }
+.exchange.passed .trip { color: var(--c-teal); }
+.serial { position: absolute; left: -26px; top: 50%; transform: translateY(-50%); font: 600 12px var(--font-mono); }
+.message {
+  position: absolute; left: calc(var(--start) + var(--span) / 2); top: 3px; transform: translateX(-50%);
+  font: 600 12.5px/1.6 var(--font-mono); padding: 0 5px; border-radius: 5px; background: var(--surface-strong); white-space: nowrap;
+}
+.exchange[aria-pressed="true"] { color: var(--flow); }
+.exchange[aria-pressed="true"] .message { background: var(--flow); color: var(--surface-strong); }
+.trip { position: absolute; top: 29px; left: var(--start); width: var(--span); }
+.trip.reverse { transform: scaleX(-1); }
+.trip i { display: block; position: relative; border-top: 2px solid; }
+.trip .reply { transform: scaleX(-1); margin-top: 6px; border-top-style: dashed; color: var(--c-teal); }
+.trip i::after { content: ""; position: absolute; right: 0; top: -5px; border-left: 7px solid; border-block: 4px solid transparent; }
+.exchange[aria-pressed="true"] .trip i::before {
+  content: ""; position: absolute; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: currentColor;
+  box-shadow: 0 0 0 4px var(--wash); animation: transfer .85s ease-in-out both;
+}
+.exchange[aria-pressed="true"] .trip .reply::before { animation-delay: .9s; }
+@keyframes transfer { 0% { left: -5px; opacity: 0; } 12%, 90% { opacity: 1; } 100% { left: calc(100% - 5px); opacity: 0; } }
+.flow-aside { min-width: 0; display: flex; flex-direction: column; }
+.flow-controls { gap: 6px; }
+.flow-controls .ctl { font: 600 19px var(--font-body); width: 40px; padding: 0; }
+.flow-controls .btn { flex: 1; justify-content: center; }
+.flow-controls button:disabled { opacity: .45; cursor: default; transform: none; }
+.flow-aside .pbar { flex: none; margin-block: 14px; height: 5px; }
+.flow-aside .pbar i { background: var(--flow); transition: width .4s ease; }
+.flow-detail { display: flex; flex-direction: column; flex: 1; gap: 12px; overflow-wrap: anywhere; }
+.flow-detail.failed { --flow: var(--c-red); --wash: var(--c-red-bg); }
+.flow-count { color: var(--flow); font: 600 13px/1.6 var(--font-mono); white-space: pre-wrap; }
+.flow-detail h4 { font-size: 23px; line-height: 1.35; }
+.flow-detail p { font-size: 16px; line-height: 1.65; }
+.wire { background: var(--code-bg); padding: 14px 16px; border-radius: 14px; margin-top: auto; line-height: 1.4; }
+.wire b { display: block; font-size: 14px; color: var(--code-dec); }
+.wire b:nth-of-type(2) { margin-top: 9px; color: var(--code-str); }
+.wire code { display: block; padding: 0; background: none; color: var(--code-fg); font: 500 13px/1.55 var(--font-mono); white-space: pre-wrap; }
+.snapshot { padding: 9px 14px; color: var(--flow); background: var(--wash); border-radius: 12px; font-size: 15px; }
+.snapshot meter { width: 100%; height: 14px; vertical-align: middle; accent-color: var(--flow); }
+@media (max-width: 900px) {
+  .flow-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .flow-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+  .flow-detail .wire { grid-area: 1 / 2 / 4; margin: 0; }
+  .snapshot { grid-column: 1 / -1; }
+  .exchange { height: 42px; }
+  .trip { top: 27px; }
+  .flow-controls .btn { flex: 0 0 115px; }
+}
+@media (max-width: 620px) {
+  .sequence { padding: 10px 0 6px 28px; border-radius: 12px; }
+  .exchange::before { left: -26px; }
+  .serial { left: -21px; font-size: 10px; }
+  .participant svg { width: 30px; height: 30px; padding: 5px; border-radius: 9px; }
+  .participant b { font-size: clamp(10px, 2.9vw, 13px); }
+  .participant small { font-size: 10px; }
+  .message { font-size: 11px; padding: 0 3px; }
+  .flow-detail { display: flex; gap: 6px; }
+  .flow-detail p { font-size: 15px; line-height: 1.5; }
+  .flow-detail .snapshot { order: -1; padding: 5px 10px; }
+  .flow-detail .wire { margin-top: 5px; }
+  .snapshot meter { display: block; height: 10px; }
+  .snapshot meter[hidden] { display: none; }
+  .flow-detail h4 { font-size: 20px; }
+  .flow-grid { gap: 8px; }
+  .exchange { height: 36px; }
+  .trip { top: 23px; }
+  .message { top: 2px; }
+  .trip .reply { margin-top: 5px; }
+  .flow-controls .btn { flex: 1; padding-inline: 6px; }
+  .flow-controls .ctl { width: 35px; }
+  .flow-controls { gap: 4px; }
+  .flow-controls .speed { padding-inline: 3px; font-size: 12px; }
+  .flow-aside .pbar { margin-block: 10px; }
+}
 .auth-tests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 @media (max-width: 760px) { .auth-tests { grid-template-columns: minmax(0, 1fr); } }
 .auth-tests .tile { opacity: 1; filter: none; }
 
-/* ---------- ch 16 roadmap + glossary ---------- */
+/* ---------- ch 17 roadmap + glossary ---------- */
 
 .road { position: relative; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px; margin-top: 22px; padding-top: 6px; }
-.road::before { content: ""; position: absolute; left: 2%; right: 2%; top: 23px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--violet-c) 60%, var(--teal-c) 85%, var(--line-strong) 85%); }
+.road::before { content: ""; position: absolute; left: 2%; right: 2%; top: 23px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--violet-c) 62%, var(--teal-c) 92%, var(--line-strong) 92%); }
 .rm { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
 .rm .n { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; font: 700 11px var(--font-mono); background: var(--surface-strong); border: 1px solid var(--line-strong); color: var(--fg-muted); z-index: 1; }
 .rm.done .n { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
 .rm.next .n { background: var(--surface-strong); border: 2px solid var(--accent); box-shadow: none; color: var(--accent); animation: nextPulse 2.4s ease-in-out infinite; }
 @keyframes nextPulse { 50% { transform: scale(1.1); } }
-.rm .l { font-size: 10px; line-height: 1.3; color: var(--fg-muted); }
+.rm .l { font-size: 10px; line-height: 1.4; color: var(--fg-muted); max-width: 100%; overflow-wrap: anywhere; }
 .rm.done .l { color: var(--fg); font-weight: 600; }
 @media (max-width: 900px) {
   .road { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 16px; }
@@ -1094,10 +1200,133 @@ details.gotcha .gbody b { color: var(--fg); }
 
 .foot { margin-top: clamp(60px, 8vw, 100px); padding: 18px 0 44px; border-top: 1px solid var(--line); font: 500 11px/1.75 var(--font-mono); color: var(--fg-muted); }
 
+/* ---------- shared reading and interaction scale ---------- */
+.chapter-picker { position: relative; flex: none; display: flex; align-items: center; }
+.chapter-picker select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.chapter-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-btn, .chap-nav a, .ctl, .btn.sm { font: 600 14px/1.45 var(--font-body); min-height: 40px; }
+.chap-nav a { padding: 9px 13px; }
+.chap-nav a.active, .ctl.active, .dotbtn.active, .btn:not(.ghost) { background: var(--accent); color: var(--ch-num-fg); border-color: var(--accent); }
+.btn:not(.ghost):hover, .ctl.active:hover { background: var(--accent-2); color: var(--ch-num-fg); }
+.bar { height: 3px; }
+.hero h1 { line-height: 1.16; }
+.hero-kicker, .stat span, .float-chip, .kick { font-size: 12px; line-height: 1.55; }
+.hero-stage { margin-inline: auto; width: 100%; }
+.hero-stage .edge, #netSvg .edge, .loop-svg .edge { stroke-width: 2.5; stroke: var(--fg-muted); }
+.hero-stage .sv-s, .hero-stage .sv-ws, #netSvg .sv-s, #netSvg .sv-ws { font-size: 12px; }
+#stairs .sv-ws, .loop-svg .sv-ws, .loop-svg .sv-s { font-size: 11px; }
+#stairs .stair.sel rect { stroke: var(--fg); stroke-width: 3px; }
+#netSvg[data-focus] .hop:not(.hop-never) path { stroke-width: 3.5; }
+.ch-title { line-height: 1.35; overflow-wrap: anywhere; }
+.ch-head { gap: 10px 14px; }
+.ch-head .kick { display: flex; align-items: center; gap: 9px; letter-spacing: .06em; }
+.ch-head .kick::after { content: ""; height: 1px; background: var(--line-strong); flex: 1; }
+.ch-num { font-size: 19px; }
+:is(#ch-01, #ch-02, #ch-09, #ch-11) .ch-num { background: var(--g-model); color: white; }
+:is(#ch-04, #ch-05, #ch-10) .ch-num { background: var(--g-tool); color: white; }
+:is(#ch-07, #ch-12, #ch-16) .ch-num { background: var(--g-prompt); color: white; }
+:is(#ch-06, #ch-08, #ch-13, #ch-14) .ch-num { background: var(--g-resource); color: white; }
+.viz > h3[style], .viz > div > h3[style] { font-size: 18px !important; line-height: 1.5; }
+.small, .contrib-link, .cmp ul, .cmp p, .prim-card p, .demo .bubble, .stage-note, .hop-note,
+.desc-tile span, .toggle-card p, .anat-cap, .face p, .err-card p, .trace-note, .codepane .cnote,
+.minicard p, .tile p, .mock-card p, .scope span, .tok-info, .layer p, .cheat .v, .gitem span,
+.practice ol, .flip-back .a, .fold-body > :is(p, ul, ol), .fold-body table, details.gotcha .gbody {
+  font: 400 15px/1.65 var(--font-body);
+}
+.stage .say, .chat-row .say:not(.tool), .contrib-text { font-size: 16px; line-height: 1.65; }
+.chip, .mini-bk, .achip, .mcode, .iochip, .tok, .tr-node, .seed, .err-toast, .quote, .status-chip, .next-chip {
+  font-size: 13px; line-height: 1.5; max-width: 100%; overflow-wrap: anywhere; white-space: normal;
+}
+.chip, .mini-bk, .achip { font-family: var(--font-body); }
+.chip.mini, .code-head, .test-log, .rm .l, .legend, .tstep .tn, .flip-front .hint, .flip-front .qtag, .flip-back .atag { font-size: 12px; }
+.tile-top, .layer .l-top, .toggle-card .tc-top, .retry-box h4, .doc-card h4, .minicard h4 { flex-wrap: wrap; font-size: 14px; line-height: 1.5; }
+.cheat .k, .gitem b, .demo .template, .template-card, .chat-row .say.tool, .jsonbox, pre.code, .doc-card .dl, .mock-card code, .tstep { font-size: 13.5px; line-height: 1.6; }
+.code-head, .chat-row .say, .template-card, .toggle-card .tc-top, .layer .l-top, .room, .san > *, .tile-top { overflow-wrap: anywhere; min-width: 0; }
+.lrib { font-size: 14px; min-height: 38px; }
+.lrib b { width: 26px; height: 26px; font-size: 12px; }
+.dotbtn { width: 36px; height: 36px; font-size: 13px; }
+.player .dots { gap: 6px; }
+.pbar { height: 6px; }
+.pbar i { transition: width .35s ease; }
+.stage-note, .trace-note, .hop-note, .tok-info, .anat-cap { color: var(--fg); padding: 12px 14px; background: var(--accent-soft); border: none; border-left: 3px solid var(--accent); border-radius: 4px 12px 12px 4px; }
+.track::after, .pipe-track::after { content: ""; position: absolute; right: -1px; top: 50%; transform: translateY(-50%); border-left: 7px solid var(--accent); border-block: 4px solid transparent; }
+.rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.room { display: grid; grid-template-columns: auto 1fr; padding: 12px; font-size: 15px; }
+.room .seats, .room .why { grid-column: 1 / -1; font-size: 13px; }
+.room .seats::after { content: ""; display: block; height: 6px; margin-top: 6px; border-radius: 6px; background: linear-gradient(to right, var(--c-teal) var(--capacity), var(--line) var(--capacity)); transform-origin: left; }
+.show-rooms .seats::after { animation: growBar .6s ease-out; }
+.room[data-room="2"] .seats::after { --c-teal: var(--c-red); }
+@keyframes growBar { from { transform: scaleX(0); } }
+.layer.off { opacity: 1; }
+.layer, .tile, .mock-card, .gitem, .cheat { padding: 16px; }
+.matrix { min-width: 485px; }
+.mhead { font-size: 11px; }
+.mcond, .status-col h4 { font-size: 14px; }
+.flip-front .q { font-size: 17px; line-height: 1.55; }
+.flip-front .qtag { align-self: flex-start; border-radius: 6px; padding: 4px 8px; background: var(--accent-soft); }
+.flip-back { border-color: var(--c-green); }
+.flip-front .hint::before { content: "↻"; background: none; font-size: 16px; line-height: 1; color: var(--accent); }
+.qcount { font-size: 14px; }
+.quiz-progress { margin-top: 8px; }
+.quiz-progress i { background: var(--c-green); }
+.rm[href] { text-decoration: none; }
+.rm[href]:hover .n { background: var(--accent); color: var(--ch-num-fg); }
+@media (max-width: 480px) { .road { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+details.fold > summary, details.gotcha summary { font: 600 16px/1.55 var(--font-body); display: block; overflow-wrap: anywhere; }
+details.fold > summary::before, details.gotcha summary .gnum { display: inline-grid; margin-right: 9px; vertical-align: middle; }
+details[open] :is(.fold-body, .gbody), .anat-panel.active, .tr-panel.active, .stage .pair { animation: fadeUp .32s ease-out; }
+details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
+.svg-scroll, .stair-scroll, .tbl-scroll, .matrix-wrap { scrollbar-color: var(--accent-line) transparent; }
+.viz.in :is(.err-col, .minicard, .mock-card, .layer), .gloss.in .gitem, .cheat-grid.in .cheat, .viz.in .rm {
+  animation: fadeUp .36s ease-out backwards; animation-delay: var(--stagger);
+}
+.viz.in .rm.next { animation: nextPulse 2.4s ease-in-out infinite; }
+.offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
+@media (max-width: 1000px) {
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .res-pipe .doc-card { flex-basis: 100%; }
+  .tsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tarrow, .tstep br { display: none; }
+  .tstep { min-width: 0; overflow-wrap: anywhere; padding: 9px; }
+}
+@media (max-width: 700px) {
+  .topbar-in { flex-wrap: wrap; gap: 4px 8px; padding: 6px 0; }
+  .nav-scroll { flex-basis: 100%; order: 1; }
+  .theme-btn, .chap-nav a { min-height: 34px; padding: 6px 9px; font-size: 13px; }
+  .brand { margin-right: auto; font-size: 14px; }
+  .ch { scroll-margin-top: 104px; }
+  .ch-titles { flex-basis: 180px; }
+  .ch-head > .chip { margin-left: 58px; }
+  .hero-grid { gap: 16px; }
+  .hero h1 { font-size: clamp(36px, 9vw, 54px); }
+  .hero-cta, .stats { gap: 6px; margin-top: 16px; }
+  .stat { padding: 5px 9px; }
+  .stat b { font-size: 17px; }
+  .stat span, .float-chip { font-size: 10px; }
+  .viz, .demo-stage { border-radius: 18px; padding: 14px; }
+  .svg-scroll::before, .stair-scroll::before, .matrix-wrap::before { content: "↔ পুরোটা দেখতে পাশে সরাও"; display: block; position: sticky; left: 0; width: fit-content; color: var(--accent); font-size: 13px; margin-bottom: 8px; }
+  .ch-head .kick { font-size: 11px; }
+  .tsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trace-board, .stage, .cmd-card { padding: 10px; }
+  .room { padding: 8px; font-size: 14px; }
+  .room .nm { grid-column: 1 / -1; }
+  .res-pipe { flex-direction: column; align-items: stretch; }
+  .res-pipe > :not(.track) { align-self: center; }
+  .res-pipe .track { flex: 0 0 2px; width: 36px; margin: 10px auto; transform: rotate(90deg); }
+  .res-pipe .doc-card { flex: auto; width: 100%; }
+  .anat-name .bigchip { font-size: clamp(13px, 4vw, 17px); padding-inline: 8px; }
+  .pair .mcode { flex-basis: 100%; }
+  .tr-stage { flex-direction: column; min-height: 0; padding: 12px; }
+  .tr-stage .pipe-track { flex: 0 0 3px; min-width: 36px; margin-block: 10px; transform: rotate(90deg); }
+  .tr-stage > div { flex: auto !important; }
+  .urlnode::before, .urlnode::after { display: none; }
+  .test-log, .jsonbox { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
   .bg::before { animation: none; }
 }
@@ -1115,6 +1344,9 @@ details.gotcha .gbody b { color: var(--fg); }
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top"><span class="brand-mark">M</span>MCP খাতা</a>
+    <label class="chapter-picker theme-btn">সূচি ▾
+      <select id="chapterPicker" aria-label="অধ্যায়ে যাও"><option value="#top">শুরু</option></select>
+    </label>
     <div class="nav-scroll">
       <nav class="chap-nav" id="chapNav" aria-label="অধ্যায়">
         <a href="#ch-00">সার</a>
@@ -1130,10 +1362,11 @@ details.gotcha .gbody b { color: var(--fg); }
         <a href="#ch-10">10 Test</a>
         <a href="#ch-11">11 Connect</a>
         <a href="#ch-12">12 Auth</a>
-        <a href="#ch-13">13 Security</a>
-        <a href="#ch-14">14 Cheat</a>
-        <a href="#ch-15">15 Quiz</a>
-        <a href="#ch-16">16 পরে</a>
+        <a href="#ch-13">13 State</a>
+        <a href="#ch-14">14 Security</a>
+        <a href="#ch-15">15 Cheat</a>
+        <a href="#ch-16">16 Quiz</a>
+        <a href="#ch-17">17 পরে</a>
       </nav>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="থিম বদলাও">থিম: auto</button>
@@ -1147,16 +1380,18 @@ details.gotcha .gbody b { color: var(--fg); }
 <section class="hero wrap" aria-label="শুরু">
   <div class="hero-grid">
     <div class="hero-copy">
-      <span class="hero-kicker"><i></i>Claude Academy · Model Context Protocol · Lesson 1–11</span>
-      <h1><span class="grad-text">MCP, চোখে দেখে</span><br>শেখা</h1>
-      <p class="hero-lead">room খোঁজা থেকে streamable HTTP ও OAuth auth — পুরো সিস্টেম, animation আর diagram-এ। কম পড়া, বেশি দেখা।</p>
+      <span class="hero-kicker"><i></i>Claude Academy · Model Context Protocol · Lesson 1–12</span>
+      <h1><span class="grad-text">MCP শেখো</span><br>চোখে দেখে</h1>
+      <p class="hero-lead">তুমি বললে, “৬ জনের জন্য একটা রুম খোঁজো।” Claude কীভাবে রুম খুঁজল, তোমার অনুমতি নিল আর তোমার নামে বুক করল?</p>
       <div class="hero-cta">
         <a class="btn" href="#ch-00">যাত্রা শুরু ↓</a>
-        <a class="btn ghost" href="#ch-15">Quiz-এ ঝাঁপ</a>
+        <a class="btn ghost" href="#ch-12">OAuth</a>
+        <a class="btn ghost" href="#ch-13">Hold → Confirm</a>
+        <a class="btn ghost" href="#ch-16">Quiz</a>
       </div>
       <div class="stats" aria-label="এক নজরে">
-        <span class="stat"><b data-count="11">0</b><span>lesson</span></span>
-        <span class="stat"><b data-count="2">0</b><span>tool</span></span>
+        <span class="stat"><b data-count="12">0</b><span>lesson</span></span>
+        <span class="stat"><b data-count="4">0</b><span>tool</span></span>
         <span class="stat"><b data-count="1">0</b><span>resource</span></span>
         <span class="stat"><b data-count="1">0</b><span>prompt</span></span>
         <span class="stat"><b data-count="8">0</b><span>inspector test</span></span>
@@ -1164,7 +1399,7 @@ details.gotcha .gbody b { color: var(--fg); }
     </div>
 
     <div class="hero-stage">
-      <span class="float-chip fc1"><i></i>tools/list → 2 tools</span>
+      <span class="float-chip fc1"><i></i>tools/list → 4 tools</span>
       <span class="float-chip fc2"><i></i>booked · Sunrise Hall · 10:00</span>
       <svg class="hero-svg" viewBox="0 0 560 480" role="img" aria-label="Animated MCP circuit: তুমি Claude Code host-কে প্রশ্ন করো; host MCP server আর Claude model-এর সাথে কথা বলে; server Mock API-কে ডাকে; রঙিন data packet গুলো তীর ধরে চলছে।">
         <defs>
@@ -1232,7 +1467,7 @@ details.gotcha .gbody b { color: var(--fg); }
   <div class="ch-head reveal">
     <span class="ch-num">00</span>
     <div class="ch-titles">
-      <p class="kick">Journey · Lesson 1 → 11</p>
+      <p class="kick">Journey · Lesson 1 → 12</p>
       <h2 class="ch-title">পথটা সিঁড়ির মতো — <span class="grad-text">LIVE পর্যন্ত</span></h2>
     </div>
     <span class="chip">৫ ধাপ</span>
@@ -1304,7 +1539,7 @@ details.gotcha .gbody b { color: var(--fg); }
         <path class="stair-arrow" d="M550 154 C 558 136 558 124 564 106" marker-end="url(#sArrow)"></path>
         <path class="stair-arrow" d="M728 100 C 736 82 736 72 742 56" marker-end="url(#sArrow)"></path>
 
-        <g id="climber" transform="translate(105,238)">
+        <g id="climber" transform="translate(834,18)">
           <circle class="ring" r="15" stroke="#fff"></circle>
           <circle r="10" fill="url(#sgClimber)"></circle>
           <circle r="3.6" fill="#fff"></circle>
@@ -1335,6 +1570,7 @@ details.gotcha .gbody b { color: var(--fg); }
       <a class="lrib" href="#ch-07"><b>9</b>Prompt</a>
       <a class="lrib" href="#ch-11"><b>10</b>HTTP</a>
       <a class="lrib" href="#ch-12"><b>11</b>Auth</a>
+      <a class="lrib" href="#ch-13"><b>12</b>State</a>
     </div>
   </div>
 </section>
@@ -1493,7 +1729,7 @@ details.gotcha .gbody b { color: var(--fg); }
     </div>
     <span class="chip">auto-play</span>
   </div>
-  <p class="lead reveal">পুরো যাত্রাটা চলছে নিজে থেকেই। ধাপ বদলাতে নিচের নম্বরে চাপ দাও, বা play/pause করো।</p>
+  <p class="lead reveal">৬ জনের জন্য রুম খোঁজা থেকে booking পর্যন্ত ৮ ধাপ। প্রতিবার কারা কথা বলছে দেখো। কোনো নম্বরে চাপলে সেখানেই থামবে।</p>
 
   <div class="viz reveal" id="theater">
     <div class="actors" id="actorsRow">
@@ -1511,7 +1747,7 @@ details.gotcha .gbody b { color: var(--fg); }
     </div>
     <div class="player">
       <button class="ctl" id="seqPrev" type="button" aria-label="আগের ধাপ">←</button>
-      <button class="ctl active" id="seqPlay" type="button" aria-pressed="true">⏸</button>
+      <button class="ctl active" id="seqPlay" type="button" aria-pressed="true" aria-label="যাত্রা চালাও বা থামাও">⏸</button>
       <button class="ctl" id="seqNext" type="button" aria-label="পরের ধাপ">→</button>
       <div class="dots" id="seqDots"></div>
       <div class="pbar"><i id="seqBar"></i></div>
@@ -1523,7 +1759,7 @@ details.gotcha .gbody b { color: var(--fg); }
     <div class="fold-body">
       <ol>
         <li><b>ডাক:</b> তুমি → Host — “৬ জনের room দরকার, 2027-03-02, 10টা।”</li>
-        <li><b>আবিষ্কার:</b> Host ↔ rooms server — <code>tools/list</code> → ২টা tool: নাম, description, inputSchema।</li>
+        <li><b>আবিষ্কার:</b> <code>tools/list</code> এখন ৪টা tool দেখায়। এই উদাহরণে লাগবে শুধু <code>find_available_rooms</code> আর <code>book_room</code>।</li>
         <li><b>পরামর্শ:</b> Host → Claude API — query + tools। Claude ফেরত দেয় <code>tool_use find_available_rooms {day, hour:10, people:6}</code>।</li>
         <li><b>চালাও:</b> Host → MCP client → server — <code>tools/call</code>; server → Mock API — <code>GET /rooms</code>, <code>GET /bookings?day=2027-03-02</code>; ফল: ৩টা room।</li>
         <li><b>ফেরত:</b> Host → Claude — <code>tool_result</code>। Claude জিজ্ঞেস করে: “কোনটা বুক করব?”</li>
@@ -1620,7 +1856,7 @@ details.gotcha .gbody b { color: var(--fg); }
             <tr><th>nature</th><td>Action — কিছু ঘটায়</td><td>Context — পড়া যায়</td><td>Instruction — কাজের ছাঁচ</td></tr>
             <tr><th>ঠিকানা</th><td>নাম</td><td>URI (<code>agenda://…</code>)</td><td>নাম + arguments</td></tr>
             <tr><th>Protocol</th><td><code>tools/call</code></td><td><code>resources/read</code></td><td><code>prompts/get</code></td></tr>
-            <tr><th>rooms-mcp</th><td>find, book</td><td>agenda</td><td>book_team_meeting</td></tr>
+            <tr><th>rooms-mcp</th><td>find, book, hold, confirm</td><td>agenda</td><td>book_team_meeting</td></tr>
             <tr><th>কখন বাছবে</th><td>কিছু করতে হবে</td><td>read-only তথ্য, URI-তে address করা যায়</td><td>একই ধাপের workflow বারবার</td></tr>
           </tbody>
         </table>
@@ -1641,7 +1877,7 @@ details.gotcha .gbody b { color: var(--fg); }
   </div>
   <p class="lead reveal">নাম, description, schema, annotation, output — প্রতিটা অংশে চাপ দিয়ে তার animation দেখো। একই tab-এ আবার চাপলে রিস্টার্ট হয়।</p>
 
-  <div class="tabs reveal" role="tablist" aria-label="Tool anatomy">
+  <div class="tabs reveal" role="group" aria-label="Tool anatomy">
     <button class="ctl active" data-anat="name" type="button" aria-pressed="true">নাম</button>
     <button class="ctl" data-anat="desc" type="button" aria-pressed="false">description</button>
     <button class="ctl" data-anat="schema" type="button" aria-pressed="false">input schema</button>
@@ -1760,7 +1996,7 @@ details.gotcha .gbody b { color: var(--fg); }
     </div>
     <span class="chip">ToolError</span>
   </div>
-  <p class="lead reveal"><code>POST /bookings</code>-এর চার পরিণতি — আর write-এ outcome অজানা হলে retry কেন নিষেধ। কার্ডে চাপ দিলে highlight হবে।</p>
+  <p class="lead reveal">একই <code>POST /bookings</code> থেকে চার রকম ফল আসতে পারে। একটা বেছে দেখো, তখন Claude তোমাকে কী বলবে।</p>
 
   <div class="viz reveal">
     <div class="err-src"><span class="mcode hi">POST /bookings</span></div>
@@ -1802,6 +2038,7 @@ details.gotcha .gbody b { color: var(--fg); }
         </button>
       </div>
     </div>
+    <p class="trace-note" id="errorReply" aria-live="polite">ফল অজানা আর booking ব্যর্থ হওয়া এক নয়। প্রথম কার্ডটা দিয়ে শুরু করো।</p>
   </div>
 
   <div class="two">
@@ -1813,7 +2050,7 @@ details.gotcha .gbody b { color: var(--fg); }
           <div class="retry-flow">
             <span class="mcode">attempt 1</span><span class="arr">→</span><span class="chip amber">outcome ?</span><span class="arr">→</span><span class="mcode">attempt 2</span><span class="arr">→</span><span class="mini-bk double">booked ×2 ?!</span>
           </div>
-          <p class="small" style="margin-top:8px;">দুটোই সফল হতে পারে — double booking।</p>
+          <p class="small" style="margin-top:8px;">প্রথমবার সফল হলে একই রুমে দ্বিতীয়বার mock 409 দেবে। অন্য রুম নিলে দুটোই বুক হয়ে যেতে পারে।</p>
         </div>
         <div class="retry-box">
           <h4><span class="chip green">✓ do not retry</span> থামো</h4>
@@ -1966,7 +2203,7 @@ details.gotcha .gbody b { color: var(--fg); }
     </div>
     <div class="prow" style="margin-top:14px;">
       <button class="btn sm" id="promptRun" type="button">▶ Trigger</button>
-      <span class="small">Prompt নিজে কিছু করে না — Claude-কে কাজের ছাঁচ দেয়; আসল কাজ tool করে।</span>
+      <span class="small">উদাহরণে ৯টা ও ১০টা ভরা। ১১টায় রুম মিলেছে। Prompt ধাপগুলো বলে, কাজ করে tool।</span>
     </div>
   </div>
 
@@ -2036,10 +2273,10 @@ details.gotcha .gbody b { color: var(--fg); }
         <span class="gate">✓ validate</span>
       </div>
       <div class="rooms">
-        <div class="room keep" data-room="1"><b>1</b><span class="nm">Sunrise Hall</span><span class="seats">· 6 seats</span></div>
-        <div class="room" data-room="2"><b>2</b><span class="nm">Quiet Room</span><span class="seats">· 3 seats</span><span class="why">booked @10 · 3 &lt; 6</span></div>
-        <div class="room keep" data-room="3"><b>3</b><span class="nm">Board Room</span><span class="seats">· 12 seats</span></div>
-        <div class="room keep" data-room="4"><b>4</b><span class="nm">Workshop Room</span><span class="seats">· 20 seats</span></div>
+        <div class="room keep" data-room="1" style="--capacity:30%"><b>1</b><span class="nm">Sunrise Hall</span><span class="seats">6 seats</span></div>
+        <div class="room" data-room="2" style="--capacity:15%"><b>2</b><span class="nm">Quiet Room</span><span class="seats">3 seats</span><span class="why">booked @10 · 3 &lt; 6</span></div>
+        <div class="room keep" data-room="3" style="--capacity:60%"><b>3</b><span class="nm">Board Room</span><span class="seats">12 seats</span></div>
+        <div class="room keep" data-room="4" style="--capacity:100%"><b>4</b><span class="nm">Workshop Room</span><span class="seats">20 seats</span></div>
       </div>
       <span class="seed">seeded booking: room 2 · 2027-03-02 · 10:00</span>
       <div class="jsonbox">{"available_rooms": [
@@ -2122,6 +2359,10 @@ details.gotcha .gbody b { color: var(--fg); }
     </svg>
     </div>
 
+    <div class="trace-player">
+      <button class="btn sm" id="loopRun" type="button">▶ একবার ঘুরে দেখো</button>
+      <span class="small" id="loopNote">প্রথম উত্তরে tool দরকার। পরের উত্তরে কী বদলায়?</span>
+    </div>
     <div class="loop-code" aria-live="polite">
       <div class="codepane active" data-code="send">
         <div class="codecard" style="margin-top:0">
@@ -2216,7 +2457,7 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
     <div class="test-head">
       <span class="mcode hi">MCP Inspector</span>
       <span class="chip">8 tests</span>
-      <button class="btn sm" id="testRun" type="button">▶ চালাও</button>
+      <button class="btn sm" id="testRun" type="button">▶ Lesson 3-এর ফল দেখো</button>
       <div class="pbar"><i id="testBar" style="width:100%"></i></div>
     </div>
 
@@ -2282,11 +2523,11 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
     <h3 style="font-size:15px;">1 · Scope — কথা কোথায় লেখা থাকবে</h3>
     <div class="scopes" style="margin-top:10px;">
       <button class="scope" data-scope="local" type="button"><b>local</b><span>শুধু তুমি · শুধু এই project</span></button>
-      <button class="scope sel" data-scope="user" type="button"><b>user</b><span>তুমি · সব project · <code>~/.claude.json</code></span><span class="pick">COURSE PATH · বাছলাম</span></button>
+      <button class="scope sel" data-scope="user" type="button"><b>user</b><span>তুমি · সব project · <code>~/.claude.json</code></span><span class="pick">Lesson 4</span></button>
       <button class="scope" data-scope="project" type="button"><b>project</b><span>repo-র সবাই · <code>.mcp.json</code></span></button>
     </div>
 
-    <h3 style="font-size:15px; margin-top:24px;">2 · Command — কোনো অংশে চাপ দিলে ব্যাখ্যা</h3>
+    <h3 style="font-size:15px; margin-top:24px;">২ · Lesson 4-এর পুরনো stdio command — অংশে চাপ দিলে ব্যাখ্যা</h3>
     <div class="cmd-card" id="cmdCard" aria-label="claude mcp add command">
       <button class="tok sel" data-tok="add" type="button">claude mcp add</button>
       <button class="tok" data-tok="name" type="button">rooms</button>
@@ -2353,7 +2594,7 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
       <div class="tr-stage">
         <span class="tr-node client">Client</span>
         <span class="pipe-track"><i class="packet"></i><i class="packet back"></i></span>
-        <span class="tr-node url urlnode">http://localhost:8000/mcp</span>
+        <span class="tr-node url urlnode">http://127.0.0.1:8000/mcp</span>
         <span class="pipe-track"><i class="packet"></i><i class="packet back"></i></span>
         <span class="tr-node srv">server.py</span>
       </div>
@@ -2362,9 +2603,9 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
         <span class="chip green">OAuth auth চালু · Lesson 11 ↓</span>
       </div>
       <div class="codecard">
-        <div class="code-head"><span>rooms-mcp/server.py · __main__</span><span>Python</span></div>
-<pre class="code"><code><span class="k">if</span> __name__ == <span class="s">"__main__"</span>:
-    mcp.run(transport=<span class="s">"streamable-http"</span>)   <span class="c"># → http://localhost:8000/mcp</span></code></pre>
+        <div class="code-head"><span>rooms_mcp/main.py · main</span><span>Python</span></div>
+<pre class="code"><code>server = build_server(load_settings())
+server.run(transport=<span class="s">"streamable-http"</span>)</code></pre>
       </div>
     </div>
 
@@ -2382,39 +2623,20 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
     </div>
     <span class="chip">OAuth 2.1 + PKCE</span>
   </div>
-  <p class="lead reveal">HTTP server সবার জন্য খোলা রাখা যায় না। Token ছাড়া 401 gate, OAuth flow-এ token পাওয়া, আর tool-এর ভেতরে <code>token.subject</code> দিয়ে আসল user চেনা — ধাপে ধাপে দেখো।</p>
+  <p class="lead reveal">তুমি বললে, “Sunrise Hall বুক করো।” নাম তো বলোনি। তাহলে booking-এ তোমার নাম এল কীভাবে? প্রথমে দেখো Claude-এর MCP client কীভাবে অনুমতি পায়।</p>
 
-  <div class="viz reveal">
-    <h3 style="font-size:15px;">1 · OAuth 2.1 + PKCE flow — ধাপে চাপ দাও বা চালাও</h3>
-    <div class="tsteps" id="authSteps" style="margin-top:12px;">
-      <button class="tstep active" data-auth="1" type="button"><span class="tn">STEP 1</span><b>401 Gate</b><span>token ছাড়া /mcp</span></button>
-      <span class="tarrow">→</span>
-      <button class="tstep" data-auth="2" type="button"><span class="tn">STEP 2</span><b>Discovery</b><span>.well-known</span></button>
-      <span class="tarrow">→</span>
-      <button class="tstep" data-auth="3" type="button"><span class="tn">STEP 3</span><b>Register</b><span>POST /register</span></button>
-      <span class="tarrow">→</span>
-      <button class="tstep" data-auth="4" type="button"><span class="tn">STEP 4</span><b>Authorize</b><span>PKCE challenge</span></button>
-      <span class="tarrow">→</span>
-      <button class="tstep" data-auth="5" type="button"><span class="tn">STEP 5</span><b>Token</b><span>POST /token</span></button>
-      <span class="tarrow">→</span>
-      <button class="tstep" data-auth="6" type="button"><span class="tn">STEP 6</span><b>Bearer Call</b><span>book_room ✓</span></button>
+  <div class="viz walkthrough reveal" id="authFlow">
+    <div class="flow-heading">
+      <h3>১ · OAuth 2.1 + PKCE</h3>
+      <label>উদাহরণ
+        <select aria-label="OAuth flow বাছো">
+          <option value="ok">সফল booking</option>
+          <option value="invalid">অকার্যকর token</option>
+          <option value="subject">subject নেই</option>
+        </select>
+      </label>
     </div>
-
-    <div class="auth-stage" id="authStage">
-      <span class="achip client">Client</span>
-      <span class="mcode">POST /mcp (no token)</span>
-      <span class="arr">→</span>
-      <span class="achip server">MCPServer</span>
-      <span class="arr">→</span>
-      <span class="chip red">401 Unauthorized</span>
-      <span class="mcode">WWW-Authenticate: /.well-known/oauth-protected-resource</span>
-    </div>
-
-    <div class="trace-player">
-      <button class="btn sm" id="authRun" type="button">▶ চালাও</button>
-      <div class="pbar"><i id="authBar" style="width:17%"></i></div>
-    </div>
-    <p class="trace-note" id="authNote" aria-live="polite"><b>401 Gate ·</b> Token ছাড়া <code>/mcp</code> ডাকলে SDK-র auth middleware আগেই আটকায়। Response-এ <code>WWW-Authenticate</code> header বলে দেয় metadata কোথায়।</p>
+    <p class="small">প্রতি সারিতে একটা আদান-প্রদান। তীরের দিকে request যায়, উল্টো দিকে উত্তর ফেরে। এখানে MCP server আর OAuth provider একই process-এ চলে।</p>
   </div>
 
   <div class="viz reveal">
@@ -2448,7 +2670,7 @@ session = <span class="k">await</span> self._exit_stack.enter_async_context(
           <span class="arr">→</span>
           <span class="achip api">Booking API</span>
         </div>
-        <p class="small" style="margin-top:10px;">User-এর OAuth token কখনো Mock/Booking API-তে যায় না। MCP auth আর downstream API key দুটো আলাদা boundary।</p>
+        <p class="small" style="margin-top:10px;">User-এর token MCP server পর্যন্তই যায়। <code>BOOKING_API_KEY</code> সেট করা থাকলে booking API-তে সেই key যায়। Local mock এই key যাচাই করে না।</p>
       </div>
     </div>
   </div>
@@ -2494,10 +2716,87 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   </details>
 </section>
 
-<!-- ================= CH 13 : SECURITY + GOAL ================= -->
+<!-- ================= CH 13 : STATE · LESSON 12 ================= -->
 <section class="ch wrap" id="ch-13">
   <div class="ch-head reveal">
     <span class="ch-num">13</span>
+    <div class="ch-titles">
+      <p class="kick">State · Lesson 12</p>
+      <h2 class="ch-title">Tool → Tool State আর Handle</h2>
+    </div>
+    <span class="chip">hold_room → confirm_booking</span>
+  </div>
+  <p class="lead reveal">তুমি বললে, “রুমটা মনে রাখো। টিমকে জিজ্ঞেস করে জানাচ্ছি।” তিন মিনিট পর বললে, “বুক করো।” দ্বিতীয়বার রুমের নাম না বলেও কাজ হয় কীভাবে?</p>
+
+  <div class="viz walkthrough reveal" id="holdFlow">
+    <div class="flow-heading">
+      <h3>১ · একটা রশিদ, দুটো tool call</h3>
+      <label>উদাহরণ
+        <select aria-label="Hold flow বাছো">
+          <option value="ok">সময়মতো confirm</option>
+          <option value="expired">মেয়াদ শেষ</option>
+          <option value="owner">অন্য user</option>
+          <option value="replay">দ্বিতীয়বার confirm</option>
+          <option value="restart">Server restart</option>
+          <option value="conflict">অন্য কেউ বুক করেছে</option>
+          <option value="uncertain">উত্তর এল না</option>
+        </select>
+      </label>
+    </div>
+    <p class="small"><strong>Hold মানে পছন্দ সেভ করা।</strong> ৫ মিনিটের মেয়াদ রশিদের, রুমের নয়। অন্য কেউ এর মধ্যে বুক করলে কী হয়, উপরে উদাহরণ বদলে দেখো।</p>
+  </div>
+
+  <div class="viz reveal">
+    <h3>২ · কখন রশিদ আর কাজ করবে না?</h3>
+    <div class="test-grid">
+      <div class="tile lit"><div class="tile-top"><span class="tn">01</span>Expiry (TTL &gt; 300s)<span class="verdict chip green mini">✓ safe</span></div><p>মেয়াদ শেষে <code>HoldNotFound</code> → actionable <code>ToolError</code>: নতুন hold বানাও।</p></div>
+      <div class="tile lit"><div class="tile-top"><span class="tn">02</span>Owner mismatch (IDOR)<span class="verdict chip green mini">✓ safe</span></div><p><code>owner != subject</code> হলে reject — আর আসল user-এর hold <code>pop</code> হয় না (no DoS)।</p></div>
+      <div class="tile lit"><div class="tile-top"><span class="tn">03</span>Replay / Double-confirm<span class="verdict chip green mini">✓ once</span></div><p><code>POST /bookings</code>-এর আগেই <code>pop</code> — দ্বিতীয়বার ডাকলে reject।</p></div>
+      <div class="tile lit"><div class="tile-top"><span class="tn">04</span>Server restart<span class="verdict chip amber mini">memory</span></div><p>In-memory dict খালি হয়; actionable error পেয়ে model আবার hold বানায়।</p></div>
+    </div>
+    <p class="small" style="margin-top:10px;"><strong>মনে রাখো:</strong> মালিক <code>token.subject</code>, MCP session ID নয়। একই server process-এ আবার যুক্ত হলে রশিদ কাজ করতে পারে। অন্য process-এর memory-তে এই রশিদ নেই।</p>
+  </div>
+
+  <details class="fold reveal">
+    <summary>Stateless বনাম Handle · আসল কোড: holds.py ও tools.py</summary>
+    <div class="fold-body">
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>ডাটার ধরন</th><th>পথ</th><th>উদাহরণ</th></tr></thead>
+          <tbody>
+            <tr><td>ছোট, public, model-এর পড়া দরকার</td><td><span class="chip blue">Stateless (Model-এ পাস)</span></td><td><code>room_id: 1</code>, <code>seats: 6</code></td></tr>
+            <tr><td>বড়, sensitive, বা server guarantee দরকার</td><td><span class="chip violet">Handle (Server store)</span></td><td><code>hold_id: "hold_9f2a..."</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="codecard">
+        <div class="code-head"><span>rooms_mcp/services/holds.py · HoldStore.take</span><span>Python</span></div>
+<pre class="code"><code><span class="k">def</span> take(self, hold_id: str, owner: str) -&gt; Hold:
+    now = self._clock()
+    hold = self._holds.get(hold_id)
+    <span class="k">if</span> hold <span class="k">is None or</span> hold.owner != owner:
+        <span class="k">raise</span> HoldNotFound(hold_id)
+    self._holds.pop(hold_id, <span class="k">None</span>)   <span class="c"># consume before write</span>
+    <span class="k">if</span> hold.expires_at &lt; now:
+        <span class="k">raise</span> HoldNotFound(hold_id)
+    <span class="k">return</span> hold</code></pre>
+      </div>
+      <div class="codecard">
+        <div class="code-head"><span>rooms_mcp/mcp/tools.py · confirm_booking</span><span>Python</span></div>
+<pre class="code"><code>token = get_access_token()
+<span class="k">if</span> token <span class="k">is None or</span> token.subject <span class="k">is None</span>:
+    <span class="k">raise</span> ToolError(<span class="s">"Sign in required to confirm a booking."</span>)
+
+hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subject)</code></pre>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= CH 14 : SECURITY + GOAL ================= -->
+<section class="ch wrap" id="ch-14">
+  <div class="ch-head reveal">
+    <span class="ch-num">14</span>
     <div class="ch-titles">
       <p class="kick">Security + Goal</p>
       <h2 class="ch-title">কী সুরক্ষিত, লক্ষ্য কতদূর</h2>
@@ -2590,15 +2889,16 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
             <span class="chip green">OAuth + 401 gate · L11</span>
             <span class="chip green">token.subject identity · L11</span>
             <span class="chip green">separate downstream key · L11</span>
+            <span class="chip green">hold_room → confirm_booking · L12</span>
+            <span class="chip green">owner-scoped TTL handle · L12</span>
           </div>
         </div>
         <div class="status-col todo">
           <h4>⏳ বাকি / দুর্বল</h4>
           <div class="chip-list">
-            <span class="chip amber">pass data tool → tool → L12</span>
             <span class="chip amber">long-running tools → L13</span>
             <span class="chip amber">rate limiting</span>
-            <span class="chip">mock memory reset</span>
+            <span class="chip">mock + holds memory reset</span>
             <span class="chip">real OAuth IdP + API key বসানো</span>
           </div>
         </div>
@@ -2607,10 +2907,10 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   </div>
 </section>
 
-<!-- ================= CH 14 : CHEAT SHEET + GOTCHAS ================= -->
-<section class="ch wrap" id="ch-14">
+<!-- ================= CH 15 : CHEAT SHEET + GOTCHAS ================= -->
+<section class="ch wrap" id="ch-15">
   <div class="ch-head reveal">
-    <span class="ch-num">14</span>
+    <span class="ch-num">15</span>
     <div class="ch-titles">
       <p class="kick">রিভিশন · Cheat sheet</p>
       <h2 class="ch-title">এক নজরে command, আর যেসব ভুল থেকে শিখলাম</h2>
@@ -2625,14 +2925,16 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     <div class="cheat"><span class="k">ToolAnnotations</span><span class="v"><code>read_only_hint</code> · <code>destructive_hint</code>।</span></div>
     <div class="cheat"><span class="k">ToolError · ResourceError</span><span class="v">Claude-এর জন্য লেখা ছোট, কাজের error বার্তা।</span></div>
     <div class="cheat"><span class="k">mcp.run()</span><span class="v">Default stdio transport।</span></div>
-    <div class="cheat"><span class="k">mcp.run(transport="streamable-http")</span><span class="v">→ <code>http://localhost:8000/mcp</code></span></div>
+    <div class="cheat"><span class="k">uv run rooms-mcp</span><span class="v">বর্তমান HTTP server → <code>http://127.0.0.1:8000/mcp</code></span></div>
     <div class="cheat"><span class="k">AuthSettings + auth_server_provider</span><span class="v"><code>MCPServer</code>-এ OAuth 2.1 gate, discovery ও token যাচাই চালু।</span></div>
     <div class="cheat"><span class="k">get_access_token()</span><span class="v">Tool-এর ভেতরে verified <code>token.subject</code> পড়া — input থেকে নয়।</span></div>
+    <div class="cheat"><span class="k">HoldStore (holds.py)</span><span class="v">Unguessable <code>hold_id</code>, <code>TTL=300s</code>, owner check, one-time <code>pop</code>।</span></div>
+    <div class="cheat"><span class="k">hold_room → confirm_booking</span><span class="v">Tool 1 রশিদ (<code>hold_id</code>) দেয়, Tool 2 শুধু <code>hold_id</code> দিয়ে বুক করে।</span></div>
     <div class="cheat"><span class="k">validate_token_resource=True</span><span class="v">Token-টা ঠিক এই MCP server-এর জন্যই কি না যাচাই।</span></div>
     <div class="cheat"><span class="k">BOOKING_API_URL · BOOKING_API_KEY</span><span class="v">Mock ↔ আসল API, আর server-এর নিজস্ব downstream key।</span></div>
     <div class="cheat"><span class="k">MOCK_PORT</span><span class="v">Mock API-র port — default <code>8001</code>।</span></div>
     <div class="cheat"><span class="k">uv run python dev/mock_booking_api.py</span><span class="v">Mock চালু করার command।</span></div>
-    <div class="cheat"><span class="k">uvx --with python-dotenv --from "mcp[cli]==2.4.1" mcp run server.py</span><span class="v">Stdio launch command।</span></div>
+    <div class="cheat"><span class="k">uvx --with python-dotenv --from "mcp[cli]==2.4.1" mcp run server.py</span><span class="v">Lesson 4-এর পুরনো stdio command।</span></div>
     <div class="cheat"><span class="k">claude mcp list · /mcp</span><span class="v">Connection দেখা, server-এর tools দেখা।</span></div>
   </div>
 
@@ -2649,21 +2951,23 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     <details class="gotcha"><summary><span class="gnum">10</span>এক server, দুই client</summary><div class="gbody">Inspector-এ test করা server-ই Claude Code-এ চলে, কারণ protocol এক।</div></details>
     <details class="gotcha"><summary><span class="gnum">11</span>Tool input-এ <code>booked_by</code> দিলে spoofing হয়</summary><div class="gbody">Identity সবসময় verified <code>get_access_token().subject</code> থেকে আসবে — user বা model-এর পাঠানো argument থেকে নয়।</div></details>
     <details class="gotcha"><summary><span class="gnum">12</span>User-এর OAuth token downstream API-তে নয়</summary><div class="gbody">MCP server নিজের <code>BOOKING_API_KEY</code> দিয়ে booking API ডাকে। User token passthrough করলে boundary ভাঙে।</div></details>
+    <details class="gotcha"><summary><span class="gnum">13</span>Handle: wrong owner-এ <code>pop</code> নয়, valid confirm-এ write-এর আগেই <code>pop</code></summary><div class="gbody">অন্য user ভুল ID পাঠালে আসল user-এর hold মুছলে DoS হয়। আর আসল user confirm করলে write-এর আগেই <code>pop</code> না করলে <code>BookingUncertain</code>-এ replay হয়ে double booking হতে পারে।</div></details>
   </div>
 </section>
 
-<!-- ================= CH 15 : QUIZ ================= -->
-<section class="ch wrap" id="ch-15">
+<!-- ================= CH 16 : QUIZ ================= -->
+<section class="ch wrap" id="ch-16">
   <div class="ch-head reveal">
-    <span class="ch-num">15</span>
+    <span class="ch-num">16</span>
     <div class="ch-titles">
       <p class="kick">Quiz · flip</p>
-      <h2 class="ch-title">১০টা flip কার্ড — উত্তর উল্টে দেখো</h2>
+      <h2 class="ch-title">১২টা flip কার্ড — উত্তর উল্টে দেখো</h2>
     </div>
     <span class="chip">click</span>
   </div>
   <p class="lead reveal">প্রশ্নে ক্লিক করলে কার্ড উল্টে উত্তর দেখাবে। আবার ক্লিক করলে প্রশ্নে ফিরবে।</p>
-  <p class="qcount" id="quizCount">খোলা হয়েছে 0 / 10</p>
+  <p class="qcount" id="quizCount" aria-live="polite">খোলা হয়েছে 0 / 12</p>
+  <div class="pbar quiz-progress"><i></i></div>
 
   <div class="quiz-grid">
     <button class="flip" type="button" aria-pressed="false">
@@ -2711,7 +3015,7 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     <button class="flip" type="button" aria-pressed="false">
       <div class="flip-inner">
         <div class="flip-face flip-front"><span class="qtag">Q8</span><span class="q">Prompt-এ hour 9 → 10 → 11 কেন?</span><span class="hint">উল্টাতে ক্লিক</span></div>
-        <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a">Workflow-র নিয়ম prompt-এ encode করা: প্রথম available hour-এ book করো। User একবার trigger করলেই একই ধাপ — deterministic।</span></div>
+        <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a">Prompt বলে আগে ৯টা দেখো। রুম না পেলে ১০টা, তারপর ১১টা। এটা নির্দেশনা। Prompt নিজে tool চালায় না।</span></div>
       </div>
     </button>
     <button class="flip" type="button" aria-pressed="false">
@@ -2726,16 +3030,28 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
         <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a"><b>না।</b> MCP server নিজের <code>BOOKING_API_KEY</code> দিয়ে booking API ডাকে। User token শুধু MCP auth-এর জন্য — token passthrough নয়।</span></div>
       </div>
     </button>
+    <button class="flip" type="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="qtag">Q11</span><span class="q">বড় বা server-guaranteed ডাটা Tool 1 → Tool 2 কীভাবে নেবে?</span><span class="hint">উল্টাতে ক্লিক</span></div>
+        <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a"><b>Handle (Reference ID) pattern।</b> ডাটা server store-এ রেখে model-কে শুধু ছোট unguessable ID (যেমন <code>hold_id</code>) দাও; Tool 2 সেই ID দিয়ে তোলে।</span></div>
+      </div>
+    </button>
+    <button class="flip" type="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="qtag">Q12</span><span class="q"><code>HoldStore.take()</code>-এ write-এর আগেই hold <code>pop</code> করা হয় কেন?</span><span class="hint">উল্টাতে ক্লিক</span></div>
+        <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a"><b>Replay / double booking আটকাতে।</b> Network fail বা 5xx-এ booking হয়েও থাকতে পারে (<code>BookingUncertain</code>); আগে <code>pop</code> না করলে model retry করে আবার বুক করবে।</span></div>
+      </div>
+    </button>
   </div>
 </section>
 
-<!-- ================= CH 16 : ROADMAP + GLOSSARY ================= -->
-<section class="ch wrap" id="ch-16">
+<!-- ================= CH 17 : ROADMAP + GLOSSARY ================= -->
+<section class="ch wrap" id="ch-17">
   <div class="ch-head reveal">
-    <span class="ch-num">16</span>
+    <span class="ch-num">17</span>
     <div class="ch-titles">
       <p class="kick">Roadmap</p>
-      <h2 class="ch-title">Lesson 12 → 13, আর নামের চিটশিট</h2>
+      <h2 class="ch-title">Lesson 13, আর নামের চিটশিট</h2>
     </div>
     <span class="chip">পরের পথ</span>
   </div>
@@ -2753,8 +3069,8 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
       <div class="rm done"><span class="n">09</span><span class="l">prompt</span></div>
       <div class="rm done"><span class="n">10</span><span class="l">HTTP</span></div>
       <div class="rm done"><span class="n">11</span><span class="l">sign-in / auth</span></div>
-      <div class="rm next"><span class="n">12</span><span class="l">pass data tool → tool</span></div>
-      <div class="rm todo"><span class="n">13</span><span class="l">long-running</span></div>
+      <div class="rm done"><span class="n">12</span><span class="l">pass data tool → tool</span></div>
+      <div class="rm next"><span class="n">13</span><span class="l">long-running</span></div>
     </div>
   </div>
 
@@ -2781,7 +3097,7 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     <div class="gitem"><b>Description</b><span>Claude-এর UI — এটাই পড়ে tool বাছে ও নিয়ম মেনে।</span></div>
     <div class="gitem"><b>Annotation</b><span>Hint: read-only? destructive? — client-কে সতর্ক করে।</span></div>
     <div class="gitem"><b>stdio</b><span>Client spawn করা process, stdin/stdout-এ JSON-RPC।</span></div>
-    <div class="gitem"><b>Streamable HTTP</b><span>URL-ভিত্তিক transport — <code>localhost:8000/mcp</code>।</span></div>
+    <div class="gitem"><b>Streamable HTTP</b><span>URL-ভিত্তিক transport — <code>127.0.0.1:8000/mcp</code>।</span></div>
     <div class="gitem"><b>Mock API</b><span>Stdlib HTTP server — আসল booking system-এর প্রতিরূপ।</span></div>
     <div class="gitem"><b>Protocol era</b><span>Inspector-এর legacy vs modern মোড।</span></div>
     <div class="gitem"><b>Consent rule</b><span>Description-এ লেখা নিয়ম: মানুষ রাজি না হলে book নয়।</span></div>
@@ -2789,11 +3105,15 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     <div class="gitem"><b>AccessToken.subject</b><span>Verified user identity; <code>get_access_token()</code> দিয়ে tool-এ পড়া হয়।</span></div>
     <div class="gitem"><b>Resource binding</b><span><code>validate_token_resource=True</code>; token অন্য server-এ reuse আটকায়।</span></div>
     <div class="gitem"><b>Token separation</b><span>MCP-তে user OAuth token, downstream API-তে server-এর নিজের <code>BOOKING_API_KEY</code>।</span></div>
+    <div class="gitem"><b>Handle / Reference ID</b><span>Server-এ রাখা ডাটার ছোট unguessable চাবি (যেমন <code>hold_id</code>)।</span></div>
+    <div class="gitem"><b>TTL (Time-To-Live)</b><span>Handle কত সেকেন্ড বৈধ থাকবে (আমাদের hold-এ 300s)।</span></div>
+    <div class="gitem"><b>One-time consume</b><span>Write-এর আগেই handle <code>pop</code> করা, যাতে replay না হয়।</span></div>
+    <div class="gitem"><b>IDOR</b><span>অন্যের handle ID দিয়ে access চেষ্টা; <code>owner == token.subject</code> দিয়ে আটকানো হয়।</span></div>
   </div>
 </section>
 
 <footer class="foot wrap">
-  <p>সূত্র: rooms-mcp/rooms_mcp/ · dev/mock_booking_api.py · basic/lab · notes · Lesson 1–11 · SDK mcp[cli] 2.4.1 · 2026-12-29</p>
+  <p>সূত্র: rooms-mcp/rooms_mcp/ · dev/mock_booking_api.py · basic/lab · notes · Lesson 1–12 · SDK mcp[cli] 2.4.1 · 2026-12-29</p>
   <p>এক ফাইলেই পুরো journey — diagram, animation, quiz। পুরনো how-it-works-এর সব stage এখানে merge করা।</p>
 </footer>
 </main>
@@ -2833,26 +3153,63 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   var barFill = document.getElementById('barFill');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('#chapNav a'));
   var navSections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  const picker = document.getElementById('chapterPicker');
+  const strip = document.querySelector('.nav-scroll');
+  navSections.forEach(section => {
+    const number = section.querySelector('.ch-num').textContent;
+    picker.add(new Option(number + ' · ' + section.querySelector('h2').textContent, '#' + section.id));
+  });
+  picker.addEventListener('change', () => { location.hash = picker.value; });
+  const lessonLinks = document.querySelectorAll('.lesson-ribbon a');
+  document.querySelectorAll('.rm.done').forEach((item, i) => {
+    const link = document.createElement('a');
+    link.href = lessonLinks[i].hash;
+    link.className = item.className;
+    link.append(...item.childNodes);
+    item.replaceWith(link);
+  });
+  let activeChapter = -1;
   function onScroll() {
     var h = document.documentElement.scrollHeight - window.innerHeight;
     var p = h > 0 ? Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / h)) : 0;
     if (barFill) barFill.style.width = (p * 100).toFixed(1) + '%';
+    const target = Math.max(120, window.innerHeight * .28);
+    let index = navSections.length - 1;
+    while (index >= 0 && navSections[index].getBoundingClientRect().top > target) index--;
+    if (activeChapter === index) return;
+    activeChapter = index;
+    picker.selectedIndex = index + 1;
+    navLinks.forEach((a, i) => {
+      a.classList.toggle('active', i === index);
+      if (i === index) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    if (index < 0) { strip.scrollLeft = 0; return; }
+    const linkBox = navLinks[index].getBoundingClientRect(), bounds = strip.getBoundingClientRect();
+    if (linkBox.left < bounds.left || linkBox.right > bounds.right) {
+      strip.scrollLeft += linkBox.left - bounds.left + (linkBox.width - bounds.width) / 2;
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
-  if ('IntersectionObserver' in window && navSections.length) {
-    var spyObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          var on = a.getAttribute('href') === '#' + en.target.id;
-          a.classList.toggle('active', on);
-          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+
+  /* Start demonstrations where the reader can see them. */
+  document.querySelectorAll('.err-lanes, .mini3, .mock-grid, .layers, .gloss, .cheat-grid, .road').forEach(group => {
+    Array.from(group.children).forEach((el, i) => el.style.setProperty('--stagger', Math.min(i, 7) * 60 + 'ms'));
+  });
+  if ('IntersectionObserver' in window && !reduce) {
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        target.classList.toggle('offscreen', !isIntersecting);
+        target.querySelectorAll('svg').forEach(svg => {
+          if (!svg.querySelector('animateMotion') || !svg.pauseAnimations) return;
+          if (isIntersecting) svg.unpauseAnimations();
+          else svg.pauseAnimations();
         });
       });
-    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
-    navSections.forEach(function (s) { if (s) spyObs.observe(s); });
+    });
+    document.querySelectorAll('main > section').forEach(section => visibility.observe(section));
   }
 
   /* ---------- scroll reveal ---------- */
@@ -2862,7 +3219,7 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -20px 0px' });
     revealEls.forEach(function (el) { revealObs.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
@@ -2907,10 +3264,14 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   var stairNote = document.getElementById('stairNote');
   var stairLink = document.getElementById('stairLink');
   var stairPlayBtn = document.getElementById('stairPlay');
-  var stairIdx = 4, stairTimer = null, stairAuto = !reduce;
+  var stairIdx = 4, stairTimer = null, stairAuto = !reduce, stairsVisible = true;
   function setStair(i) {
     stairIdx = i;
-    stairEls.forEach(function (g) { g.classList.toggle('sel', +g.getAttribute('data-stage') === i); });
+    stairEls.forEach(function (g, j) {
+      g.classList.toggle('sel', j === i);
+      g.setAttribute('aria-pressed', j === i);
+    });
+    centerDiagram(stairEls[i]);
     if (climber) climber.setAttribute('transform', 'translate(' + climberPos[i][0] + ',' + climberPos[i][1] + ')');
     if (stairNote) {
       var tagEl = stairNote.querySelector('.contrib-tag');
@@ -2927,11 +3288,14 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   function scheduleStair() {
     if (stairTimer) clearInterval(stairTimer);
     stairTimer = null;
-    if (!stairAuto) return;
+    if (!stairAuto || !stairsVisible) return;
     stairTimer = setInterval(function () { setStair((stairIdx + 1) % 5); }, 4200);
   }
   stairEls.forEach(function (g) {
-    function pick() { setStair(+g.getAttribute('data-stage')); scheduleStair(); }
+    function pick() {
+      if (stairAuto) stairPlayBtn.click();
+      setStair(+g.getAttribute('data-stage'));
+    }
     g.addEventListener('click', pick);
     g.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
@@ -2948,6 +3312,20 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     });
   }
   if (stairAuto) scheduleStair();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      stairsVisible = entry.isIntersecting;
+      scheduleStair();
+    }).observe(stairs);
+  }
+
+  function centerDiagram(node) {
+    const viewport = node.closest('.stair-scroll, .svg-scroll');
+    if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return;
+    const box = node.getBoundingClientRect();
+    viewport.scrollBy({ left: box.left - viewport.getBoundingClientRect().left + (box.width - viewport.clientWidth) / 2,
+      behavior: reduce ? 'instant' : 'smooth' });
+  }
 
   /* ---------- ch 01 : hop focus ---------- */
   var HOP = {
@@ -2963,11 +3341,12 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   var hopNote = document.getElementById('hopNote');
   hopBtns.forEach(function (b) {
     b.addEventListener('click', function () {
-      hopBtns.forEach(function (x) { x.classList.toggle('active', x === b); });
+      hopBtns.forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
       var k = b.getAttribute('data-hop');
       if (netSvg) {
         if (k === 'all') netSvg.removeAttribute('data-focus');
         else netSvg.setAttribute('data-focus', k);
+        centerDiagram(netSvg.querySelector('.hop-' + k) || netSvg);
       }
       if (hopNote && HOP[k]) hopNote.innerHTML = HOP[k];
     });
@@ -2980,11 +3359,11 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
       pairs: [{ a: 'user', b: 'host', say: '“৬ জনের room দরকার — 2027-03-02, 10টা।”' }],
       note: '<b>ডাক ·</b> মানুষের প্রশ্ন। Host app (Claude Code) প্রশ্নটা নেয়।' },
     { tag: 'আবিষ্কার', actors: ['host', 'client', 'server'],
-      pairs: [{ a: 'host', b: 'server', via: 'client', method: 'tools/list', say: 'server নিজের পরিচয় দেয় — ২টা tool: <code>find_available_rooms</code>, <code>book_room</code> (নাম + description + inputSchema)।' }],
+      pairs: [{ a: 'host', b: 'server', via: 'client', method: 'tools/list', say: '৪টা tool আছে। সরাসরি booking-এর জন্য লাগবে <code>find_available_rooms</code>, <code>book_room</code>। পরে দেখবে <code>hold_room</code> আর <code>confirm_booking</code>।' }],
       note: '<b>আবিষ্কার ·</b> connect হওয়ার সময় একবার tools/list — Claude এখানেই শেখে কী কী করা যায়।' },
     { tag: 'পরামর্শ', actors: ['host', 'claude'],
       pairs: [
-        { a: 'host', b: 'claude', method: 'query + tools', say: 'user query + দুইটা tool-এর schema Claude API-তে যায়।' },
+        { a: 'host', b: 'claude', method: 'query + tools', say: 'তোমার প্রশ্ন আর tool-গুলোর schema Claude API-তে যায়।' },
         { a: 'claude', b: 'host', method: 'tool_use', say: '<code>find_available_rooms {day: "2027-03-02", hour: 10, people: 6}</code>' }
       ],
       note: '<b>পরামর্শ ·</b> Claude সিদ্ধান্ত নেয়: find_available_rooms ডাকবে, এই arguments দিয়ে।' },
@@ -3076,15 +3455,19 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
           seqBar.style.width = '100%';
         }
       }
-      if (!seqAuto || !seqInView || reduce) return;
+      if (!seqAuto || !seqInView) return;
       seqTimer = setTimeout(function () { renderSeq((seqIdx + 1) % SEQ.length); scheduleSeq(); }, 4200);
     }
-    function gotoSeq(i) { renderSeq(i); scheduleSeq(); }
+    function gotoSeq(i) {
+      if (seqAuto) seqPlay.click();
+      renderSeq(i);
+    }
 
     if (seqPrev) seqPrev.addEventListener('click', function () { gotoSeq((seqIdx - 1 + SEQ.length) % SEQ.length); });
     if (seqNext) seqNext.addEventListener('click', function () { gotoSeq((seqIdx + 1) % SEQ.length); });
     if (seqPlay) {
       seqPlay.textContent = seqAuto ? '⏸' : '▶';
+      seqPlay.classList.toggle('active', seqAuto);
       seqPlay.setAttribute('aria-pressed', seqAuto ? 'true' : 'false');
       seqPlay.addEventListener('click', function () {
         seqAuto = !seqAuto;
@@ -3109,9 +3492,7 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   /* ---------- ch 03 : primitives showcase ---------- */
   var primCards = Array.prototype.slice.call(document.querySelectorAll('.prim-card'));
   var primDemos = Array.prototype.slice.call(document.querySelectorAll('.demo'));
-  var primIdx = 'tool', primTimer = null, primAuto = !reduce, primUser = false;
   function setPrim(name) {
-    primIdx = name;
     primCards.forEach(function (c) {
       var on = c.getAttribute('data-prim') === name;
       c.classList.toggle('active', on);
@@ -3119,22 +3500,11 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     });
     primDemos.forEach(function (d) { d.classList.toggle('active', d.getAttribute('data-demo') === name); });
   }
-  function schedulePrim() {
-    if (primTimer) clearInterval(primTimer);
-    primTimer = null;
-    if (!primAuto || primUser || reduce) return;
-    primTimer = setInterval(function () {
-      setPrim({ tool: 'resource', resource: 'prompt', prompt: 'tool' }[primIdx]);
-    }, 6500);
-  }
   primCards.forEach(function (c) {
     c.addEventListener('click', function () {
-      primUser = true;
-      if (primTimer) clearInterval(primTimer);
       setPrim(c.getAttribute('data-prim'));
     });
   });
-  schedulePrim();
 
   /* ---------- ch 04 : anatomy tabs ---------- */
   var anatBtns = Array.prototype.slice.call(document.querySelectorAll('[data-anat]'));
@@ -3163,11 +3533,18 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
 
   /* ---------- ch 05 : error cards + face toggle ---------- */
   var errCards = Array.prototype.slice.call(document.querySelectorAll('.err-card'));
+  const responses = {
+    net: 'বুক হয়েছে কি না নিশ্চিত নই। আবার চেষ্টা করার আগে তুমি booking তালিকা দেখে নাও।',
+    '404': 'এই ID-তে রুম পেলাম না। ফাঁকা রুমের তালিকা থেকে সঠিক ID খুঁজছি।',
+    '4xx': 'এই উদাহরণে 409 মানে রুমটা আর ফাঁকা নেই। অন্য সময় দেখব?',
+    ok: 'Sunrise Hall বুক হয়েছে। ২ মার্চ ২০২৭, সকাল ১০টা থেকে ১১টা।'
+  };
   errCards.forEach(function (c) {
     c.addEventListener('click', function () {
-      var on = !c.classList.contains('sel');
-      errCards.forEach(function (x) { x.classList.remove('sel'); });
-      if (on) c.classList.add('sel');
+      errCards.forEach(function (x) { x.classList.toggle('sel', x === c); x.setAttribute('aria-pressed', x === c); });
+      const reply = document.getElementById('errorReply');
+      reply.textContent = 'Claude · “' + responses[c.dataset.err] + '”';
+      reply.style.borderColor = getComputedStyle(c).getPropertyValue('--cline');
     });
   });
   var faceBtns = Array.prototype.slice.call(document.querySelectorAll('[data-face]'));
@@ -3210,7 +3587,7 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
 
   /* ---------- ch 08 : trace runner ---------- */
   var traceBoard = document.getElementById('traceBoard');
-  var traceSteps = Array.prototype.slice.call(document.querySelectorAll('.tstep'));
+  var traceSteps = Array.prototype.slice.call(document.querySelectorAll('#traceSteps .tstep'));
   var traceNote = document.getElementById('traceNote');
   var traceBar = document.getElementById('traceBar');
   var traceRun = document.getElementById('traceRun');
@@ -3231,7 +3608,11 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     traceBoard.classList.toggle('filtered', n >= 4);
     traceBoard.classList.toggle('show-json', n >= 6);
     traceBoard.setAttribute('data-step', String(n));
-    traceSteps.forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-trace') === n); });
+    traceSteps.forEach(function (b) {
+      const active = +b.dataset.trace === n;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active);
+    });
     if (traceNote && TRACE_NOTES[n]) traceNote.innerHTML = TRACE_NOTES[n];
     if (traceBar) traceBar.style.width = Math.round(n / 6 * 100) + '%';
     if (n === 5) {
@@ -3255,7 +3636,7 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
       (function tick() {
         n += 1;
         if (n > 6) return;
-        traceTimer = setTimeout(function () { setTrace(n); tick(); }, 1250);
+        traceTimer = setTimeout(function () { setTrace(n); tick(); }, 2300);
       })();
     });
   }
@@ -3263,14 +3644,51 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   /* ---------- ch 09 : loop stations ---------- */
   var stations = Array.prototype.slice.call(document.querySelectorAll('.station'));
   var codepanes = Array.prototype.slice.call(document.querySelectorAll('.codepane'));
+  const loopRun = document.getElementById('loopRun');
+  const loopNote = document.getElementById('loopNote');
+  const loopPath = [
+    ['send', 'প্রশ্ন আর tool-এর তালিকা পাঠাল।'],
+    ['llm', 'রুম খুঁজতে বাইরের তথ্য লাগবে।'],
+    ['decide', 'stop_reason = tool_use। এখনো শেষ উত্তর আসেনি।'],
+    ['exec', 'Client tool চালিয়ে ফল messages-এ যোগ করল।'],
+    ['send', 'এবার একই প্রশ্নের সঙ্গে রুমের তালিকাও গেল।'],
+    ['llm', 'এখন উত্তর দেওয়ার মতো তথ্য আছে।'],
+    ['decide', 'এবার আর tool লাগছে না।'],
+    ['final', 'তুমি রুমের তালিকা পেলে। এই প্রশ্নের কাজ শেষ।']
+  ];
+  let loopTimer;
+  function stopLoop() {
+    clearTimeout(loopTimer);
+    loopTimer = null;
+    loopRun.textContent = '▶ একবার ঘুরে দেখো';
+  }
+  function runLoop(index) {
+    const [code, explanation] = loopPath[index];
+    setStation(code);
+    loopNote.textContent = `${index + 1} / ${loopPath.length} · ${explanation}`;
+    if (index === loopPath.length - 1) return stopLoop();
+    loopRun.textContent = '■ থামাও';
+    loopTimer = setTimeout(() => runLoop(index + 1), 3200);
+  }
+  loopRun.addEventListener('click', () => loopTimer ? stopLoop() : runLoop(0));
   function setStation(code) {
-    stations.forEach(function (s) { s.classList.toggle('sel', s.getAttribute('data-code') === code); });
+    stations.forEach(function (s) {
+      const selected = s.dataset.code === code;
+      s.classList.toggle('sel', selected);
+      s.setAttribute('aria-pressed', selected);
+      if (selected) centerDiagram(s);
+    });
     codepanes.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-code') === code); });
   }
   stations.forEach(function (s) {
-    s.addEventListener('click', function () { setStation(s.getAttribute('data-code')); });
+    function selectStation() {
+      stopLoop();
+      setStation(s.dataset.code);
+      loopNote.textContent = s.getAttribute('aria-label');
+    }
+    s.addEventListener('click', selectStation);
     s.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStation(s.getAttribute('data-code')); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStation(); }
     });
   });
 
@@ -3311,7 +3729,11 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
   var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('.scope'));
   scopeBtns.forEach(function (s) {
     s.addEventListener('click', function () {
-      scopeBtns.forEach(function (x) { x.classList.toggle('sel', x === s); });
+      scopeBtns.forEach(function (x) { x.classList.toggle('sel', x === s); x.setAttribute('aria-pressed', x === s); });
+      const scope = '--scope ' + s.dataset.scope;
+      document.querySelector('[data-tok="scope"]').textContent = scope;
+      TOK.scope = [scope, s.querySelector('span').textContent];
+      document.querySelector('[data-tok="scope"]').click();
     });
   });
   var TOK = {
@@ -3357,81 +3779,242 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     });
   });
 
-  /* ---------- ch 12 : auth flow stepper ---------- */
-  var authStepBtns = Array.prototype.slice.call(document.querySelectorAll('#authSteps .tstep'));
-  var authStage = document.getElementById('authStage');
-  var authNote = document.getElementById('authNote');
-  var authBar = document.getElementById('authBar');
-  var authRun = document.getElementById('authRun');
-  var AUTH_STEPS = {
-    1: {
-      stage: '<span class="achip client">Client</span><span class="mcode">POST /mcp (no token)</span><span class="arr">→</span><span class="achip server">MCPServer</span><span class="arr">→</span><span class="chip red">401 Unauthorized</span><span class="mcode">WWW-Authenticate: /.well-known/oauth-protected-resource</span>',
-      note: '<b>401 Gate ·</b> Token ছাড়া <code>/mcp</code> ডাকলে SDK-র auth middleware আগেই আটকায়। Response-এ <code>WWW-Authenticate</code> header বলে দেয় metadata কোথায়।'
-    },
-    2: {
-      stage: '<span class="achip client">Client</span><span class="mcode">GET /.well-known/oauth-protected-resource</span><span class="arr">→</span><span class="achip server">MCPServer</span><span class="arr">→</span><span class="chip violet">issuer · /authorize · /token · /register</span>',
-      note: '<b>Discovery ·</b> Client server-এর metadata পড়ে জেনে নেয় issuer (<code>http://127.0.0.1:8000/</code>) আর OAuth endpoint-গুলো কোথায়।'
-    },
-    3: {
-      stage: '<span class="achip client">Client</span><span class="mcode">POST /register</span><span class="arr">→</span><span class="achip server">register_client()</span><span class="arr">→</span><span class="chip teal">client_id ✓</span>',
-      note: '<b>Register ·</b> <code>ClientRegistrationOptions(enabled=True)</code> থাকায় client নিজে register করে <code>client_id</code> পায়।'
-    },
-    4: {
-      stage: '<span class="achip client">Client</span><span class="mcode">GET /authorize?code_challenge=…&amp;resource=…/mcp</span><span class="arr">→</span><span class="achip server">authorize()</span><span class="arr">→</span><span class="chip green">code · subject=soyaib@company.com</span>',
-      note: '<b>Authorize + PKCE ·</b> <code>InMemoryOAuthProvider.authorize()</code> <code>AuthorizationCode</code> বানায় — সাথে <code>code_challenge</code>, <code>resource</code>, ও <code>subject=TEST_USER</code>।'
-    },
-    5: {
-      stage: '<span class="achip client">Client</span><span class="mcode">POST /token {code, code_verifier}</span><span class="arr">→</span><span class="achip server">exchange_authorization_code()</span><span class="arr">→</span><span class="chip green">AccessToken + RefreshToken</span>',
-      note: '<b>Token Exchange ·</b> SDK <code>code_verifier</code> মিলিয়ে দেখে, তারপর provider resource-bound <code>AccessToken</code> (TTL 1h) ও <code>RefreshToken</code> (TTL 1d) দেয়।'
-    },
-    6: {
-      stage: '<span class="achip client">Client</span><span class="mcode">Authorization: Bearer &lt;token&gt;</span><span class="arr">→</span><span class="achip server">book_room → token.subject</span><span class="arr">→</span><span class="achip api">POST /bookings (BOOKING_API_KEY)</span><span class="chip green">201 ✓</span>',
-      note: '<b>Authorized Call ·</b> <code>validate_token_resource=True</code> token যাচাই করে। <code>book_room</code> <code>get_access_token().subject</code> নিয়ে <code>BOOKING_API_KEY</code> দিয়ে Mock API ডাকে।'
-    }
+  /* Chapters 12–13: a row is a complete exchange, including its reply. */
+  const actors = {
+    client: ['MCP client', 'Claude app', 'M3 4h18v13H3z M8 21h8 M12 17v4 M3 8h18'],
+    server: ['MCP server', 'rooms', 'M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2'],
+    oauth: ['OAuth', 'provider', 'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3'],
+    store: ['HoldStore', 'memory', 'M3 6Q12 0 21 6V18Q12 24 3 18Z M3 6Q12 12 21 6 M3 12Q12 18 21 12'],
+    api: ['Booking', 'Mock API', 'M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4 M8 15l3 3 5-5']
   };
-  var authTimer = null, authPlaying = false;
-  function stopAuthFlow() {
-    authPlaying = false;
-    if (authTimer) { clearTimeout(authTimer); authTimer = null; }
-    if (authRun) authRun.textContent = '▶ চালাও';
-  }
-  function setAuthStep(n) {
-    var d = AUTH_STEPS[n];
-    if (!d) return;
-    authStepBtns.forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-auth') === n); });
-    if (authStage) authStage.innerHTML = d.stage;
-    if (authNote) authNote.innerHTML = d.note;
-    if (authBar) authBar.style.width = Math.round(n / 6 * 100) + '%';
-  }
-  authStepBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      stopAuthFlow();
-      setAuthStep(+b.getAttribute('data-auth'));
-    });
-  });
-  if (authRun) {
-    authRun.addEventListener('click', function () {
-      if (authPlaying) {
-        stopAuthFlow();
-        return;
-      }
-      stopAuthFlow();
-      authPlaying = true;
-      authRun.textContent = '⏹ থামাও';
-      setAuthStep(1);
-      var n = 1;
-      (function tick() {
-        n += 1;
-        if (n > 6) {
-          authTimer = setTimeout(stopAuthFlow, 1350);
-          return;
-        }
-        authTimer = setTimeout(function () { setAuthStep(n); tick(); }, 1350);
-      })();
-    });
-  }
+  const booking = {
+    from: 'server', to: 'api', label: 'POST /bookings', title: 'এবার booking তৈরি হলো',
+    note: 'রুম আর সময়ের সঙ্গে যায় token থেকে পাওয়া নাম। Booking API-তে user-এর token যায় না। API নিজের তালিকায় booking লিখে 201 ফেরায়।',
+    request: 'room_id: 1 · 2027-03-02 · 10:00\nbooked_by: soyaib@company.com',
+    reply: '201 Created', state: 'Sunrise Hall · booked'
+  };
+  const result = {
+    from: 'server', to: 'client', label: 'booked: true', title: 'তুমি কী দেখবে?',
+    note: 'MCP client ফলটা Claude-কে দেয়। Claude জানায়, “Sunrise Hall বুক হয়েছে। ২ মার্চ, সকাল ১০টা থেকে ১১টা।”',
+    request: 'tools/call → result', reply: 'booked: true · room_id: 1\n2027-03-02 · 10:00', state: 'Booking ✓', oneWay: true
+  };
+  const authPath = [
+    { from: 'client', to: 'server', label: '401 · /mcp', title: 'Token নেই, তাই 401',
+      note: 'Client প্রথমবার সংযোগ চাইছে। SDK দরজায় আটকে দেয়। তবে উত্তরের header-এ বলে দেয় অনুমতি পাওয়ার তথ্য কোথায় আছে। এখনো কোনো tool চলেনি।',
+      request: 'POST /mcp · initialize', reply: '401 Unauthorized\nWWW-Authenticate: Bearer …', state: 'Client · token নেই' },
+    { from: 'client', to: 'server', label: 'Metadata', title: 'অনুমতি কে দেবে?',
+      note: 'Client header-এর resource_metadata ঠিকানায় যায়। এই server-এর resource হলো /mcp। উত্তরে পাওয়া যায় কোন OAuth server থেকে token নিতে হবে।',
+      request: 'GET /.well-known/oauth-protected-resource/mcp', reply: 'authorization_servers:\nhttp://127.0.0.1:8000/', state: 'Issuer পাওয়া গেছে' },
+    { from: 'client', to: 'oauth', label: 'Discover', title: 'কোথায় কী পাঠাব?',
+      note: 'এবার client OAuth server-এর নিজের metadata পড়ে। আগের ধাপে পেয়েছিল server-এর ঠিকানা। এবার পেল তিনটি কাজের আলাদা পথ।',
+      request: 'GET /.well-known/oauth-authorization-server', reply: '/register · /authorize · /token', state: '৩টি endpoint' },
+    { from: 'client', to: 'oauth', label: 'Register', title: 'App আর user আলাদা',
+      note: 'এখানে নতুন app নিজেকে register করতে পারে। কোথায় উত্তর পাঠাতে হবে তাও জানায়। client_id দিয়ে app চেনা যায়, তোমাকে নয়।',
+      request: 'POST /register\nclient_name · redirect_uris', reply: '201 Created · client_id', state: 'Client · client_id' },
+    { from: 'client', to: 'oauth', label: 'Authorize', title: 'এখন শুধু code',
+      note: 'PKCE-তে client একটি গোপন verifier রেখে তার থেকে বানানো challenge পাঠায়। এখানে login পর্দা নেই। Test provider নির্দিষ্ট user ধরে redirect করে।',
+      request: 'GET /authorize\ncode_challenge · resource=/mcp', reply: '302 → callback?code=…&state=…', state: 'Code · ৫ মিনিট' },
+    { from: 'client', to: 'oauth', label: 'Token', title: 'Code দিয়ে token নাও',
+      note: 'Client এবার verifier পাঠায়। SDK আগের challenge-এর সঙ্গে মিলিয়ে দেখে। মিললে provider একবারের code সরিয়ে token দেয়।',
+      request: 'POST /token\ncode + code_verifier', reply: 'access_token · 1h\nrefresh_token · 1d', state: 'Client · access token ✓' },
+    { from: 'client', to: 'server', label: 'book_room', title: 'নামটা পেল কোথায়?',
+      note: 'সংযোগ তৈরি হলে client তোমার সম্মতিতে book_room ডাকে। SDK token ও তার resource যাচাই করে। Tool নাম নেয় token.subject থেকে, arguments থেকে নয়।',
+      request: 'POST /mcp · tools/call\nAuthorization: Bearer …', reply: 'subject: soyaib@company.com', state: 'MCP · পরিচয় মিলেছে', oneWay: true },
+    booking, result
+  ];
+  const authCases = {
+    ok: authPath,
+    invalid: [...authPath.slice(0, 6), {
+      from: 'client', to: 'server', label: '401 · token', title: 'Tool পর্যন্ত পৌঁছাল না',
+      note: 'অচেনা বা মেয়াদ পেরোনো token SDK গ্রহণ করে না। Client-কে বৈধ token নিতে হবে। Booking API-তে কোনো request যায়নি।',
+      request: 'POST /mcp · invalid token', reply: '401 Unauthorized', state: 'Booking হয়নি', error: true }],
+    subject: [...authPath.slice(0, 6), {
+      from: 'client', to: 'server', label: 'ToolError', title: 'Token আছে, পরিচয় নেই',
+      note: 'ধরো provider বৈধ token দিয়েছে, কিন্তু subject দেয়নি। এবার SDK পেরিয়েও book_room নিজেই থামে। আমাদের test provider সাধারণত subject দেয়।',
+      request: 'book_room · subject = None', reply: 'ToolError: Sign in required to book a room.', state: 'Booking হয়নি', error: true }]
+  };
 
-  /* ---------- ch 13 : goal matrix reveal ---------- */
+  const holdPath = [
+    { from: 'client', to: 'server', label: 'hold_room', title: 'রুমটা মনে রাখো',
+      note: 'তুমি Sunrise Hall বেছেছ। Claude-এর client রুমের ID, দিন আর ঘণ্টা পাঠায়। Server আগের অধ্যায়ের মতো token থেকে মালিকের পরিচয় নেয়।',
+      request: 'hold_room · room_id: 1\nday: 2027-03-02 · hour: 10', reply: 'owner: soyaib@company.com', state: 'HoldStore · খালি', oneWay: true },
+    { from: 'server', to: 'api', label: 'Availability', title: 'এই মুহূর্তে ফাঁকা?',
+      note: 'প্রথমে রুমের তালিকা, তারপর ওই দিনের booking পড়ে। সকাল ১০টায় রুম ২ বুক করা। রুম ১ এখনো ফাঁকা। কোনো booking লেখা হয়নি।',
+      request: 'GET /rooms\nGET /bookings?day=2027-03-02', reply: 'room 1 · available', state: 'HoldStore · খালি' },
+    { from: 'server', to: 'store', label: 'create()', title: 'রশিদের পেছনে কী থাকে?',
+      note: 'Server নিজের memory-তে রুম, দিন, ঘণ্টা, মালিক আর মেয়াদ রাখে। ছোট করে দেখানো hold_9f2a… হলো সেই তথ্যের চাবি। এখানে কোনো DB নেই।',
+      request: 'Hold(room_id=1, day=2027-03-02,\n     hour=10, owner=soyaib@…)', reply: 'hold_id: hold_9f2a…', state: '১টি hold · ৫:০০ বাকি', ttl: 300 },
+    { from: 'server', to: 'client', label: 'hold_id', title: 'Claude কী পেল?',
+      note: 'Client রশিদের সঙ্গে রুম ও সময়ের সারাংশ পায়। মালিকের নাম আর মেয়াদ শেষের অভ্যন্তরীণ হিসাব server-এই থাকে। এবার তোমার সম্মতির অপেক্ষা।',
+      request: 'hold_room → result', reply: 'hold_9f2a… · expires_in: 300\nroom 1 · 2027-03-02 · 10:00', state: '১টি hold · ৫:০০ বাকি', ttl: 300, oneWay: true },
+    { from: 'client', to: 'server', label: 'Confirm', title: '৩ মিনিট পর তুমি বললে “হ্যাঁ”',
+      note: 'এবার confirm_booking-এর একটাই argument। রুম আর ঘণ্টা নতুন করে পাঠাতে হয় না। HTTP request-এর token থেকে আবার মালিক চেনা হয়।',
+      request: 'confirm_booking({\n  "hold_id": "hold_9f2a…"\n})', reply: 'subject: soyaib@company.com', state: '১টি hold · ২:০০ বাকি', ttl: 120, oneWay: true },
+    { from: 'server', to: 'store', label: 'take()', title: 'এক রশিদ একবারই',
+      note: 'মালিক মিললে take() রশিদ সরায়, তারপর মেয়াদ দেখে। সময় আছে, তাই সেভ করা তথ্য দিয়ে এবার booking করা যাবে। দ্বিতীয়বার একই রশিদ আর মিলবে না।',
+      request: 'take(hold_id, subject)', reply: 'owner ✓ → pop → TTL ✓\nroom 1 · 2027-03-02 · 10:00', state: 'HoldStore · খালি', ttl: 0 },
+    booking, result
+  ];
+  const holdFailure = {
+    from: 'server', to: 'store', label: 'take() ✕', request: 'take(hold_id, subject)',
+    reply: 'HoldNotFound → ToolError\nHold not found or expired.', error: true
+  };
+  const holdCases = {
+    ok: holdPath,
+    expired: [...holdPath.slice(0, 4), {
+      ...holdPath[4], title: '৬ মিনিট পর তুমি বললে “হ্যাঁ”', note: 'রশিদটা চ্যাটে দেখা যাচ্ছে। কিন্তু তার মেয়াদ ছিল ৫ মিনিট। Server এবার নিজের ঘড়ি দেখে সিদ্ধান্ত নেবে।', state: 'মেয়াদ শেষ', ttl: 0
+    }, { ...holdFailure, title: 'সময় পেরিয়ে গেছে', note: 'Server পুরনো রশিদ দিয়ে booking করে না। আবার রুম খুঁজে নতুন hold বানাতে হবে।', state: 'HoldStore · খালি', ttl: 0 }],
+    owner: [...holdPath.slice(0, 4), {
+      ...holdPath[4], title: 'ধরো, অন্য user ডাকল', note: 'দুই user থাকলে কী হতো, এই উদাহরণে সেটাই দেখছ। রশিদ এক, কিন্তু নতুন request-এর subject আলাদা।', reply: 'subject: other@example.com'
+    }, { ...holdFailure, title: 'আসল রশিদ রয়ে গেল', note: 'মালিক মেলেনি। তাই pop হয়নি। অন্য user জানতে পারে না রশিদটা কার। আসল মালিক এখনো confirm করতে পারে।', state: '১টি hold · অক্ষত', ttl: 120 }],
+    restart: [...holdPath.slice(0, 4), {
+      ...holdPath[4], title: 'Server আবার চালু হলো', note: 'আবার sign in করার পর client আগের রশিদ পাঠাল। নতুন process-এর memory খালি।', state: 'HoldStore · খালি', ttl: 0
+    }, { ...holdFailure, title: 'পুরনো রশিদ নেই', note: 'একই user হলেও আগের process-এর hold আর নেই। আবার availability দেখে নতুন hold নাও।', state: 'HoldStore · খালি' }],
+    replay: [...holdPath, { ...holdPath[4], label: 'Confirm × 2', title: 'আবার একই রশিদ', note: 'প্রথম booking সফল হয়েছে। একই রশিদ দিয়ে আবার confirm করা হলো।', state: 'HoldStore · খালি', ttl: 0 },
+      { ...holdFailure, title: 'দ্বিতীয় POST গেল না', note: 'প্রথমবারই রশিদ সরানো হয়েছে। তাই এবার take() ব্যর্থ। আগের booking ঠিকই আছে।', state: 'Booking · ১টি' }],
+    conflict: [...holdPath.slice(0, 6), { ...booking, label: '409 Conflict', title: 'ইতিমধ্যে অন্য কেউ বুক করেছে',
+      note: 'রশিদ বৈধ ছিল। কিন্তু hold_room রুম আটকে রাখেনি। Booking API এখন 409 দেয়। নতুন করে ফাঁকা রুম খোঁজো।', reply: '409 Conflict → ToolError', state: 'রুমটি আর ফাঁকা নেই', error: true }],
+    uncertain: [...holdPath.slice(0, 6), { ...booking, label: 'Timeout', title: 'Booking হয়েছে কি না অজানা',
+      note: 'Request যাওয়ার পর সংযোগ বিচ্ছিন্ন। রশিদ ইতিমধ্যে সরানো হয়েছে। আবার booking না করে আগে মানুষকে ফল যাচাই করতে বলো।', reply: 'BookingUncertain → ToolError\nDo not retry.', state: 'ফল অজানা', error: true, oneWay: true }]
+  };
+
+  function mountFlow(id, lanes, cases) {
+    const panel = document.getElementById(id + 'Flow');
+    const scenario = panel.querySelector('select');
+    const find = selector => panel.querySelector(selector);
+    const headers = lanes.map(key => {
+      const [name, sub, icon] = actors[key];
+      return `<div class="participant ${key}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg>
+        <b>${name}</b><small>${sub}</small></div>`;
+    }).join('');
+    panel.insertAdjacentHTML('beforeend', `
+      <div class="flow-grid">
+        <div class="sequence">
+          <div class="participants">${headers}</div>
+          <div class="exchanges" id="${id}Steps" role="group" aria-label="ধাপে ধাপে আদান-প্রদান"></div>
+        </div>
+        <div class="flow-aside">
+          <div class="flow-controls">
+            <button class="ctl" type="button" data-prev aria-label="আগের ধাপ">←</button>
+            <button class="btn sm" type="button" id="${id}Run">▶ চালাও</button>
+            <button class="ctl" type="button" data-next aria-label="পরের ধাপ">→</button>
+            <button class="ctl" type="button" data-reset aria-label="প্রথম ধাপে ফিরো" title="প্রথম ধাপে ফিরো">↺</button>
+            <select class="speed" aria-label="চালানোর গতি"><option value="8000">0.5×</option><option value="4000" selected>1×</option><option value="2000">2×</option></select>
+          </div>
+          <div class="pbar"><i id="${id}Bar"></i></div>
+          <div class="flow-detail" id="${id}Stage" aria-live="polite" aria-atomic="true">
+            <div class="flow-count"></div>
+            <h4></h4><p id="${id}Note"></p>
+            <div class="wire"><b>পাঠাল</b><code></code><b>ফল</b><code></code></div>
+            <div class="snapshot"><strong></strong><meter min="0" max="300" aria-label="রশিদের বাকি সময়, সেকেন্ড"></meter></div>
+          </div>
+        </div>
+      </div>`);
+    const rows = find('.exchanges'), detail = find('.flow-detail');
+    const play = find('.btn'), prev = find('[data-prev]'), next = find('[data-next]');
+    const speed = find('.speed'), meter = find('meter');
+    const participants = panel.querySelectorAll('.participant');
+    let path, current = 0, timer = null;
+
+    function pause() {
+      clearTimeout(timer);
+      timer = null;
+      play.textContent = current === path.length - 1 ? '↻ আবার' : '▶ চালাও';
+    }
+    function show(index) {
+      current = index;
+      const step = path[index];
+      Array.from(rows.children).forEach((row, i) => {
+        row.classList.toggle('passed', i < index);
+        row.setAttribute('aria-pressed', i === index);
+      });
+      participants.forEach((el, i) => el.classList.toggle('engaged', [step.from, step.to].includes(lanes[i])));
+      find('.flow-count').textContent = `${index + 1} / ${path.length}  ·  ${actors[step.from][0]} → ${actors[step.to][0]}`;
+      find('h4').textContent = step.title;
+      find('.flow-detail p').textContent = step.note;
+      find('.wire code').textContent = step.request;
+      find('.wire code:last-child').textContent = step.reply;
+      find('.snapshot strong').textContent = step.state;
+      meter.hidden = step.ttl === undefined;
+      meter.value = step.ttl || 0;
+      detail.classList.toggle('failed', !!step.error);
+      find('.pbar i').style.width = (index + 1) / path.length * 100 + '%';
+      prev.disabled = index === 0;
+      next.disabled = index === path.length - 1;
+      if (!reduce && detail.animate) {
+        detail.animate([{ opacity: .55, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], 260);
+      }
+      if (!timer || next.disabled) pause();
+    }
+    function jump(index) {
+      pause();
+      show(index);
+    }
+    function frameDiagram() {
+      const grid = find('.flow-grid');
+      const box = grid.getBoundingClientRect();
+      if (box.top < 64 || box.top + Math.min(box.height, 575) > window.innerHeight) {
+        grid.scrollIntoView({ block: 'start', behavior: reduce ? 'instant' : 'smooth' });
+      }
+    }
+    function buildPath() {
+      path = cases[scenario.value];
+      rows.replaceChildren();
+      path.forEach((step, i) => {
+        const a = lanes.indexOf(step.from), b = lanes.indexOf(step.to);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'exchange' + (step.error ? ' rejected' : '');
+        row.style.setProperty('--start', (12.5 + Math.min(a, b) * 25) + '%');
+        row.style.setProperty('--span', Math.abs(a - b) * 25 + '%');
+        row.setAttribute('aria-label', `${i + 1}. ${actors[step.from][0]} → ${actors[step.to][0]}: ${step.label}`);
+        row.innerHTML = `<span class="serial">${String(i + 1).padStart(2, '0')}</span>
+          <span class="message">${step.label}</span>
+          <span class="trip ${a > b ? 'reverse' : ''}"><i></i>${step.oneWay ? '' : '<i class="reply"></i>'}</span>`;
+        row.addEventListener('click', () => { jump(i); frameDiagram(); });
+        rows.append(row);
+      });
+      jump(0);
+    }
+    function schedule() {
+      clearTimeout(timer);
+      play.textContent = 'Ⅱ থামাও';
+      timer = setTimeout(() => {
+        show(current + 1);
+        if (!next.disabled) schedule();
+      }, Number(speed.value));
+    }
+    play.addEventListener('click', () => {
+      if (timer) return pause();
+      if (next.disabled) show(0);
+      frameDiagram();
+      if (!reduce) {
+        const trip = rows.children[current].querySelector('.trip');
+        trip.replaceWith(trip.cloneNode(true));
+      }
+      schedule();
+    });
+    prev.addEventListener('click', () => jump(current - 1));
+    next.addEventListener('click', () => jump(current + 1));
+    find('[data-reset]').addEventListener('click', () => jump(0));
+    speed.addEventListener('change', () => { if (timer) schedule(); });
+    scenario.addEventListener('change', () => {
+      buildPath();
+      const fork = path.findIndex((step, i) => step !== cases.ok[i]);
+      if (fork >= 0) jump(fork);
+      if (window.innerWidth <= 900) frameDiagram();
+    });
+    buildPath();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause(); }).observe(panel);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  }
+  mountFlow('auth', ['client', 'server', 'oauth', 'api'], authCases);
+  mountFlow('hold', ['client', 'server', 'store', 'api'], holdCases);
+
+  /* ---------- ch 14 : goal matrix reveal ---------- */
   var goalMatrix = document.getElementById('goalMatrix');
   if (goalMatrix) {
     if ('IntersectionObserver' in window && !reduce) {
@@ -3444,17 +4027,21 @@ api = BookingApiClient(settings.booking_api_url, settings.booking_api_key)</code
     }
   }
 
-  /* ---------- ch 15 : quiz flip cards ---------- */
+  /* ---------- ch 16 : quiz flip cards ---------- */
   var flips = Array.prototype.slice.call(document.querySelectorAll('.flip'));
   var quizCount = document.getElementById('quizCount');
   function updateQuizCount() {
     var n = flips.filter(function (f) { return f.classList.contains('flipped'); }).length;
     if (quizCount) quizCount.textContent = 'খোলা হয়েছে ' + n + ' / ' + flips.length;
+    document.querySelector('.quiz-progress i').style.width = n / flips.length * 100 + '%';
   }
   flips.forEach(function (f) {
+    f.querySelector('.flip-back').setAttribute('aria-hidden', 'true');
     f.addEventListener('click', function () {
       var on = !f.classList.contains('flipped');
       f.classList.toggle('flipped', on);
+      f.querySelector('.flip-front').setAttribute('aria-hidden', on);
+      f.querySelector('.flip-back').setAttribute('aria-hidden', !on);
       f.setAttribute('aria-pressed', on ? 'true' : 'false');
       updateQuizCount();
     });
