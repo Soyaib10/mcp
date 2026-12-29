@@ -134,10 +134,15 @@ code { font: 500 .86em var(--font-mono); background: var(--surface-2); padding: 
   position: sticky; top: 0; z-index: 10; display: flex; align-items: stretch; height: var(--header);
   background: var(--bg); border-bottom: 1px solid var(--line);
 }
+.brand-row {
+  display: flex; align-items: center; gap: 4px; flex: none;
+  width: var(--rail); padding: 0 10px 0 26px;
+  border-right: 1px solid var(--line);
+}
 .brand {
-  width: var(--rail); flex: none; display: flex; align-items: center; gap: 11px;
-  border-right: 1px solid var(--line); color: var(--fg); text-decoration: none;
-  font: 700 22px/1 var(--font-display); padding-left: 26px; letter-spacing: -.6px;
+  flex: none; display: flex; align-items: center; gap: 11px;
+  color: var(--fg); text-decoration: none;
+  font: 700 22px/1 var(--font-display); letter-spacing: -.6px;
 }
 .brand b { font-size: 24px; color: var(--accent); }
 .toolbar, .crumbs { display: flex; align-items: center; gap: 14px; min-width: 0; }
@@ -290,7 +295,6 @@ body:has(dialog[open], .enlarged, #shade:not([hidden])) { overflow: hidden; }
 #insight b { color: var(--fg); font-weight: 600; }
 #story.enlarged { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow: auto; margin: 0; padding: 24px max(18px, (100vw - min(1420px, 175vh))/2); }
 @media (max-width: 1150px) {
-  :root { --rail: 246px; }
   main { padding-inline: 3vw; }
   #chapNav { padding-inline: 10px; }
   #chapNav a { font-size: 14.5px; gap: 10px; }
@@ -299,7 +303,8 @@ body:has(dialog[open], .enlarged, #shade:not([hidden])) { overflow: hidden; }
   :root { --header: 64px; --rail: min(284px, 86vw); }
   #sidebar:not([hidden]) ~ main { margin-left: 0; }
   .crumbs { display: none; }
-  .brand { position: absolute; left: 60px; top: 50%; transform: translateY(-50%); width: auto; padding: 0; font-size: 19px; border: 0; gap: 6px; }
+  .brand-row { width: auto; padding: 0 8px 0 12px; border: 0; }
+  .brand { font-size: 19px; gap: 6px; }
   .brand svg { width: 32px; }
   .brand b { font-size: 21px; }
   .toolbar { padding-inline: 12px; gap: 7px; }
@@ -316,7 +321,7 @@ body:has(dialog[open], .enlarged, #shade:not([hidden])) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   main { padding: 23px 15px 40px; }
-  .brand { left: 50px; }
+  .brand-row { padding-left: 8px; }
   .toolbar { gap: 2px; padding: 0 6px; }
   #dictionary { font-size: 0; gap: 0; }
   .ch h1 { font-size: clamp(27px, 7.8vw, 34px); }
@@ -1361,22 +1366,25 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
     <symbol id="i-plug" viewBox="0 0 24 24"><path d="m13 8 5-5m-1 9 5-5M10 6l9 9m-8-8-4 4a5 5 0 0 0 7 7l4-4M3 22l5-5"/></symbol>
     <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="6"/><path d="m12 11 9-9m-4 4 4 4m-7-1 2 2M7 16h.1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V7"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-4 9 3 3 5-5"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
     <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.01"/></symbol>
   </defs>
 </svg>
 <header class="topbar">
-  <a class="brand" href="#ch-00">
-    <svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40">
-      <path fill="#714cf4" d="M2 10q9 0 17 7v20Q13 32 2 31Zm36 0q-9 0-17 7v20q6-5 17-6Z"/>
-      <path fill="#aa95ff" d="M6 5q9 2 13 10Q13 9 6 9ZM34 5q-9 2-13 10 6-6 13-6Z"/>
-      <path fill="#744aff" d="M20 0q.9 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6"/>
-    </svg>
-    <span>MCP <b>পাঠশালা</b></span>
-  </a>
-  <div class="toolbar">
+  <div class="brand-row">
+    <a class="brand" href="#ch-00">
+      <svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40">
+        <path fill="#714cf4" d="M2 10q9 0 17 7v20Q13 32 2 31Zm36 0q-9 0-17 7v20q6-5 17-6Z"/>
+        <path fill="#aa95ff" d="M6 5q9 2 13 10Q13 9 6 9ZM34 5q-9 2-13 10 6-6 13-6Z"/>
+        <path fill="#744aff" d="M20 0q.9 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6"/>
+      </svg>
+      <span>MCP <b>পাঠশালা</b></span>
+    </a>
     <button id="menu" class="plain" aria-label="অধ্যায়ের তালিকা" aria-controls="sidebar" aria-expanded="true"><svg class="ic"><use href="#i-panel"/></svg></button>
+  </div>
+  <div class="toolbar">
     <div class="crumbs"><span id="groupName"></span><svg class="ic"><use href="#i-chevron"/></svg><strong id="chapterName"></strong></div>
     <button id="dictionary" class="plain" aria-haspopup="dialog"><svg class="ic"><use href="#i-book"/></svg>শব্দকোষ</button>
     <span class="divider"></span>
@@ -1387,7 +1395,7 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
 <aside id="sidebar" aria-label="পাঠসূচি">
   <div class="progress-top">
     <div>তোমার অগ্রগতি <strong id="readCount"></strong></div>
-    <progress id="readProgress" aria-label="শেষ করা অধ্যায়" value="0" max="18"></progress>
+    <progress id="readProgress" aria-label="শেষ করা অধ্যায়" value="0" max="19"></progress>
   </div>
   <nav id="chapNav" aria-label="অধ্যায়"></nav>
 </aside>
@@ -1696,6 +1704,7 @@ details.gotcha[open], details.fold[open] { border-color: var(--accent-line); }
       <a class="lrib" href="#ch-11"><b>10</b>HTTP</a>
       <a class="lrib" href="#ch-12"><b>11</b>Auth</a>
       <a class="lrib" href="#ch-13"><b>12</b>State</a>
+      <a class="lrib" href="#ch-14"><b>13</b>Progress</a>
     </div>
   </div>
   </details>
@@ -2942,10 +2951,144 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
   </details>
 </section>
 
-<!-- ================= CH 14 : SECURITY + GOAL ================= -->
+<!-- ================= CH 14 : PROGRESS · LESSON 13 ================= -->
 <section class="ch wrap" id="ch-14">
   <div class="ch-head reveal">
     <span class="ch-num">14</span>
+    <div class="ch-titles">
+      <p class="kick">Progress · Lesson 13</p>
+      <h2 class="ch-title">Long-running tool আর Progress</h2>
+    </div>
+    <span class="chip">report_progress</span>
+  </div>
+  <p class="lead reveal">কাজ ধীরে চললে Claude অপেক্ষা করে। অনেকক্ষণ কোনো খবর না এলে timeout। উপায়: <code>ctx.report_progress()</code> — প্রতিটা update idle timer রিসেট করে। নিচের flow চালিয়ে দেখো।</p>
+
+  <div class="viz walkthrough reveal" id="progressFlow" style="--flow: var(--c-teal); --wash: var(--c-teal-bg);">
+    <div class="flow-heading">
+      <h3>১ · Progress update — idle timer রিসেট</h3>
+      <label>উদাহরণ
+        <select aria-label="Progress উদাহরণ বাছো">
+          <option value="ok">progress সহ — কাজ শেষ</option>
+          <option value="timeout">update নেই — ৫ মিনিটে কাটা</option>
+          <option value="app">Claude app — ৪ মিনিট total</option>
+          <option value="block">slow sync — server আটকে</option>
+        </select>
+      </label>
+    </div>
+    <p class="small"><strong>Idle timeout মানে চুপ থাকার সীমা।</strong> HTTP-তে ৩০০s, stdio-তে ১৮০০s। Client <code>_meta.progressToken</code> না পাঠালে update যায় না। এখানে আমাদের <code>find_available_rooms</code>-এর ২টা progress ধাপ।</p>
+  </div>
+
+  <div class="viz reveal">
+    <h3 style="font-size:15px;">২ · কোডে ৩টা change</h3>
+    <div class="test-grid" style="margin-top:12px;">
+      <div class="tile lit"><div class="tile-top"><span class="tn">01</span><code>async def</code><span class="verdict chip green mini">✓</span></div><p>Update পাঠানোও <code>await</code> — sync <code>def</code> আটকে থাকে।</p></div>
+      <div class="tile lit"><div class="tile-top"><span class="tn">02</span><code>ctx: Context</code><span class="verdict chip green mini">SDK দেয়</span></div><p>Claude ইনপুটে দেয় না; tool schema-তেও দেখায় না।</p></div>
+      <div class="tile lit"><div class="tile-top"><span class="tn">03</span><code>report_progress(n)</code><span class="verdict chip green mini">বাড়তে হবে</span></div><p>1, 2, 3… — কমলে বা একই থাকলে নয়। Optional <code>total</code>, <code>message</code>।</p></div>
+      <div class="tile lit"><div class="tile-top"><span class="tn">04</span>Gap নিয়ম<span class="verdict chip green mini">৩০s</span></div><p>Gap ৫ মিনিটের অনেক নিচে। একক ধীর হলে ৩০s পরপর update; max wait বসাও।</p></div>
+    </div>
+    <div class="codecard" style="margin-top:12px;">
+      <div class="code-head"><span>কোর্সের উদাহরণ · install_on_tablets</span><span>Python</span></div>
+<pre class="code"><code><span class="k">from</span> mcp.server.mcpserver <span class="k">import</span> Context
+
+<span class="k">@mcp.tool()</span>
+<span class="k">async def</span> install_on_tablets(version: str, ctx: Context) -&gt; str:
+    <span class="k">for</span> tablet <span class="k">in</span> range(<span class="n">1</span>, <span class="n">13</span>):
+        <span class="k">await</span> install(version, tablet)
+        <span class="k">await</span> ctx.report_progress(tablet)
+    <span class="k">return</span> <span class="s">"All 12 tablets have the new version."</span></code></pre>
+    </div>
+    <details class="fold" style="margin-top:12px;">
+      <summary>ফাঁদ · slow sync function ব্লক করে দেয়</summary>
+      <div class="fold-body">
+        <div class="codecard">
+          <div class="code-head"><span>asyncio.to_thread</span><span>Python</span></div>
+<pre class="code"><code><span class="k">import</span> asyncio
+
+<span class="c"># ভুল: server আটকে যায়, update যেতে পারে না</span>
+<span class="k">await</span> install(version, tablet)
+
+<span class="c"># ঠিক: slow sync কাজ আলাদা thread-এ</span>
+<span class="k">await</span> asyncio.to_thread(install, version, tablet)</code></pre>
+        </div>
+        <p class="small">HTTP-তে server প্রথম সাড়া না দিলে Claude Code ১ মিনিটেই হাল ছাড়ে। Max wait না বসালে কাজ না শেষ হলে চিরকাল update যাবে।</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="viz reveal">
+    <h3 style="font-size:15px;">৩ · আমাদের কোডে — service callback, tool-এ ctx</h3>
+    <div class="two" style="margin-top:12px;">
+      <div class="codecard">
+        <div class="code-head"><span>rooms_mcp/services/booking.py</span><span>Python</span></div>
+<pre class="code"><code>rooms = <span class="k">await</span> self.api.list_rooms()
+<span class="k">if</span> progress <span class="k">is not None</span>:
+    <span class="k">await</span> progress(<span class="n">1</span>, <span class="n">2</span>)
+bookings = <span class="k">await</span> self.api.list_bookings(day.isoformat())
+<span class="k">if</span> progress <span class="k">is not None</span>:
+    <span class="k">await</span> progress(<span class="n">2</span>, <span class="n">2</span>)</code></pre>
+      </div>
+      <div class="codecard">
+        <div class="code-head"><span>rooms_mcp/mcp/tools.py</span><span>Python</span></div>
+<pre class="code"><code><span class="k">async def</span> find_available_rooms(
+    ctx: Context,
+    day: Annotated[date, Field(...)],
+    …
+):
+    rooms = <span class="k">await</span> service.find_available_rooms(
+        day, hour, people, ctx.report_progress
+    )</code></pre>
+      </div>
+    </div>
+    <p class="small" style="margin-top:10px;">Service জানে না এটা MCP — শুধু একটা async callback নেয়। <code>hold_room</code>-এও একই ২ step (rooms → bookings)।</p>
+    <div class="test-log" style="white-space:pre-wrap; margin-top:10px;">data: {"method":"notifications/progress","params":{"progressToken":"p1","progress":1,"total":2}}
+data: {"method":"notifications/progress","params":{"progressToken":"p1","progress":2,"total":2}}
+data: {"id":2,"result":{"available_rooms":[…]}}</div>
+    <p class="small" style="margin-top:8px;">Live test: <code>tools/call</code>-এ <code>_meta.progressToken</code> দিলে SSE-তে দুটো progress event, তারপর result।</p>
+  </div>
+
+  <div class="viz reveal">
+    <h3 style="font-size:15px;">৪ · Claude app-এর ৪ মিনিট — সমাধান</h3>
+    <div class="tbl-scroll" style="margin-top:10px;">
+      <table>
+        <thead><tr><th>Claude Code</th><th>Claude app (web/desktop)</th></tr></thead>
+        <tbody>
+          <tr><td>Idle gap দেখে — HTTP ৩০০s · stdio ১৮০০s। Update-এ timer রিসেট।</td><td>Total call দেখে — remote server-এ ২৪০s। Update-এ লাভ নেই।</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="retry-grid" style="margin-top:12px;">
+      <div class="retry-box">
+        <h4><span class="chip green mini">Split</span>কাজ ভাগ করো</h4>
+        <div class="retry-flow">
+          <span class="mcode">start=1 → 4</span>
+          <span class="arr">→</span>
+          <span class="mini-bk">“বাকিটা করতে আবার ডাকো”</span>
+        </div>
+        <p class="small" style="margin-top:8px;">৪ মিনিটের আগেই return করো, বাকি কাজ লাফিয়ে পরের call-এ যাও। শুরু থেকে করলে একই কাজ দুবার।</p>
+      </div>
+      <div class="retry-box">
+        <h4><span class="chip teal mini">Handle</span>পেছনে কাজ, হাতে ID</h4>
+        <div class="retry-flow">
+          <span class="mcode">start_job()</span>
+          <span class="arr">→</span>
+          <span class="mini-bk">job_abc</span>
+        </div>
+        <div class="retry-flow" style="margin-top:8px;">
+          <span class="mcode">check_job("job_abc")</span>
+          <span class="arr">→</span>
+          <span class="mini-bk">done? progress?</span>
+        </div>
+        <p class="small" style="margin-top:8px;">ভাগ করা না গেলে। আমাদের <code>hold_room → hold_id → confirm_booking</code> একই প্যাটার্ন।</p>
+      </div>
+    </div>
+    <details class="gotcha" style="margin-top:12px;"><summary><span class="gnum">!</span>তবু Claude Code-এ timeout? ২টা জিনিস দেখো</summary><div class="gbody"><code>mcp.run(...)</code>-এ <code>json_response=True</code> থাকলে সরাও — progress বন্ধ করে দেয়। আর <code>.mcp.json</code>-এর <code>timeout</code> বাড়াও — ওটা total duration-এর সীমা।</div></details>
+  </div>
+</section>
+
+<!-- ================= CH 15 : SECURITY + GOAL ================= -->
+<section class="ch wrap" id="ch-15">
+  <div class="ch-head reveal">
+    <span class="ch-num">15</span>
     <div class="ch-titles">
       <p class="kick">Security + Goal</p>
       <h2 class="ch-title">কোন স্তরে কী সুরক্ষা আছে?</h2>
@@ -3040,12 +3183,13 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
             <span class="chip green">separate downstream key · L11</span>
             <span class="chip green">hold_room → confirm_booking · L12</span>
             <span class="chip green">owner-scoped TTL handle · L12</span>
+            <span class="chip green">progress notifications · L13</span>
+            <span class="chip green">ctx.report_progress + progressToken · L13</span>
           </div>
         </div>
         <div class="status-col todo">
           <h4>⏳ বাকি / দুর্বল</h4>
           <div class="chip-list">
-            <span class="chip amber">long-running tools → L13</span>
             <span class="chip amber">rate limiting</span>
             <span class="chip">mock + holds memory reset</span>
             <span class="chip">real OAuth IdP + API key বসানো</span>
@@ -3056,10 +3200,10 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
   </div>
 </section>
 
-<!-- ================= CH 15 : CHEAT SHEET + GOTCHAS ================= -->
-<section class="ch wrap" id="ch-15">
+<!-- ================= CH 16 : CHEAT SHEET + GOTCHAS ================= -->
+<section class="ch wrap" id="ch-16">
   <div class="ch-head reveal">
-    <span class="ch-num">15</span>
+    <span class="ch-num">16</span>
     <div class="ch-titles">
       <p class="kick">রিভিশন · Cheat sheet</p>
       <h2 class="ch-title">দরকারি command ও সাধারণ ভুল</h2>
@@ -3080,6 +3224,9 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     <div class="cheat"><span class="k">HoldStore (holds.py)</span><span class="v">Unguessable <code>hold_id</code>, <code>TTL=300s</code>, owner check, one-time <code>pop</code>।</span></div>
     <div class="cheat"><span class="k">hold_room → confirm_booking</span><span class="v">Tool 1 রশিদ (<code>hold_id</code>) দেয়, Tool 2 শুধু <code>hold_id</code> দিয়ে বুক করে।</span></div>
     <div class="cheat"><span class="k">validate_token_resource=True</span><span class="v">Token-টা ঠিক এই MCP server-এর জন্যই কি না যাচাই।</span></div>
+    <div class="cheat"><span class="k">ctx: Context · ctx.report_progress(n, total)</span><span class="v">Long-running tool-এ progress update; <code>ctx</code> schema-তে যায় না, <code>n</code> বাড়তে হবে।</span></div>
+    <div class="cheat"><span class="k">_meta.progressToken</span><span class="v">Client না পাঠালে <code>report_progress</code> নীরবে কিছু করে না।</span></div>
+    <div class="cheat"><span class="k">Idle timeout</span><span class="v">Progress-এ রিসেট: HTTP ৫ মিনিট · stdio ৩০ মিনিট। Claude app: total ৪ মিনিট।</span></div>
     <div class="cheat"><span class="k">BOOKING_API_URL · BOOKING_API_KEY</span><span class="v">Mock ↔ আসল API, আর server-এর নিজস্ব downstream key।</span></div>
     <div class="cheat"><span class="k">MOCK_PORT</span><span class="v">Mock API-র port — default <code>8001</code>।</span></div>
     <div class="cheat"><span class="k">uv run python dev/mock_booking_api.py</span><span class="v">Mock চালু করার command।</span></div>
@@ -3101,21 +3248,23 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     <details class="gotcha"><summary><span class="gnum">11</span>Tool input-এ <code>booked_by</code> দিলে spoofing হয়</summary><div class="gbody">Identity সবসময় verified <code>get_access_token().subject</code> থেকে আসবে — user বা model-এর পাঠানো argument থেকে নয়।</div></details>
     <details class="gotcha"><summary><span class="gnum">12</span>User-এর OAuth token downstream API-তে নয়</summary><div class="gbody">MCP server নিজের <code>BOOKING_API_KEY</code> দিয়ে booking API ডাকে। User token passthrough করলে boundary ভাঙে।</div></details>
     <details class="gotcha"><summary><span class="gnum">13</span>Handle: wrong owner-এ <code>pop</code> নয়, valid confirm-এ write-এর আগেই <code>pop</code></summary><div class="gbody">অন্য user ভুল ID পাঠালে আসল user-এর hold মুছলে DoS হয়। আর আসল user confirm করলে write-এর আগেই <code>pop</code> না করলে <code>BookingUncertain</code>-এ replay হয়ে double booking হতে পারে।</div></details>
+    <details class="gotcha"><summary><span class="gnum">14</span>Long tool: progress update না পাঠালে idle timeout</summary><div class="gbody">চুপ থাকার সীমা HTTP-তে ৫ মিনিট, stdio-তে ৩০। <code>ctx.report_progress</code> প্রতি gap রিসেট করে; slow sync কাজ <code>asyncio.to_thread</code>-এ দাও।</div></details>
+    <details class="gotcha"><summary><span class="gnum">15</span>Claude app-এ progress যথেষ্ট নয়</summary><div class="gbody">Remote server-এ app total ৪ মিনিট দেখে। কাজ ভাগ করো (আবার ডাকলে বাকিটা করবে), বা handle + status tool দাও। আর <code>json_response=True</code> progress বন্ধ করে।</div></details>
   </div>
 </section>
 
-<!-- ================= CH 16 : QUIZ ================= -->
-<section class="ch wrap" id="ch-16">
+<!-- ================= CH 17 : QUIZ ================= -->
+<section class="ch wrap" id="ch-17">
   <div class="ch-head reveal">
-    <span class="ch-num">16</span>
+    <span class="ch-num">17</span>
     <div class="ch-titles">
       <p class="kick">Quiz · flip</p>
-      <h2 class="ch-title">১২টি প্রশ্নে নিজেকে যাচাই করো</h2>
+      <h2 class="ch-title">১৪টি প্রশ্নে নিজেকে যাচাই করো</h2>
     </div>
     <span class="chip">click</span>
   </div>
   <p class="lead reveal">প্রশ্নে ক্লিক করলে কার্ড উল্টে উত্তর দেখাবে। আবার ক্লিক করলে প্রশ্নে ফিরবে।</p>
-  <p class="qcount" id="quizCount" aria-live="polite">খোলা হয়েছে 0 / 12</p>
+  <p class="qcount" id="quizCount" aria-live="polite">খোলা হয়েছে 0 / 14</p>
   <div class="pbar quiz-progress"><i></i></div>
 
   <div class="quiz-grid">
@@ -3191,13 +3340,25 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
         <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a"><b>Replay / double booking আটকাতে।</b> Network fail বা 5xx-এ booking হয়েও থাকতে পারে (<code>BookingUncertain</code>); আগে <code>pop</code> না করলে model retry করে আবার বুক করবে।</span></div>
       </div>
     </button>
+    <button class="flip" type="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="qtag">Q13</span><span class="q">Long tool-এ progress update কী করে?</span><span class="hint">উল্টাতে ক্লিক</span></div>
+        <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a"><b>Claude Code-এর idle timer রিসেট করে।</b> চুপ থাকার সীমা HTTP-তে ৫ মিনিট, stdio-তে ৩০ মিনিট; total কাজের সীমা নয়। <code>await ctx.report_progress(n, total)</code> — <code>n</code> বাড়তে হবে।</span></div>
+      </div>
+    </button>
+    <button class="flip" type="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="qtag">Q14</span><span class="q">Claude app-এ ১০ মিনিটের tool timeout হয় — কী করবে?</span><span class="hint">উল্টাতে ক্লিক</span></div>
+        <div class="flip-face flip-back"><span class="atag">উত্তর</span><span class="a"><b>কাজ ভাগ করো বা handle দাও।</b> App total ৪ মিনিট দেখে — progress update যথেষ্ট নয়। ৪ মিনিটের আগে return করে বলো “আবার ডাকো, বাকিটা করবে”; না গেলে handle + status tool।</span></div>
+      </div>
+    </button>
   </div>
 </section>
 
-<!-- ================= CH 17 : ROADMAP + GLOSSARY ================= -->
-<section class="ch wrap" id="ch-17">
+<!-- ================= CH 18 : ROADMAP + GLOSSARY ================= -->
+<section class="ch wrap" id="ch-18">
   <div class="ch-head reveal">
-    <span class="ch-num">17</span>
+    <span class="ch-num">18</span>
     <div class="ch-titles">
       <p class="kick">Roadmap</p>
       <h2 class="ch-title">অনুশীলন ও শব্দকোষ</h2>
@@ -3219,7 +3380,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
       <div class="rm done"><span class="n">10</span><span class="l">HTTP</span></div>
       <div class="rm done"><span class="n">11</span><span class="l">sign-in / auth</span></div>
       <div class="rm done"><span class="n">12</span><span class="l">pass data tool → tool</span></div>
-      <div class="rm next"><span class="n">13</span><span class="l">long-running</span></div>
+      <div class="rm done"><span class="n">13</span><span class="l">long-running</span></div>
     </div>
   </div>
 
@@ -3230,6 +3391,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
       <li>আজকের booking-গুলো একটা resource হিসেবে expose করো — URI ভাবো: <code>bookings://2027-03-02</code>?</li>
       <li><code>book_team_meeting</code>-এর ফাঁক ভরাও: তিনটে hour-ই ভরা থাকলে কী হবে — prompt-এ লেখো।</li>
       <li>Inspector-এ <code>--protocol-era modern</code> দিয়ে সব tool আবার দেখো।</li>
+      <li>একটা ধীর tool বানাও (যেমন ১০টা দিন ঘুরে খোঁজা) — প্রতি ধাপে <code>ctx.report_progress</code> দাও, তারপর <code>_meta.progressToken</code> দিয়ে SSE-তে update দেখো।</li>
     </ol>
   </div>
 
@@ -3258,6 +3420,10 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     <div class="gitem"><b>TTL (Time-To-Live)</b><span>Handle কত সেকেন্ড বৈধ থাকবে (আমাদের hold-এ 300s)।</span></div>
     <div class="gitem"><b>One-time consume</b><span>Write-এর আগেই handle <code>pop</code> করা, যাতে replay না হয়।</span></div>
     <div class="gitem"><b>IDOR</b><span>অন্যের handle ID দিয়ে access চেষ্টা; <code>owner == token.subject</code> দিয়ে আটকানো হয়।</span></div>
+    <div class="gitem"><b>Idle timeout</b><span>Client কতক্ষণ চুপ থাকলে call বাতিল করে — HTTP ৫ মিনিট, stdio ৩০ মিনিট।</span></div>
+    <div class="gitem"><b>Progress notification</b><span><code>ctx.report_progress(n, total)</code> পাঠানো <code>notifications/progress</code> — idle timer রিসেট করে।</span></div>
+    <div class="gitem"><b>progressToken</b><span>Client <code>_meta.progressToken</code>-এ দেয়; না দিলে progress যায় না।</span></div>
+    <div class="gitem"><b>Split / Handle pattern</b><span>Claude app-এর ৪ মিনিট সীমায়: কাজ ভাগ করে পরের call-এ বাকিটা, বা background job + handle।</span></div>
   </div>
 </section>
 
@@ -3267,7 +3433,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
   <a class="primary" id="nextChapter"></a>
 </div>
 <footer class="foot wrap">
-  <p>rooms-mcp · dev/mock_booking_api.py · basic/lab · Lesson 1–12 · SDK mcp[cli] 2.4.1</p>
+  <p>rooms-mcp · rooms_mcp/ (mcp → services → clients) · dev/mock_booking_api.py · basic/lab · Lesson 1–13 · SDK mcp[cli] 2.4.1</p>
 </footer>
 </main>
 
@@ -3306,13 +3472,14 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
 
   /* Keep the original chapter URLs, including the links in the roadmap. */
   const sections = [...document.querySelectorAll('main > .ch')];
-  const groups = {0: 'শুরু করি', 3: 'MCP-এর মূল ধারণা', 8: 'ভেতরে কী ঘটে', 11: 'সংযোগ ও নিরাপত্তা', 15: 'ঝালাই করে নাও'};
+  const groups = {0: 'শুরু করি', 3: 'MCP-এর মূল ধারণা', 8: 'ভেতরে কী ঘটে', 11: 'সংযোগ ও নিরাপত্তা', 16: 'ঝালাই করে নাও'};
   const indexItems = [
     ['film', 'রুম বুকিংয়ের গল্প'], ['nodes', 'কে কার সাথে কথা বলে'], ['route', 'বুকিংয়ের ৮ ধাপ'],
     ['stack', 'তিনটি মূল উপাদান'], ['tool', 'Tool কীভাবে কাজ করে'], ['error', 'Error সামলানো'],
     ['data', 'Resource থেকে তথ্য'], ['chat', 'Prompt দিয়ে শুরু'], ['search', 'রুম খোঁজার ধাপ'],
     ['loop', 'LLM loop'], ['flask', 'Inspector দিয়ে পরীক্ষা'], ['plug', 'Client সংযোগ'],
-    ['key', 'OAuth ও পরিচয়'], ['clock', 'Hold ও Confirm'], ['shield', 'নিরাপত্তা'],
+    ['key', 'OAuth ও পরিচয়'], ['clock', 'Hold ও Confirm'], ['progress', 'Progress ও Timeout'],
+    ['shield', 'নিরাপত্তা'],
     ['code', 'Command ও সাধারণ ভুল'], ['quiz', 'নিজেকে যাচাই করো'], ['book', 'অনুশীলন ও শব্দকোষ']
   ];
   const nav = byId('chapNav');
@@ -3353,6 +3520,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
     ['এই প্রজেক্টে URL দিয়ে সংযোগের জন্য কোনটি নেবে?', 'Streamable HTTP', 'stdio', 0, 'stdio স্থানীয় process-এর input ও output ব্যবহার করে। HTTP-তে endpoint-এর URL লাগে।'],
     ['বুকিংয়ে কার নাম বসবে, সেটা কোথা থেকে আসে?', 'Tool input', 'যাচাই করা token-এর subject', 1, 'Server যাচাই করা পরিচয় ব্যবহার করে। Model-এর দেওয়া নাম নয়।'],
     ['Hold থাকা মানেই কি রুমটা অন্যদের জন্য বন্ধ?', 'না', 'হ্যাঁ', 0, 'এই hold শুধু পছন্দ মনে রাখে। Confirm করার আগে রুমটি অন্য কেউ বুক করতে পারে।'],
+    ['Long-running tool কখন idle timeout-এ কাটা যাবে?', 'মোট কাজ ৫ মিনিট ছাড়ালে', 'কোনো খবর ছাড়া ৫ মিনিট চুপ থাকলে', 1, 'Idle timeout চুপ থাকার সীমা; প্রতিটা progress update timer রিসেট করে।'],
     ['Booking API-তে কোনটি যায়?', 'ব্যবহারকারীর OAuth token', 'Server-এর নিজস্ব API key', 1, 'ব্যবহারকারীর token কেবল MCP server-এর জন্য।']
   ];
   checks.forEach(([question, a, b, answer, why], i) => {
@@ -4316,6 +4484,54 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
       note: 'Request যাওয়ার পর সংযোগ বিচ্ছিন্ন। রশিদ ইতিমধ্যে সরানো হয়েছে। আবার booking না করে আগে মানুষকে ফল যাচাই করতে বলো।', reply: 'BookingUncertain → ToolError\nDo not retry.', state: 'ফল অজানা', error: true, oneWay: true }]
   };
 
+  const progressPath = [
+    { from: 'client', to: 'server', label: 'tools/call', title: 'Client tool ডাকল',
+      note: 'Claude-এর client find_available_rooms ডাকে, সাথে _meta.progressToken পাঠায়। HTTP-তে idle timer এখন ৩০০s থেকে গোনা শুরু।',
+      request: 'POST /mcp · tools/call\n_meta.progressToken: "p1"', reply: 'progressToken গৃহীত', state: 'Idle · ৩০০s বাকি' },
+    { from: 'server', to: 'api', label: 'GET /rooms', title: 'প্রথম ধাপ শেষ',
+      note: 'Service রুমের তালিকা আনে। এই ধাপ শেষে service progress callback ডাকে।',
+      request: 'GET /rooms', reply: 'rooms · ৪টি', state: 'Idle · ৩০০s বাকি' },
+    { from: 'server', to: 'client', label: 'progress 1/2', title: 'প্রথম update — timer রিসেট',
+      note: 'service progress(1, 2) → ctx.report_progress → client notifications/progress পায়। Idle timer আবার ৩০০s পূর্ণ।',
+      request: 'notifications/progress\nprogress: 1 · total: 2', reply: '—', state: 'Idle · ৩০০s আবার', oneWay: true },
+    { from: 'server', to: 'api', label: 'GET /bookings', title: 'দ্বিতীয় ধাপ',
+      note: 'ওই দিনের booking-গুলো আনে। তারপর আবার callback।',
+      request: 'GET /bookings?day=2027-03-02', reply: 'bookings', state: 'Idle · ৩০০s বাকি' },
+    { from: 'server', to: 'client', label: 'progress 2/2', title: 'শেষ update',
+      note: 'service progress(2, 2) ডাকল। কাজ শেষের আগের শেষ খবর — timer আবার রিসেট।',
+      request: 'notifications/progress\nprogress: 2 · total: 2', reply: '—', state: 'Idle · ৩০০s আবার', oneWay: true },
+    { from: 'server', to: 'client', label: 'result', title: 'ফল ফেরত',
+      note: 'Tool result দেয়: available_rooms তালিকা। Claude এটা পড়ে উত্তর বানায়।',
+      request: 'available_rooms: […]', reply: 'result', state: 'Complete ✓', oneWay: true }
+  ];
+  const progressCases = {
+    ok: progressPath,
+    timeout: [
+      { ...progressPath[0], request: 'POST /mcp · tools/call', reply: 'কোনো progressToken নেই / report ডাকা হয় না', state: 'Idle · ৩০০s বাকি' },
+      progressPath[1],
+      { from: 'server', to: 'api', label: 'GET /bookings', title: 'কাজ চলছে, খবর নেই',
+        note: 'Server কাজ করছে, কিন্তু progress update পাঠায়নি। Client-এর দিকে ৩০০s গোনা চলছে।',
+        request: 'GET /bookings?day=2027-03-02', reply: '…', state: 'Idle · ২৩০s বাকি' },
+      { from: 'client', to: 'server', label: 'abort · 300s', title: 'Idle timeout — call বাতিল',
+        note: '৩০০s ধরে কোনো খবর নেই। Client call বাতিল করে error দেয়: “sent no response or progress for 300s; aborting.” Server-এর কাজ চললেও ফল কেউ পাবে না।',
+        request: '—', reply: '300s চুপ', state: 'বাতিল', error: true }
+    ],
+    app: [
+      progressPath[0], progressPath[1], progressPath[2],
+      { ...progressPath[4], state: 'Total · ২৪০s সীমা' },
+      { from: 'client', to: 'server', label: 'abort · 240s', title: 'Claude app — total limit',
+        note: 'Claude app remote server-এ পুরো call ২৪০s (৪ মিনিট) দেখে। Update দিলেও এই সীমা পেরোনো যায় না। সমাধান: কাজ ভাগ করো (“বাকিটা করতে আবার ডাকো”), বা handle + status tool।',
+        request: '—', reply: 'total limit 240s', state: 'বাতিল', error: true }
+    ],
+    block: [
+      progressPath[0],
+      progressPath[1],
+      { from: 'client', to: 'server', label: 'abort · 60s', title: 'Slow sync — server আটকে',
+        note: 'Slow sync def event loop আটকে দেয়; server progress পাঠাতেও পারে না, সাড়াও দেয় না। HTTP-তে Claude Code ১ মিনিটেই হাল ছাড়ে। সমাধান: await asyncio.to_thread(install, …).',
+        request: '—', reply: 'কোনো সাড়া নেই', state: 'বাতিল', error: true }
+    ]
+  };
+
   function mountFlow(id, lanes, cases) {
     const panel = document.getElementById(id + 'Flow');
     const scenario = panel.querySelector('select');
@@ -4451,6 +4667,7 @@ hold = <span class="k">await</span> service.confirm_booking(hold_id, token.subje
   }
   mountFlow('auth', ['client', 'server', 'oauth', 'api'], authCases);
   mountFlow('hold', ['client', 'server', 'store', 'api'], holdCases);
+  mountFlow('progress', ['client', 'server', 'api'], progressCases);
 
   /* ---------- ch 14 : goal matrix reveal ---------- */
   var goalMatrix = document.getElementById('goalMatrix');

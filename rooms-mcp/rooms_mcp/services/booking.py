@@ -1,10 +1,13 @@
 """Room booking rules, independent of MCP and HTTP."""
 
 import re
+from collections.abc import Awaitable, Callable
 from datetime import date
 
 from rooms_mcp.clients.booking_api import BookingApiClient, BookingApiError
 from rooms_mcp.services.holds import Hold, HoldNotFound, HoldStore
+
+ProgressCallback = Callable[[float, float | None], Awaitable[None]]
 
 
 class ServiceUnavailable(Exception):
@@ -49,11 +52,19 @@ class BookingService:
         self.holds = holds if holds is not None else HoldStore()
 
     async def find_available_rooms(
-        self, day: date, hour: int, people: int
+        self,
+        day: date,
+        hour: int,
+        people: int,
+        progress: ProgressCallback | None = None,
     ) -> list[dict]:
         try:
             rooms = await self.api.list_rooms()
+            if progress is not None:
+                await progress(1, 2)
             bookings = await self.api.list_bookings(day.isoformat())
+            if progress is not None:
+                await progress(2, 2)
         except BookingApiError as exc:
             raise ServiceUnavailable(exc.status) from exc
 
@@ -79,11 +90,20 @@ class BookingService:
             raise BookingFailed(exc.status) from exc
 
     async def hold_room(
-        self, room_id: int, day: date, hour: int, booked_by: str
+        self,
+        room_id: int,
+        day: date,
+        hour: int,
+        booked_by: str,
+        progress: ProgressCallback | None = None,
     ) -> Hold:
         try:
             rooms = await self.api.list_rooms()
+            if progress is not None:
+                await progress(1, 2)
             bookings = await self.api.list_bookings(day.isoformat())
+            if progress is not None:
+                await progress(2, 2)
         except BookingApiError as exc:
             raise ServiceUnavailable(exc.status) from exc
 

@@ -5,6 +5,7 @@ from typing import Annotated, Any
 
 from mcp.server import MCPServer
 from mcp.server.auth.middleware.auth_context import get_access_token
+from mcp.server.mcpserver import Context
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
@@ -23,6 +24,7 @@ from rooms_mcp.services.holds import HoldNotFound
 def register_tools(mcp: MCPServer, service: BookingService) -> None:
     @mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
     async def find_available_rooms(
+        ctx: Context,
         day: Annotated[date, Field(description="Date to search, as YYYY-MM-DD.")],
         hour: Annotated[
             int,
@@ -44,7 +46,9 @@ def register_tools(mcp: MCPServer, service: BookingService) -> None:
         Use before book_room to get a valid room id.
         """
         try:
-            rooms = await service.find_available_rooms(day, hour, people)
+            rooms = await service.find_available_rooms(
+                day, hour, people, ctx.report_progress
+            )
         except ServiceUnavailable as exc:
             if exc.status is None or exc.status >= 500:
                 raise ToolError(
@@ -108,6 +112,7 @@ def register_tools(mcp: MCPServer, service: BookingService) -> None:
         annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False)
     )
     async def hold_room(
+        ctx: Context,
         room_id: Annotated[
             int, Field(ge=1, description="Room id returned by find_available_rooms.")
         ],
@@ -131,7 +136,9 @@ def register_tools(mcp: MCPServer, service: BookingService) -> None:
             raise ToolError("Sign in required to hold a room.")
 
         try:
-            hold = await service.hold_room(room_id, day, hour, token.subject)
+            hold = await service.hold_room(
+                room_id, day, hour, token.subject, ctx.report_progress
+            )
         except ServiceUnavailable as exc:
             if exc.status is None or exc.status >= 500:
                 raise ToolError(
